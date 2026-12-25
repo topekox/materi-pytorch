@@ -43,7 +43,7 @@ Salah satu masalah utama di machine learning adalah memastikan bentuk tensor inp
 steak tadi, dimensinya bisa berupa **batch size, tinggi, lebar, kanal warna**.
 
 - **Batch size**: bisa diatur sesuka kita, misalnya 32. Ini umum, tetapi bisa diubah (64, 512, dan seterusnya)
-  tergantung perangkat keras dan model. Pada slide sumber ditulis `None` karena nilainya fleksibel.
+  tergantung perangkat keras dan model. Sering juga ditulis `None` karena nilainya fleksibel.
 - **Tinggi dan lebar**: bisa diubah juga, misalnya 512 × 512. Makin besar, makin banyak angka yang mewakili gambar,
   sehingga komputasinya makin berat. **224 × 224** adalah titik awal yang umum.
 - **Kanal warna**: 3 untuk gambar berwarna.
@@ -62,6 +62,19 @@ Dua cara menyusun dimensi:
 | --- | --- | --- |
 | Color channels **last** | `[batch, tinggi, lebar, kanal]` | NHWC |
 | Color channels **first** | `[batch, kanal, tinggi, lebar]` | NCHW |
+
+**NCHW** dan **NHWC** adalah singkatan yang menyatakan urutan dimensi tensor gambar. Setiap huruf mewakili satu dimensi:
+
+| Huruf | Kepanjangan | Arti | Contoh |
+| --- | --- | --- | --- |
+| N | *number of samples* | jumlah gambar dalam satu batch (batch size) | 32 |
+| C | *channels* | jumlah kanal warna: 3 untuk RGB, 1 untuk grayscale | 3 |
+| H | *height* | tinggi gambar dalam piksel | 224 |
+| W | *width* | lebar gambar dalam piksel | 224 |
+
+Jadi, 32 gambar berwarna berukuran 224 × 224 berbentuk `[32, 3, 224, 224]` dalam format NCHW, dan
+`[32, 224, 224, 3]` dalam format NHWC. Yang berbeda hanya posisi dimensi kanal (C): sebelum tinggi dan lebar, atau
+sesudahnya.
 
 Mengapa dua bentuk? Karena kamu akan bertemu banyak representasi data, terutama gambar. Banyak pustaka memakai
 color channels last, tetapi **PyTorch saat ini bawaannya color channels first**. (Ini bisa berubah di masa depan.)
