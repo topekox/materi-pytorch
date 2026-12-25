@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 400" width="1040" height="400" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="400" fill="#ffffff"/>
+  <text x="520" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Alur kerja computer vision dengan PyTorch</text>
+  <rect x="30" y="60" width="215" height="120" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="137.5" y="94" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a8a">1. Siapkan data</text>
+  <text x="137.5" y="124" text-anchor="middle" font-size="13" fill="#334155">torchvision.transforms</text>
+  <text x="137.5" y="144" text-anchor="middle" font-size="13" fill="#334155">Dataset</text>
+  <text x="137.5" y="164" text-anchor="middle" font-size="13" fill="#334155">DataLoader</text>
+  <rect x="285" y="60" width="215" height="120" rx="12" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+  <text x="392.5" y="94" text-anchor="middle" font-size="17" font-weight="700" fill="#581c87">2. Bangun model</text>
+  <text x="392.5" y="124" text-anchor="middle" font-size="13" fill="#334155">torch.nn</text>
+  <text x="392.5" y="144" text-anchor="middle" font-size="13" fill="#334155">torchvision.models</text>
+  <rect x="540" y="60" width="215" height="120" rx="12" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+  <text x="647.5" y="94" text-anchor="middle" font-size="17" font-weight="700" fill="#581c87">3. Loss &amp; optimizer</text>
+  <text x="647.5" y="124" text-anchor="middle" font-size="13" fill="#334155">loss function</text>
+  <text x="647.5" y="144" text-anchor="middle" font-size="13" fill="#334155">torch.optim</text>
+  <rect x="795" y="60" width="215" height="120" rx="12" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+  <text x="902.5" y="94" text-anchor="middle" font-size="17" font-weight="700" fill="#581c87">4. Latih model</text>
+  <text x="902.5" y="124" text-anchor="middle" font-size="13" fill="#334155">training loop</text>
+  <rect x="795" y="250" width="215" height="120" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="902.5" y="284" text-anchor="middle" font-size="17" font-weight="700" fill="#14532d">5. Evaluasi</text>
+  <text x="902.5" y="314" text-anchor="middle" font-size="13" fill="#334155">torchmetrics</text>
+  <text x="902.5" y="334" text-anchor="middle" font-size="13" fill="#334155">atau metrik sendiri</text>
+  <rect x="540" y="250" width="215" height="120" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="647.5" y="284" text-anchor="middle" font-size="17" font-weight="700" fill="#14532d">6. Perbaiki</text>
+  <text x="647.5" y="314" text-anchor="middle" font-size="13" fill="#334155">eksperimen model</text>
+  <text x="647.5" y="334" text-anchor="middle" font-size="13" fill="#334155">dan hyperparameter</text>
+  <rect x="285" y="250" width="215" height="120" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="392.5" y="284" text-anchor="middle" font-size="17" font-weight="700" fill="#14532d">7. Simpan &amp; muat</text>
+  <text x="392.5" y="314" text-anchor="middle" font-size="13" fill="#334155">model terlatih</text>
+  <path d="M247,120 H281" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+  <path d="M502,120 H536" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+  <path d="M757,120 H791" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+  <path d="M902,182 V246" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+  <path d="M793,310 H759" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+  <path d="M538,310 H504" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+  <path d="M647,248 V215 H392 V184" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)" stroke-dasharray="7 5"/>
+  <text x="520" y="205" text-anchor="middle" font-size="13" fill="#64748b">ulangi eksperimen</text>
+</svg>

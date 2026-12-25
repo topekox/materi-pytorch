@@ -42,6 +42,11 @@ untuk gambar, tetapi di sini kita fokus pada CNN.
 Salah satu masalah utama di machine learning adalah memastikan bentuk tensor input dan output saling cocok. Untuk gambar
 steak tadi, dimensinya bisa berupa **batch size, tinggi, lebar, kanal warna**.
 
+**Batch** adalah sekelompok sampel (di sini gambar) yang diproses model sekaligus, dan **batch size** adalah jumlah
+gambar dalam satu kelompok itu. Data dipecah menjadi batch karena memuat seluruh dataset sekaligus bisa tidak muat di
+memori, dan model juga lebih sering diperbarui selama training. Contohnya, 60.000 gambar dengan batch size 32 menjadi
+1875 batch. Cara membuatnya dengan `DataLoader` dibahas di [Mini-Batch](mini-batch.md).
+
 - **Batch size**: bisa diatur sesuka kita, misalnya 32. Ini umum, tetapi bisa diubah (64, 512, dan seterusnya)
   tergantung perangkat keras dan model. Sering juga ditulis `None` karena nilainya fleksibel.
 - **Tinggi dan lebar**: bisa diubah juga, misalnya 512 × 512. Makin besar, makin banyak angka yang mewakili gambar,
@@ -86,6 +91,8 @@ berbeda tergantung masalah yang dikerjakan.
 ## Alur kerja dengan PyTorch
 
 Kita mengikuti alur kerja PyTorch yang sudah dikenal:
+
+![Alur kerja computer vision dengan PyTorch](../assets/images/cv-alur-kerja.svg)
 
 1. **Siapkan data** dan ubah menjadi tensor, dengan `torchvision.transforms`. Muat dengan `torch.utils.data.Dataset`
    dan `torch.utils.data.DataLoader`.
