@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 500" width="1040" height="500" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="500" fill="#ffffff"/>
+  <text x="40" y="38" text-anchor="start" font-size="18" font-weight="700" fill="#b91c1c">Tanpa ReLU</text>
+  <rect x="170" y="60" width="140" height="120" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="240.0" y="116" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">Layer 1</text>
+  <text x="240.0" y="142" text-anchor="middle" font-size="15" fill="#1e3a8a">kalikan 2</text>
+  <rect x="730" y="60" width="140" height="120" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="800.0" y="116" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">Layer 2</text>
+  <text x="800.0" y="142" text-anchor="middle" font-size="15" fill="#1e3a8a">kalikan 3</text>
+  <circle cx="80" cy="88" r="21" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="80" y="94" text-anchor="middle" font-size="17" font-weight="700" fill="#14532d">1</text>
+  <path d="M103,88 H166" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M312,88 H354" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <circle cx="380" cy="88" r="21" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="380" y="94" text-anchor="middle" font-size="17" font-weight="700" fill="#14532d">2</text>
+  <path d="M403,88 H726" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M872,88 H914" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <circle cx="940" cy="88" r="21" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="940" y="94" text-anchor="middle" font-size="17" font-weight="700" fill="#14532d">6</text>
+  <circle cx="80" cy="152" r="21" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="80" y="158" text-anchor="middle" font-size="17" font-weight="700" fill="#7f1d1d">−1</text>
+  <path d="M103,152 H166" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M312,152 H354" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <circle cx="380" cy="152" r="21" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="380" y="158" text-anchor="middle" font-size="17" font-weight="700" fill="#7f1d1d">−2</text>
+  <path d="M403,152 H726" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M872,152 H914" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <circle cx="940" cy="152" r="21" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="940" y="158" text-anchor="middle" font-size="17" font-weight="700" fill="#7f1d1d">−6</text>
+  <text x="520" y="216" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c">1 menjadi 6 dan −1 menjadi −6: sama dengan satu layer “kalikan 6”</text>
+  <path d="M40,245 H1000" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="40" y="285" text-anchor="start" font-size="18" font-weight="700" fill="#15803d">Dengan ReLU</text>
+  <rect x="170" y="307" width="140" height="120" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="240.0" y="363" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">Layer 1</text>
+  <text x="240.0" y="389" text-anchor="middle" font-size="15" fill="#1e3a8a">kalikan 2</text>
+  <rect x="450" y="307" width="140" height="120" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="520.0" y="363" text-anchor="middle" font-size="18" font-weight="700" fill="#7c2d12">ReLU</text>
+  <text x="520.0" y="389" text-anchor="middle" font-size="15" fill="#7c2d12">negatif jadi 0</text>
+  <rect x="730" y="307" width="140" height="120" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="800.0" y="363" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">Layer 2</text>
+  <text x="800.0" y="389" text-anchor="middle" font-size="15" fill="#1e3a8a">kalikan 3</text>
+  <circle cx="80" cy="335" r="21" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="80" y="341" text-anchor="middle" font-size="17" font-weight="700" fill="#14532d">1</text>
+  <path d="M103,335 H166" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M312,335 H354" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <circle cx="380" cy="335" r="21" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="380" y="341" text-anchor="middle" font-size="17" font-weight="700" fill="#14532d">2</text>
+  <path d="M403,335 H446" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M592,335 H634" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <circle cx="660" cy="335" r="21" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="660" y="341" text-anchor="middle" font-size="17" font-weight="700" fill="#14532d">2</text>
+  <path d="M683,335 H726" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M872,335 H914" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <circle cx="940" cy="335" r="21" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="940" y="341" text-anchor="middle" font-size="17" font-weight="700" fill="#14532d">6</text>
+  <circle cx="80" cy="399" r="21" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="80" y="405" text-anchor="middle" font-size="17" font-weight="700" fill="#7f1d1d">−1</text>
+  <path d="M103,399 H166" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M312,399 H354" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <circle cx="380" cy="399" r="21" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="380" y="405" text-anchor="middle" font-size="17" font-weight="700" fill="#7f1d1d">−2</text>
+  <path d="M403,399 H446" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M592,399 H634" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <circle cx="660" cy="399" r="21" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="660" y="405" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">0</text>
+  <path d="M683,399 H726" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M872,399 H914" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <circle cx="940" cy="399" r="21" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="940" y="405" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">0</text>
+  <text x="520" y="463" text-anchor="middle" font-size="15" font-weight="700" fill="#15803d">1 menjadi 6, tetapi −1 menjadi 0: tidak bisa diganti dengan satu layer pengali</text>
+</svg>

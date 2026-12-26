@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 520" width="1080" height="520" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1080" height="520" fill="#ffffff"/>
+  <text x="40" y="36" text-anchor="start" font-size="18" font-weight="700" fill="#b91c1c">Tanpa ReLU</text>
+  <rect x="80" y="62" width="95" height="116" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="127.5" y="117" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">Layer 1</text>
+  <text x="127.5" y="140" text-anchor="middle" font-size="14" fill="#1e3a8a">×2</text>
+  <rect x="388" y="62" width="95" height="116" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="435.5" y="117" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">Layer 2</text>
+  <text x="435.5" y="140" text-anchor="middle" font-size="14" fill="#1e3a8a">×3</text>
+  <rect x="696" y="62" width="95" height="116" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="743.5" y="117" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">Layer 3</text>
+  <text x="743.5" y="140" text-anchor="middle" font-size="14" fill="#1e3a8a">×5</text>
+  <rect x="930" y="62" width="110" height="116" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="985.0" y="117" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">Layer ke-N</text>
+  <text x="985.0" y="140" text-anchor="middle" font-size="14" fill="#1e3a8a">×...</text>
+  <circle cx="40" cy="90" r="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="40" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">1</text>
+  <path d="M58,90 H78" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M175,90 H192" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <circle cx="212" cy="90" r="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="212" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">2</text>
+  <path d="M230,90 H370" stroke="#475569" stroke-width="2"/>
+  <path d="M366,90 H386" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M483,90 H500" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <circle cx="520" cy="90" r="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="520" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">6</text>
+  <path d="M538,90 H678" stroke="#475569" stroke-width="2"/>
+  <path d="M674,90 H694" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M791,90 H808" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <circle cx="828" cy="90" r="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="828" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">30</text>
+  <text x="888" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">• • •</text>
+  <circle cx="40" cy="150" r="18" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="40" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#7f1d1d">−1</text>
+  <path d="M58,150 H78" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M175,150 H192" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <circle cx="212" cy="150" r="18" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="212" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#7f1d1d">−2</text>
+  <path d="M230,150 H370" stroke="#475569" stroke-width="2"/>
+  <path d="M366,150 H386" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M483,150 H500" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <circle cx="520" cy="150" r="18" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="520" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#7f1d1d">−6</text>
+  <path d="M538,150 H678" stroke="#475569" stroke-width="2"/>
+  <path d="M674,150 H694" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M791,150 H808" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <circle cx="828" cy="150" r="18" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="828" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#7f1d1d">−30</text>
+  <text x="888" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">• • •</text>
+  <text x="540" y="214" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c">×2, ×3, ×5 sama dengan satu layer ×30. Berapa pun layernya, tetap bisa diringkas menjadi satu layer.</text>
+  <path d="M40,243 H1040" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="40" y="283" text-anchor="start" font-size="18" font-weight="700" fill="#15803d">Dengan ReLU di antara layer</text>
+  <rect x="80" y="309" width="95" height="116" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="127.5" y="364" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">Layer 1</text>
+  <text x="127.5" y="387" text-anchor="middle" font-size="14" fill="#1e3a8a">×2</text>
+  <rect x="388" y="309" width="95" height="116" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="435.5" y="364" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">Layer 2</text>
+  <text x="435.5" y="387" text-anchor="middle" font-size="14" fill="#1e3a8a">×3</text>
+  <rect x="696" y="309" width="95" height="116" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="743.5" y="364" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">Layer 3</text>
+  <text x="743.5" y="387" text-anchor="middle" font-size="14" fill="#1e3a8a">×5</text>
+  <rect x="930" y="309" width="110" height="116" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="985.0" y="364" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">Layer ke-N</text>
+  <text x="985.0" y="387" text-anchor="middle" font-size="14" fill="#1e3a8a">×...</text>
+  <circle cx="40" cy="337" r="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="40" y="342" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">1</text>
+  <path d="M58,337 H78" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M175,337 H192" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <circle cx="212" cy="337" r="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="212" y="342" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">2</text>
+  <path d="M230,337 H251" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <rect x="253" y="324" width="56" height="26" rx="13" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="281" y="342" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">ReLU</text>
+  <path d="M309,337 H328" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <circle cx="348" cy="337" r="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="348" y="342" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">2</text>
+  <path d="M366,337 H386" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M483,337 H500" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <circle cx="520" cy="337" r="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="520" y="342" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">6</text>
+  <path d="M538,337 H559" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <rect x="561" y="324" width="56" height="26" rx="13" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="589" y="342" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">ReLU</text>
+  <path d="M617,337 H636" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <circle cx="656" cy="337" r="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="656" y="342" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">6</text>
+  <path d="M674,337 H694" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M791,337 H808" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <circle cx="828" cy="337" r="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="828" y="342" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">30</text>
+  <text x="888" y="342" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">• • •</text>
+  <circle cx="40" cy="397" r="18" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="40" y="402" text-anchor="middle" font-size="14" font-weight="700" fill="#7f1d1d">−1</text>
+  <path d="M58,397 H78" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M175,397 H192" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <circle cx="212" cy="397" r="18" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="212" y="402" text-anchor="middle" font-size="14" font-weight="700" fill="#7f1d1d">−2</text>
+  <path d="M230,397 H251" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <rect x="253" y="384" width="56" height="26" rx="13" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="281" y="402" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">ReLU</text>
+  <path d="M309,397 H328" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <circle cx="348" cy="397" r="18" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="348" y="402" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">0</text>
+  <path d="M366,397 H386" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M483,397 H500" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <circle cx="520" cy="397" r="18" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="520" y="402" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">0</text>
+  <path d="M538,397 H559" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <rect x="561" y="384" width="56" height="26" rx="13" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="589" y="402" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">ReLU</text>
+  <path d="M617,397 H636" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <circle cx="656" cy="397" r="18" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="656" y="402" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">0</text>
+  <path d="M674,397 H694" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M791,397 H808" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <circle cx="828" cy="397" r="18" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="828" y="402" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">0</text>
+  <text x="888" y="402" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">• • •</text>
+  <text x="540" y="461" text-anchor="middle" font-size="15" font-weight="700" fill="#15803d">1 menjadi 30, tetapi −1 menjadi 0. Tidak ada satu pengali yang bisa menggantikannya.</text>
+  <text x="540" y="496" text-anchor="middle" font-size="14" fill="#475569">Kotak biru = layer (punya bobot).  ReLU = bukan layer (tidak punya bobot).  Jumlah layer di kedua baris sama.</text>
+</svg>
