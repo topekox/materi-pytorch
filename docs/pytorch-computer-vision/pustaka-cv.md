@@ -69,6 +69,14 @@ akan kamu pelajari sendiri dari dokumentasi.
 Matplotlib dipakai untuk visualisasi. Ingat motto penjelajah data: *visualize, visualize, visualize*, dan jadilah satu
 dengan datanya.
 
+## Bacaan tambahan
+
+- [Dokumentasi torchvision](https://docs.pytorch.org/vision/stable/index.html): rujukan resmi untuk dataset, model, dan
+  transform yang dipakai di bab ini.
+- [TorchVision Object Detection Finetuning Tutorial](https://docs.pytorch.org/tutorials/intermediate/torchvision_tutorial.html):
+  tutorial resmi melatih ulang model terlatih untuk deteksi objek dan segmentasi. Tingkatnya lebih lanjut, jadi sebaiknya
+  dibaca setelah menyelesaikan bab ini dan bab [transfer learning](../pytorch-transfer-learning/index.md).
+
 ## Ringkasan
 
 - `torchvision` adalah pustaka domain PyTorch untuk computer vision.
