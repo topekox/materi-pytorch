@@ -20,6 +20,8 @@ Dibangun dengan [MkDocs](https://www.mkdocs.org/) dan [Material for MkDocs](http
 | [Paper Replicating](docs/pytorch-paper-replicating/index.md) | Membangun Vision Transformer (ViT) dari paper |
 | [Model Deployment](docs/pytorch-model-deployment/index.md) | Gradio dan Hugging Face Spaces |
 | [PyTorch 2.0 dan torch.compile](docs/pytorch-2/index.md) | Fitur PyTorch 2.0 dan eksperimen kecepatan |
+| [Extra: IndoBERT](docs/indobert/index.md) | Dasar NLP, konsep BERT, Hugging Face, dan fine-tuning |
+| [Extra: IndoBERT untuk Kaili Ledo](docs/indobert-kaili-ledo/index.md) | Adaptasi IndoBERT, analisis sentimen, dan evaluasi |
 
 Pengetahuan dan perangkat yang perlu disiapkan ada di halaman [Prasyarat](docs/getting-started/index.md).
 
@@ -59,6 +61,8 @@ docs/
   index.md            halaman depan
   getting-started/    prasyarat
   pytorch-*/          satu folder per bab, satu file per sub-bab
+  indobert/           bab tambahan IndoBERT
+  indobert-kaili-ledo/  bab penelitian IndoBERT
   assets/images/      ilustrasi
   assets/vendor/      Mermaid yang disertakan di repo
   javascripts/        konfigurasi MathJax dan Mermaid

@@ -411,6 +411,61 @@ nav:
       - Membandingkan Multi Run: pytorch-2/perbandingan-multi.md
       - Pengembangan Lanjut: pytorch-2/pengembangan.md
       - Rangkuman dan Latihan: pytorch-2/rangkuman-latihan.md
+  - "Extra: IndoBERT":
+      - indobert/index.md
+      - Rencana Bab: indobert/rencana-bab.md
+      - Teks Menjadi Angka: indobert/teks-menjadi-angka.md
+      - WordPiece: indobert/wordpiece.md
+      - Padding: indobert/padding.md
+      - Attention Mask: indobert/attention-mask.md
+      - Truncation: indobert/truncation.md
+      - Apa itu BERT: indobert/apa-itu-bert.md
+      - Token CLS dan SEP: indobert/cls-sep.md
+      - Masked Language Modeling: indobert/masked-language-modeling.md
+      - Paper BERT: indobert/paper-bert.md
+      - Paper IndoBERT: indobert/paper-indobert.md
+      - Ekosistem Hugging Face: indobert/ekosistem-hugging-face.md
+      - Library datasets: indobert/library-datasets.md
+      - AutoTokenizer: indobert/autotokenizer.md
+      - Model Klasifikasi: indobert/model-klasifikasi.md
+      - Trainer: indobert/trainer.md
+      - Apa itu Fine-Tuning: indobert/apa-itu-fine-tuning.md
+      - Learning Rate: indobert/learning-rate.md
+      - AdamW: indobert/adamw.md
+      - Warmup: indobert/warmup.md
+      - Kelas Tidak Seimbang: indobert/kelas-tidak-seimbang.md
+      - Skrip Lengkap: indobert/skrip-lengkap.md
+      - Fine-Tuning dengan PyTorch: indobert/fine-tuning-pytorch.md
+      - Evaluasi dan Prediksi: indobert/evaluasi-prediksi.md
+      - Masalah Umum: indobert/masalah-umum.md
+      - Latihan: indobert/latihan.md
+      - Rangkuman: indobert/rangkuman.md
+  - "Extra: IndoBERT untuk Kaili Ledo":
+      - indobert-kaili-ledo/index.md
+      - Pengantar NLP: indobert-kaili-ledo/pengantar-nlp.md
+      - Bahasa Kaili Ledo: indobert-kaili-ledo/bahasa-kaili-ledo.md
+      - Rancangan Penelitian: indobert-kaili-ledo/rancangan-penelitian.md
+      - Mengumpulkan Data: indobert-kaili-ledo/mengumpulkan-data.md
+      - Membersihkan Data: indobert-kaili-ledo/membersihkan-data.md
+      - Pelabelan: indobert-kaili-ledo/pelabelan.md
+      - Membagi Data: indobert-kaili-ledo/membagi-data.md
+      - Tokenisasi: indobert-kaili-ledo/tokenisasi.md
+      - Padding dan Truncation: indobert-kaili-ledo/padding-truncation.md
+      - Embedding: indobert-kaili-ledo/embedding.md
+      - Self-Attention: indobert-kaili-ledo/self-attention.md
+      - Arsitektur BERT: indobert-kaili-ledo/arsitektur-bert.md
+      - Masked Language Modeling: indobert-kaili-ledo/masked-language-modeling.md
+      - IndoBERT: indobert-kaili-ledo/indobert.md
+      - Hugging Face: indobert-kaili-ledo/hugging-face.md
+      - Baseline: indobert-kaili-ledo/baseline.md
+      - Adaptasi IndoBERT: indobert-kaili-ledo/adaptasi-indobert.md
+      - Fine-Tuning: indobert-kaili-ledo/fine-tuning.md
+      - Metrik: indobert-kaili-ledo/metrik.md
+      - Membandingkan Model: indobert-kaili-ledo/membandingkan-model.md
+      - Analisis Kesalahan: indobert-kaili-ledo/analisis-kesalahan.md
+      - Simpan dan Demo: indobert-kaili-ledo/simpan-demo.md
+      - Latihan: indobert-kaili-ledo/latihan.md
+      - Rangkuman: indobert-kaili-ledo/rangkuman.md
 
 # --- Plugins ----------------------------------------------------------------
 plugins:
