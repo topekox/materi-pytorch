@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 405" width="1040" height="405" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="405" fill="#ffffff"/>
+  <text x="520" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Titik kuning adalah jawaban yang benar</text>
+  <text x="265" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="#dc2626">Tanpa ReLU: garis lurus</text>
+  <path d="M80,90 V310 H460" fill="none" stroke="#475569" stroke-width="2"/>
+  <text x="70" y="315" text-anchor="end" font-size="13" fill="#334155">0</text>
+  <text x="70" y="220" text-anchor="end" font-size="13" fill="#334155">5</text>
+  <path d="M80,215 H460" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="70" y="125" text-anchor="end" font-size="13" fill="#334155">10</text>
+  <path d="M80,120 H460" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="162" y="330" text-anchor="middle" font-size="13" fill="#334155">20°</text>
+  <text x="282" y="330" text-anchor="middle" font-size="13" fill="#334155">25°</text>
+  <text x="402" y="330" text-anchor="middle" font-size="13" fill="#334155">30°</text>
+  <text x="270" y="352" text-anchor="middle" font-size="13" fill="#334155">suhu ruangan</text>
+  <text x="80" y="82" text-anchor="middle" font-size="12" fill="#64748b">nilai nyaman</text>
+  <polyline points="102,183.333 450,183.333" fill="none" stroke="#dc2626" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="162" cy="215" r="8" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="282" cy="120" r="8" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="402" cy="215" r="8" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+  <text x="265" y="384" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">garis meleset dari ketiga titik</text>
+  <text x="785" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="#16a34a">Dengan ReLU: garis bisa berbelok</text>
+  <path d="M600,90 V310 H980" fill="none" stroke="#475569" stroke-width="2"/>
+  <text x="590" y="315" text-anchor="end" font-size="13" fill="#334155">0</text>
+  <text x="590" y="220" text-anchor="end" font-size="13" fill="#334155">5</text>
+  <path d="M600,215 H980" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="590" y="125" text-anchor="end" font-size="13" fill="#334155">10</text>
+  <path d="M600,120 H980" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="682" y="330" text-anchor="middle" font-size="13" fill="#334155">20°</text>
+  <text x="802" y="330" text-anchor="middle" font-size="13" fill="#334155">25°</text>
+  <text x="922" y="330" text-anchor="middle" font-size="13" fill="#334155">30°</text>
+  <text x="790" y="352" text-anchor="middle" font-size="13" fill="#334155">suhu ruangan</text>
+  <text x="600" y="82" text-anchor="middle" font-size="12" fill="#64748b">nilai nyaman</text>
+  <polyline points="622,262.5 802,120 970,253" fill="none" stroke="#16a34a" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="682" cy="215" r="8" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="802" cy="120" r="8" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="922" cy="215" r="8" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+  <text x="785" y="384" text-anchor="middle" font-size="14" font-weight="700" fill="#16a34a">garis melewati ketiga titik</text>
+</svg>

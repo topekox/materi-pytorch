@@ -52,6 +52,31 @@ Jadi, di sini kita juga bertemu dengan bias (vektor) dan bobot (matriks), sepert
 matematisnya bisa kamu dalami sendiri. Yang perlu diketahui sekarang: kita akan memakai kode dari `torch.nn` dan
 menyesuaikan hyperparameter-nya dengan masalah kita. Operasinya akan terlihat jelas saat kita menulis kodenya.
 
+### Apa itu bias?
+
+**Bias** adalah angka yang ditambahkan setelah perkalian. Fungsinya menggeser hasil naik atau turun.
+
+```text
+hasil = (input × bobot) + bias
+```
+
+Contohnya ongkos taksi: 5 ribu per km, ditambah biaya buka pintu 10 ribu.
+
+| Jarak | Tanpa bias (jarak × 5) | Dengan bias (jarak × 5 + 10) |
+| --- | --- | --- |
+| 0 km | 0 | 10 |
+| 2 km | 10 | 20 |
+| 4 km | 20 | 30 |
+
+- **5** adalah **bobot**: seberapa besar pengaruh jarak.
+- **10** adalah **bias**: nilai dasar yang selalu ada, berapa pun jaraknya.
+
+Tanpa bias, input 0 selalu menghasilkan 0, sehingga tarif taksi seperti ini tidak bisa ditiru dengan benar. Singkatnya, bobot
+mengatur **kemiringan** garis, dan bias mengatur **posisinya**.
+
+Nilai bias tidak kita tentukan sendiri. Sama seperti bobot, ia diperbaiki sedikit demi sedikit selama training. Pada
+`nn.Conv2d`, setiap filter punya satu bias. Contoh hitungan di bagian berikutnya memakai bias 0 agar lebih sederhana.
+
 ## Bagaimana feature dibuat
 
 Di CNN, **feature** adalah pola yang ditemukan pada gambar, misalnya garis, tepi, atau sudut. Hasil pencarian satu pola
@@ -118,6 +143,180 @@ Dengan jendela 2 × 2 yang bergeser satu langkah, hasilnya:
 Ukurannya mengecil, tetapi informasi bahwa ada tepi tetap tersimpan. Dalam praktik, jendelanya biasanya bergeser dua
 langkah sehingga pengecilannya lebih besar.
 
+### Mengapa harus ada ReLU?
+
+**Jawaban singkat:** agar model bisa membuat garis yang berbelok. Tanpa ReLU, model hanya bisa membuat garis lurus.
+
+#### Lihat dulu gambarnya
+
+Misalkan model harus menilai kenyamanan ruangan dari suhunya. Pada 20° kita kedinginan (nilai 5), pada 25° terasa pas
+(nilai 10), dan pada 30° kepanasan (nilai 5).
+
+![Garis lurus tidak mengenai tiga titik, garis berbelok mengenai ketiganya](../assets/images/relu-garis.svg)
+
+- **Kiri**: nilainya naik lalu turun, tetapi garis lurus tidak bisa berbalik arah. Digeser atau dimiringkan bagaimana pun,
+  ia tidak akan mengenai ketiga titik.
+- **Kanan**: ReLU membuat garis bisa **berbelok** di 25°, sehingga ketiga titik kena.
+
+Gambar steak atau pizza jauh lebih rumit daripada tiga titik ini, sehingga model butuh banyak sekali belokan.
+
+#### Apa yang dilakukan ReLU?
+
+Aturannya hanya satu: **angka negatif menjadi 0, angka lain dibiarkan**.
+
+| Masuk | Keluar |
+| --- | --- |
+| 3 | 3 |
+| 0 | 0 |
+| -2 | 0 |
+
+Bayangkan sebuah saklar lampu. Angka positif berarti lampu menyala, sedangkan angka negatif membuat lampu mati. Titik saat
+lampu berubah dari mati menjadi menyala itulah tempat garisnya berbelok.
+
+??? example "Lihat hitungan contoh suhu ruangan"
+    Aturan penilaiannya sederhana: **mulai dari 10, lalu kurangi 1 untuk setiap derajat yang meleset dari 25°**.
+
+    Suhu bisa meleset ke dua arah, jadi kita hitung dua potongan:
+
+    - **Potongan panas** = ReLU(suhu - 25)
+    - **Potongan dingin** = ReLU(25 - suhu)
+
+    Ingat aturan ReLU: angka negatif menjadi 0.
+
+    **Suhu 30° (kepanasan)**
+
+    ```text
+    Potongan panas : 30 - 25 =  5  -> positif, tetap 5
+    Potongan dingin: 25 - 30 = -5  -> negatif, jadi 0
+    Nilai          : 10 - 5 - 0 = 5
+    ```
+
+    **Suhu 20° (kedinginan)**
+
+    ```text
+    Potongan panas : 20 - 25 = -5  -> negatif, jadi 0
+    Potongan dingin: 25 - 20 =  5  -> positif, tetap 5
+    Nilai          : 10 - 0 - 5 = 5
+    ```
+
+    **Suhu 25° (pas)**
+
+    ```text
+    Potongan panas : 25 - 25 = 0
+    Potongan dingin: 25 - 25 = 0
+    Nilai          : 10 - 0 - 0 = 10
+    ```
+
+    Jika ketiga hitungan itu dirangkum dalam tabel:
+
+    | Suhu | Keadaan | Potongan panas | Potongan dingin | Nilai |
+    | --- | --- | --- | --- | --- |
+    | 20° | kedinginan | 0 (mati) | 5 | 10 - 0 - 5 = **5** |
+    | 25° | pas | 0 (mati) | 0 (mati) | 10 - 0 - 0 = **10** |
+    | 30° | kepanasan | 5 | 0 (mati) | 10 - 5 - 0 = **5** |
+
+    **Bagaimana jika tanpa ReLU?** Angka negatif tidak diubah menjadi 0. Untuk suhu 30°:
+
+    ```text
+    Potongan panas :  5
+    Potongan dingin: -5
+    Nilai          : 10 - 5 - (-5) = 10   -> salah, seharusnya 5
+    ```
+
+    Potongan -5 malah **menambah** nilai dan menghapus potongan panas. Akibatnya semua suhu mendapat nilai 10. ReLU mencegahnya
+    dengan mematikan potongan yang tidak berlaku.
+
+    Filter pada CNN bekerja dengan cara serupa. Jika polanya ditemukan, angkanya positif dan diteruskan. Jika tidak, angkanya
+    nol atau negatif, dan ReLU mematikannya.
+
+#### Bukankah cukup menambah layer?
+
+Tidak. Tanpa ReLU, dua layer sama saja dengan satu layer:
+
+```text
+Layer 1 : kalikan 2
+Layer 2 : kalikan 3
+Hasilnya: sama dengan satu layer "kalikan 6"
+```
+
+Bayangkan tiap layer seperti mesin pengali: ada angka masuk, dikalikan, lalu hasilnya keluar. Gambar berikut memasukkan angka
+1 dan -1 ke layer yang sama, tanpa dan dengan ReLU.
+
+![Dua layer tanpa ReLU dan dengan ReLU](../assets/images/relu-dua-layer.svg)
+
+!!! note "Jumlah layernya sama"
+    Baris bawah terlihat punya tiga kotak, tetapi layernya tetap **dua**, sama seperti baris atas. ReLU biasanya tidak
+    dihitung sebagai layer karena tidak punya angka yang dipelajari.
+
+    | | Layer 1 dan Layer 2 | ReLU |
+    | --- | --- | --- |
+    | Punya bobot yang dipelajari? | Ya (pengali 2 dan 3) | Tidak |
+    | Tugasnya | mengolah angka | mengubah angka negatif menjadi 0 |
+
+    Di PyTorch, ReLU memang ditulis seperti layer, yaitu `nn.ReLU()`.
+
+**Tanpa ReLU**
+
+| Masuk | Setelah layer 1 (×2) | Setelah layer 2 (×3) | Langsung ×6 |
+| --- | --- | --- | --- |
+| 1 | 2 | 6 | 6 |
+| 4 | 8 | 24 | 24 |
+| -1 | -2 | -6 | -6 |
+
+Dua kolom terakhir **selalu sama**, untuk angka apa pun. Jadi, kedua layer bisa diganti dengan satu layer ×6. Layer kedua
+tidak menambah kemampuan apa-apa.
+
+**Dengan ReLU di antara kedua layer**
+
+| Masuk | Layer 1 (×2) | ReLU | Layer 2 (×3) |
+| --- | --- | --- | --- |
+| 1 | 2 | 2 | 6 |
+| 4 | 8 | 8 | 24 |
+| -1 | -2 | **0** | **0** |
+
+Sekarang coba cari **satu** layer sebagai penggantinya. Agar 1 menjadi 6, layernya harus ×6. Tetapi dengan ×6,
+angka -1 menjadi -6, padahal hasilnya harus 0. Tidak ada satu angka pengali yang cocok untuk keduanya, sehingga kedua layer
+**tidak bisa digabung**.
+
+??? note "Bagaimana dengan bias?"
+    Layer di PyTorch juga menambahkan bias, misalnya "kalikan 2, tambah 1". Tanpa ReLU, hasilnya tetap bisa digabung:
+
+    ```text
+    Layer 1: 2x + 1
+    Layer 2: 3 × (2x + 1) + 4 = 6x + 7
+    ```
+
+    Dua layer itu sama dengan satu layer "kalikan 6, tambah 7".
+
+    Bersama ReLU, bias menentukan **di mana garisnya berbelok**. Pada contoh suhu ruangan, `ReLU(suhu - 25)` memakai bias
+    -25, sehingga garisnya berbelok tepat di 25°.
+
+Jadi, yang berbeda adalah **kemampuannya**, bukan jumlah layernya:
+
+| | Layer yang dipasang | Kemampuannya setara |
+| --- | --- | --- |
+| Tanpa ReLU | 2 | 1 layer |
+| Tanpa ReLU | 100 | tetap 1 layer |
+| Dengan ReLU | 2 | 2 layer, tidak bisa diringkas |
+
+Ditumpuk seratus layer pun, hasilnya tetap satu garis lurus. ReLU di antara layer mencegah penggabungan ini, sehingga setiap
+layer tambahan benar-benar berguna.
+
+#### ReLU pada feature map
+
+Sekarang kembali ke gambar. Filter tepi yang tadi mencari perubahan **gelap ke terang**. Pada gambar berikut, sisi kirinya
+berubah dari gelap ke terang, dan sisi kanannya dari terang ke gelap.
+
+![Feature map sebelum dan sesudah ReLU](../assets/images/relu-feature-map.svg)
+
+- **2** (hijau): pola yang dicari ditemukan, jadi tetap menyala.
+- **-2** (merah): polanya kebalikan dari yang dicari, jadi dimatikan menjadi 0.
+
+Tepi terang ke gelap tidak harus hilang dari model, karena filter lain bisa belajar mendeteksinya.
+
+ReLU bukan satu-satunya pilihan. Kelebihan, kelemahan, dan aktivasi lain dibahas di
+[Fungsi Aktivasi](../pytorch-classification/fungsi-aktivasi.md).
+
 ### Filter dipelajari sendiri oleh model
 
 Pada contoh di atas angka filternya kita pilih sendiri. Pada CNN, angka filter mula-mula **acak**, lalu diperbaiki
@@ -162,5 +361,7 @@ Cara terbaik berlatih adalah dengan menulis kodenya. Sub-bab berikutnya langsung
 - CNN = *convolutional neural network*, model yang baik untuk menemukan pola pada gambar.
 - Susunan umumnya: input layer, convolutional layer, aktivasi non-linear, pooling layer, lalu output layer linear.
 - Convolutional layer menjalankan operasi jendela bergeser dengan bobot dan bias.
+- Bias adalah angka yang ditambahkan setelah perkalian untuk menggeser hasil.
 - Feature map dibuat dengan menggeser filter di atas gambar; angka filter dipelajari selama training.
+- Aktivasi non-linear seperti ReLU diperlukan agar tumpukan layer tidak setara dengan satu layer saja.
 - Ada banyak cara menyusun CNN; contoh ini hanya salah satunya.

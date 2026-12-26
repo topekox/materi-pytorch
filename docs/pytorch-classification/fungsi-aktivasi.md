@@ -59,6 +59,68 @@ mampu membentuk batas yang melengkung.
 | Decision boundary | Garis lurus | Bisa melengkung |
 | Data lingkaran | Tidak bisa dipisahkan | Bisa dipelajari |
 
+??? example "Lihat hitungan contoh suhu ruangan"
+    Misalkan model harus memberi nilai kenyamanan ruangan: 5 pada 20° (kedinginan), 10 pada 25° (pas), dan 5 pada 30°
+    (kepanasan). Nilainya naik lalu turun, sehingga tidak bisa digambarkan dengan satu garis lurus.
+
+    ![Garis lurus tidak mengenai tiga titik, garis berbelok mengenai ketiganya](../assets/images/relu-garis.svg)
+
+    Aturan penilaiannya sederhana: **mulai dari 10, lalu kurangi 1 untuk setiap derajat yang meleset dari 25°**.
+
+    Suhu bisa meleset ke dua arah, jadi kita hitung dua potongan:
+
+    - **Potongan panas** = ReLU(suhu - 25)
+    - **Potongan dingin** = ReLU(25 - suhu)
+
+    Ingat aturan ReLU: angka negatif menjadi 0.
+
+    **Suhu 30° (kepanasan)**
+
+    ```text
+    Potongan panas : 30 - 25 =  5  -> positif, tetap 5
+    Potongan dingin: 25 - 30 = -5  -> negatif, jadi 0
+    Nilai          : 10 - 5 - 0 = 5
+    ```
+
+    **Suhu 20° (kedinginan)**
+
+    ```text
+    Potongan panas : 20 - 25 = -5  -> negatif, jadi 0
+    Potongan dingin: 25 - 20 =  5  -> positif, tetap 5
+    Nilai          : 10 - 0 - 5 = 5
+    ```
+
+    **Suhu 25° (pas)**
+
+    ```text
+    Potongan panas : 25 - 25 = 0
+    Potongan dingin: 25 - 25 = 0
+    Nilai          : 10 - 0 - 0 = 10
+    ```
+
+    Jika ketiga hitungan itu dirangkum dalam tabel:
+
+    | Suhu | Keadaan | Potongan panas | Potongan dingin | Nilai |
+    | --- | --- | --- | --- | --- |
+    | 20° | kedinginan | 0 (mati) | 5 | 10 - 0 - 5 = **5** |
+    | 25° | pas | 0 (mati) | 0 (mati) | 10 - 0 - 0 = **10** |
+    | 30° | kepanasan | 5 | 0 (mati) | 10 - 5 - 0 = **5** |
+
+    **Bagaimana jika tanpa ReLU?** Angka negatif tidak diubah menjadi 0. Untuk suhu 30°:
+
+    ```text
+    Potongan panas :  5
+    Potongan dingin: -5
+    Nilai          : 10 - 5 - (-5) = 10   -> salah, seharusnya 5
+    ```
+
+    Potongan -5 malah **menambah** nilai dan menghapus potongan panas. Akibatnya semua suhu mendapat nilai 10. ReLU mencegahnya
+    dengan mematikan potongan yang tidak berlaku.
+
+    Pada model kita, tiap hidden unit yang diikuti ReLU bekerja dengan cara serupa: aktif di satu sisi garis dan mati di sisi
+    lainnya. Gabungan banyak hidden unit dengan arah garis berbeda dapat mengurung lingkaran bagian dalam, sesuatu yang tidak
+    bisa dilakukan satu garis lurus.
+
 Fungsi aktivasi di antara layer tersembunyi (ReLU) punya tugas berbeda dari aktivasi di output (sigmoid atau softmax).
 Aktivasi di output mengubah logit menjadi probabilitas. Pada kode kita, langkah itu dilakukan di luar model
 (`torch.sigmoid(y_logits)`) karena `BCEWithLogitsLoss` meminta logit.
@@ -100,6 +162,19 @@ plt.plot(relu(A));
 ![Grafik hasil plot](../assets/images/output-fungsi-aktivasi-2.png)
 
 Hasil plotnya sama dengan `torch.relu(A)`: semua nilai negatif menjadi nol, nilai positif tetap.
+
+### Mengapa ReLU populer?
+
+Yang wajib adalah aktivasi **non-linear**, bukan harus ReLU. Pilihan lain misalnya sigmoid, tanh, dan GELU. ReLU sering
+dipilih untuk hidden layer karena:
+
+- hitungannya ringan, cukup `max(0, x)`,
+- gradiennya tetap 1 untuk angka positif. Gradien sigmoid paling besar hanya 0,25, sehingga makin mengecil saat melewati
+  banyak layer dan layer awal menjadi sulit dilatih.
+
+Kelemahannya, neuron yang selalu menghasilkan angka negatif akan terus mengeluarkan 0 dan bisa berhenti belajar.
+
+Peran ReLU pada gambar dan feature map dibahas di [Apa itu CNN](../pytorch-computer-vision/cnn.md).
 
 ## Sigmoid
 
