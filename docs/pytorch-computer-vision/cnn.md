@@ -231,29 +231,37 @@ lampu berubah dari mati menjadi menyala itulah tempat garisnya berbelok.
 
 #### Bukankah cukup menambah layer?
 
-Tidak. Tanpa ReLU, dua layer sama saja dengan satu layer:
+Tidak. Tanpa ReLU, **berapa pun jumlah layernya**, hasilnya sama saja dengan satu layer:
 
 ```text
-Layer 1 : kalikan 2
-Layer 2 : kalikan 3
-Hasilnya: sama dengan satu layer "kalikan 6"
+2 layer: ×2, ×3          -> sama dengan satu layer ×6
+3 layer: ×2, ×3, ×5      -> sama dengan satu layer ×30
+4 layer: ×2, ×3, ×5, ×4  -> sama dengan satu layer ×120
 ```
+
+Begitu seterusnya untuk 10, 100, atau lebih banyak layer. Gambar berikut memakai tiga layer pertama, dan tabel
+sesudahnya memakai dua layer. Keduanya **hanya contoh** agar mudah dihitung.
 
 Bayangkan tiap layer seperti mesin pengali: ada angka masuk, dikalikan, lalu hasilnya keluar. Gambar berikut memasukkan angka
 1 dan -1 ke layer yang sama, tanpa dan dengan ReLU.
 
-![Dua layer tanpa ReLU dan dengan ReLU](../assets/images/relu-dua-layer.svg)
+![Banyak layer tanpa ReLU dan dengan ReLU](../assets/images/relu-banyak-layer.svg)
 
 !!! note "Jumlah layernya sama"
-    Baris bawah terlihat punya tiga kotak, tetapi layernya tetap **dua**, sama seperti baris atas. ReLU biasanya tidak
-    dihitung sebagai layer karena tidak punya angka yang dipelajari.
+    Baris bawah terlihat lebih panjang isinya, tetapi jumlah layernya **sama** dengan baris atas. ReLU di antara layer
+    biasanya tidak dihitung sebagai layer karena tidak punya angka yang dipelajari.
 
-    | | Layer 1 dan Layer 2 | ReLU |
+    | | Layer 1, 2, 3, dan seterusnya | ReLU |
     | --- | --- | --- |
-    | Punya bobot yang dipelajari? | Ya (pengali 2 dan 3) | Tidak |
+    | Punya bobot yang dipelajari? | Ya (pengali 2, 3, dan 5) | Tidak |
     | Tugasnya | mengolah angka | mengubah angka negatif menjadi 0 |
 
     Di PyTorch, ReLU memang ditulis seperti layer, yaitu `nn.ReLU()`.
+
+Sekarang kita hitung lebih rinci dengan contoh dua layer saja. Kotak ReLU pada gambar ini juga bukan layer, jadi kedua baris
+tetap berisi dua layer.
+
+![Contoh dua layer tanpa ReLU dan dengan ReLU](../assets/images/relu-dua-layer.svg)
 
 **Tanpa ReLU**
 
@@ -291,13 +299,14 @@ angka -1 menjadi -6, padahal hasilnya harus 0. Tidak ada satu angka pengali yang
     Bersama ReLU, bias menentukan **di mana garisnya berbelok**. Pada contoh suhu ruangan, `ReLU(suhu - 25)` memakai bias
     -25, sehingga garisnya berbelok tepat di 25°.
 
-Jadi, yang berbeda adalah **kemampuannya**, bukan jumlah layernya:
+Hal yang sama berlaku untuk jumlah layer berapa pun. Yang berbeda adalah **kemampuannya**, bukan jumlah layernya:
 
 | | Layer yang dipasang | Kemampuannya setara |
 | --- | --- | --- |
 | Tanpa ReLU | 2 | 1 layer |
 | Tanpa ReLU | 100 | tetap 1 layer |
 | Dengan ReLU | 2 | 2 layer, tidak bisa diringkas |
+| Dengan ReLU | 100 | jauh lebih banyak dari 1 layer |
 
 Ditumpuk seratus layer pun, hasilnya tetap satu garis lurus. ReLU di antara layer mencegah penggabungan ini, sehingga setiap
 layer tambahan benar-benar berguna.
