@@ -173,6 +173,22 @@ Aturannya hanya satu: **angka negatif menjadi 0, angka lain dibiarkan**.
 Bayangkan sebuah saklar lampu. Angka positif berarti lampu menyala, sedangkan angka negatif membuat lampu mati. Titik saat
 lampu berubah dari mati menjadi menyala itulah tempat garisnya berbelok.
 
+**Apakah ReLU hanya peredam?** Bukan. ReLU lebih mirip **pintu satu arah**: angka positif lewat tanpa berubah, angka negatif
+ditahan seluruhnya. Peredam mengecilkan semua angka dengan cara yang sama.
+
+| Masuk | Peredam (×0,5) | ReLU |
+| --- | --- | --- |
+| 6 | 3 | **6** (lewat utuh) |
+| 2 | 1 | **2** (lewat utuh) |
+| -2 | -1 | **0** (ditahan) |
+| -6 | -3 | **0** (ditahan) |
+
+Perbedaan ini penting. Peredam hanyalah perkalian biasa, sehingga grafiknya tetap garis lurus. ReLU memperlakukan angka
+positif dan negatif **secara berbeda**, dan itulah yang membuat garisnya berbelok.
+
+ReLU sendiri tidak belajar apa-apa. Bobot dan bias yang menentukan di mana dan ke arah mana garisnya berbelok, sedangkan ReLU
+membuat belokan itu mungkin terjadi.
+
 ??? example "Lihat hitungan contoh suhu ruangan"
     Aturan penilaiannya sederhana: **mulai dari 10, lalu kurangi 1 untuk setiap derajat yang meleset dari 25°**.
 
@@ -307,6 +323,22 @@ Hal yang sama berlaku untuk jumlah layer berapa pun. Yang berbeda adalah **kemam
 | Tanpa ReLU | 100 | tetap 1 layer |
 | Dengan ReLU | 2 | 2 layer, tidak bisa diringkas |
 | Dengan ReLU | 100 | jauh lebih banyak dari 1 layer |
+
+??? question "Jadi, dengan atau tanpa ReLU hasilnya sama saja?"
+    Tidak. Yang sama hanya **jumlah layernya**, karena ReLU cuma disisipkan di antara layer. **Hasilnya berbeda.** Dengan tiga
+    layer pada gambar pertama (×2, ×3, ×5):
+
+    | Masuk | Tanpa ReLU | Dengan ReLU |
+    | --- | --- | --- |
+    | 1 | 30 | 30 |
+    | -1 | **-30** | **0** |
+
+    Untuk angka 1 hasilnya memang sama. Bedanya baru terlihat pada -1, karena ReLU menahan angka negatif.
+
+    Bayangkan dua tim yang sama-sama beranggota 100 orang:
+
+    - **Tanpa ReLU**: pekerjaan seluruh tim sebenarnya bisa dikerjakan satu orang. Anggotanya 100, hasilnya seperti 1 orang.
+    - **Dengan ReLU**: setiap orang bisa menambahkan sesuatu yang baru, sehingga 100 orang benar-benar berguna.
 
 Ditumpuk seratus layer pun, hasilnya tetap satu garis lurus. ReLU di antara layer mencegah penggabungan ini, sehingga setiap
 layer tambahan benar-benar berguna.
