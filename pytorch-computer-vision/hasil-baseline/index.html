@@ -13134,6 +13134,38 @@ berapa sampel yang sudah dilihat dari 60.000. Training tiga epoch berjalan cepat
 <li>Loss latih dan loss uji sama-sama menurun (di kisaran sekitar 0,45 sampai 0,48).</li>
 <li>Waktu training sekitar 20 detik di CPU.</li>
 </ul>
+<p>Contoh lain, dari satu kali menjalankan di Google Colab dengan CPU (27,9 detik):</p>
+<table>
+<thead>
+<tr>
+<th>Epoch</th>
+<th>Loss latih</th>
+<th>Loss uji</th>
+<th>Akurasi uji</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0,59039</td>
+<td>0,50954</td>
+<td>82,04%</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0,47633</td>
+<td>0,47989</td>
+<td>83,20%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0,45503</td>
+<td>0,47664</td>
+<td>83,43%</td>
+</tr>
+</tbody>
+</table>
+<p>Output lengkapnya ada di sub-bab <a href="../training-loop-batch/">Training Loop per Batch</a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Angkamu bisa berbeda</p>
 <p>Angka bisa sedikit berbeda dari di atas karena sifat acak machine learning, walau seed sudah diatur. Yang penting masih berada
