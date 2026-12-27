@@ -53,6 +53,14 @@ Shape after flattening: torch.Size([1, 784]) -> [color_channels, height*width]
 Bentuk berubah dari `[1, 28, 28]` menjadi `[1, 784]`. Semua nilai kini ada dalam satu vektor besar (dan `squeeze()`
 akan membuang dimensi tambahan). Angka 784 berasal dari 28 × 28: satu nilai per piksel.
 
+Ilustrasi berikut memakai gambar sepatu bot `train_data[0]` dari sub-bab [Visualisasi Gambar](visualisasi-gambar.md):
+
+![nn.Flatten menyambung 28 baris piksel gambar sepatu bot menjadi satu vektor berisi 784 nilai](../assets/images/fashion-mnist-flatten.svg)
+
+- Baris 0 menempati posisi 0–27 di vektor, baris 1 posisi 28–55, dan seterusnya sampai baris 27 di posisi 756–783.
+- Piksel di baris `b` dan kolom `k` pindah ke posisi `b × 28 + k`. Misalnya baris 14 kolom 0 ada di posisi 392.
+- Tidak ada nilai yang dihitung atau dibuang. `nn.Flatten` juga tidak punya parameter yang dipelajari.
+
 Konsepnya mirip dengan contoh sebelumnya (mobil swakemudi yang menyandikan delapan kamera menjadi satu ruang vektor):
 kita mengondensasi informasi menjadi satu ruang vektor tunggal. Kasus kita lebih sederhana karena hanya satu gambar.
 
