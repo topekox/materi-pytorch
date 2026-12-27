@@ -22,6 +22,16 @@ Hasil yang diamati pada percobaan di sini:
 - Loss latih dan loss uji sama-sama menurun (di kisaran sekitar 0,45 sampai 0,48).
 - Waktu training sekitar 20 detik di CPU.
 
+Contoh lain, dari satu kali menjalankan di Google Colab dengan CPU (27,9 detik):
+
+| Epoch | Loss latih | Loss uji | Akurasi uji |
+| --- | --- | --- | --- |
+| 0 | 0,59039 | 0,50954 | 82,04% |
+| 1 | 0,47633 | 0,47989 | 83,20% |
+| 2 | 0,45503 | 0,47664 | 83,43% |
+
+Output lengkapnya ada di sub-bab [Training Loop per Batch](training-loop-batch.md).
+
 !!! note "Angkamu bisa berbeda"
     Angka bisa sedikit berbeda dari di atas karena sifat acak machine learning, walau seed sudah diatur. Yang penting masih berada
     di "kisaran yang sama". Jika akurasimu 25% (bukan 83%), kemungkinan ada yang salah. Jika 83,6%, itu wajar. Untuk

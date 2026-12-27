@@ -15,6 +15,76 @@ agar data dan `helper_functions.py` diunduh lagi.
     dalam loop batch. Inilah salah satu keuntungan mini-batch: selain lebih hemat memori (tidak memuat 60.000 gambar sekaligus),
     model diperbarui setiap batch, bukan menunggu melihat seluruh dataset.
 
+## Contoh untuk pemula: memperbarui sekali per batch
+
+Bayangkan kamu berlatih 60.000 soal:
+
+- **Sekali per epoch:** kamu mengerjakan semua soal dulu, baru melihat kunci jawaban. Kamu hanya punya **satu** kesempatan
+  memperbaiki cara mengerjakan.
+- **Sekali per batch:** setiap selesai 32 soal, kamu melihat kunci jawaban dan memperbaiki caramu. Soal berikutnya dikerjakan
+  dengan cara yang sudah diperbaiki.
+
+Di sini soal adalah gambar, kunci jawaban adalah label, dan memperbaiki cara adalah `optimizer.step()`.
+
+| | Sekali per epoch | Sekali per batch (32 gambar) |
+| --- | --- | --- |
+| Pembaruan dalam 1 epoch | 1 | 60.000 ÷ 32 = 1.875 |
+| Pembaruan dalam 3 epoch | 3 | 5.625 |
+
+### Contoh dengan angka kecil
+
+Misalkan hanya ada empat data dengan pola `y = 2 × x`. Model punya satu bobot `w` yang dimulai dari 0, dan jawaban yang benar adalah
+`w = 2`. Dengan `batch_size=2`, empat data itu menjadi dua batch:
+
+```python
+import torch
+
+X = torch.tensor([1., 2., 3., 4.])
+y = torch.tensor([2., 4., 6., 8.])   # polanya y = 2 * x
+
+w = torch.tensor(0., requires_grad=True)   # bobot awal
+optimizer_contoh = torch.optim.SGD([w], lr=0.01)
+
+batch_size = 2
+for i in range(0, len(X), batch_size):
+    X_batch, y_batch = X[i:i+batch_size], y[i:i+batch_size]
+
+    loss = ((w * X_batch - y_batch) ** 2).mean()   # loss untuk batch ini saja
+    optimizer_contoh.zero_grad()
+    loss.backward()
+    optimizer_contoh.step()                        # w berubah di sini
+
+    print(f"Batch {i // batch_size}: w = {w.item():.3f}")
+```
+
+```text title="Output"
+Batch 0: w = 0.100
+Batch 1: w = 0.575
+```
+
+!!! warning "Jangan memakai nama `optimizer` di contoh ini"
+    Contoh ini sengaja memakai nama `optimizer_contoh`. Jika dinamai `optimizer`, ia menimpa optimizer milik `model_0` dari sub-bab
+    sebelumnya. Training loop di bawah tetap berjalan tanpa error, tetapi yang diperbarui adalah `w`, bukan `model_0`. Tandanya: loss
+    sama persis di setiap epoch dan akurasinya sekitar 10%, setara menebak asal.
+
+Yang terjadi:
+
+1. **Batch 0** (data 1 dan 2): gradiennya -10, jadi `w` = 0 - 0,01 × (-10) = **0,1**.
+2. **Batch 1** (data 3 dan 4): prediksi dihitung dengan `w` yang **baru**, yaitu 0,1. Gradiennya -47,5, jadi `w` = 0,1 - 0,01 × (-47,5)
+   = **0,575**.
+
+Sekarang ubah menjadi `batch_size = 4`, sehingga semua data masuk sekaligus. Dalam satu epoch `w` hanya berubah satu kali:
+
+```text title="Output"
+Batch 0: w = 0.300
+```
+
+Dengan data dan jumlah epoch yang sama, dua pembaruan membawa `w` lebih dekat ke 2 (0,575) daripada satu pembaruan (0,3).
+
+!!! note "Batch kecil tidak selalu lebih baik"
+    Setiap batch hanya mewakili sebagian data, jadi arah perbaikannya bisa sedikit meleset. Batch yang terlalu kecil juga bisa membuat
+    training lebih lama. Ukuran 32 adalah titik awal yang umum.
+
 ## Rencana
 
 1. Loop melalui epoch.
@@ -103,6 +173,52 @@ total_train_time_model_0 = print_train_time(start=train_time_start_on_cpu,
                                             end=train_time_end_on_cpu,
                                             device=str(next(model_0.parameters()).device))
 ```
+
+Contoh hasil saat dijalankan di Google Colab dengan CPU:
+
+```text title="Output"
+100%|██████████| 3/3 [00:27<00:00,  9.18s/it]
+Epoch: 0
+---------
+Looked at 0/60000 samples
+Looked at 12800/60000 samples
+Looked at 25600/60000 samples
+Looked at 38400/60000 samples
+Looked at 51200/60000 samples
+Train loss: 0.59039 | Test loss: 0.50954, Test acc: 82.04
+Epoch: 1
+---------
+Looked at 0/60000 samples
+Looked at 12800/60000 samples
+Looked at 25600/60000 samples
+Looked at 38400/60000 samples
+Looked at 51200/60000 samples
+Train loss: 0.47633 | Test loss: 0.47989, Test acc: 83.20
+Epoch: 2
+---------
+Looked at 0/60000 samples
+Looked at 12800/60000 samples
+Looked at 25600/60000 samples
+Looked at 38400/60000 samples
+Looked at 51200/60000 samples
+Train loss: 0.45503 | Test loss: 0.47664, Test acc: 83.43
+Train time on cpu: 27.858263 seconds
+```
+
+Jumlah angka di belakang koma dan panjang garis pemisahnya sedikit berbeda dari kode di atas karena format cetak di notebook-nya
+berbeda. Nilai loss, akurasi, dan waktumu juga bisa sedikit berbeda.
+
+Baris pertama adalah progress bar `tqdm`. Di Colab, bagian balok tampil sebagai batang berwarna yang terisi selama training:
+
+| Bagian | Artinya |
+| --- | --- |
+| `100%` dan balok | semua epoch sudah selesai |
+| `3/3` | 3 dari 3 epoch, karena yang dibungkus `tqdm` adalah `range(epochs)` |
+| `00:27` | waktu yang sudah berjalan: 27 detik |
+| `00:00` | perkiraan sisa waktu: 0 detik |
+| `9.18s/it` | rata-rata 9,18 detik per iterasi, di sini per epoch |
+
+Loss turun dan akurasi uji naik di setiap epoch. Itu tanda bahwa model memang belajar.
 
 Penjelasan:
 
