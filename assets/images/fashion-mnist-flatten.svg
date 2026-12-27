@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 604" width="1100" height="604" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1100" height="604" fill="#ffffff"/>
+<text x="550" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">nn.Flatten() menyambung 28 baris piksel menjadi satu vektor</text>
+<text x="170" y="74" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">1. Gambar [1, 28, 28]</text>
+<image x="30" y="90" width="280" height="280" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAEYCAAAAACi5bZQAAAFVUlEQVR42u2dO29UVxSF94ztwRhs3sYEELEUXk0EyhMFuUCABBWCCFqCaKjzDyhAghoqSnoKFBKU3kRJpESmSEFChIwRBhsb8Rhie2y6vYu9dDDBgJj5VrU09r33zDfnSEtb+55jhhBCCCGEEEIIIYQQQgghhBBCCCH0Iany/h88J/7a7W63ux+Ld2lzN/MGXz3GUmVuaAEGMIABDGAAAxjAfKhqf/+/SMPdJ+5Ouqu7e+buhbtfi3m3Ip5WKV7RxoxhKQEGMIABDGAAAxiS7wKrTSTfPe72urvrbpG7Lnf73F1yN2q5gtsQI1jqbtbdc2YMSwkwgAEMYAADGMCQfBdYU+KzL9x9XKzCXne30905d7+7u+nuL3dfiqcNurvBjGEpAQYwgAEMYAADGKPP92119+4T6XW5u2nLldnQb+7+Fpk6ntYn7hfXfuvuIjOGpQQYwAAGMIABDGBIvgt860i+v1iu9FqxL1fVi1+IhPyHu1viLgfc9btbz4xhKQEGMIABDGAAAxij2+F1NTfP/5twt87ye23R3dthuUM38u5ikXxjX4hdYib0uvuJGcNSAgxgAAMYwAAGMCTfd6CuYk9vvHP22N0jy1Xi2eKODl3iXbe4YiMzhqUEGMAABjCAAQxgSL62EN0OagezqNt+ZLmCG/0MNfFZ7G+2zN24SLlx7VN3Pe6GxFg+Z8awlAADGMAABjCAAQzJ1/5/t4PaweyY5R6HB+46LVdml1iu0U6Jrohp8eXifqvcXXC3Q1zBjGEpAQYwgAEMYAADGOMNt9cO1erMiK/c/WC55lsVyVd1946LLuAOkZUnrPRO3Hl3l5kxLCXAAAYwgAEMYABjrVTzrRQ7byvz3HGsfIrwNcu9C3XRpxCV44diVJ1iLFYcX1z7qeUOYmYMSwkwgAEMYAADGMC0QvJVPQkzb3DrAXdH3H0jUu64yLvtYizPxUgXiQw8J64w8YxI3IfdXWXGsJQAAxjAAAYwgAGMtXq3w0rLb6RtsdyrGylyq5W6GKbFfmT3LHcs1ESH7pR4m21QdEUMiJrvY/GMOO94OzOGpQQYwAAGMIABDGBaIPnGnren3a2xfKpaQ9ReJy1XibuKp6rVxcnCRy2fQNztboWVTry4La54Yrn6u1gk5B4xZmYMSwkwgAEMYAADGMA0W/KN9HrDclV3pth1YCID14uPi13IVrs77m6/u1OW68BROf5X5N3NVqoNd4hcXBPfbRMzhqUEGMAABjCAAQxgmjb5nnB71t0/luuiS0VvrYlkGdl2WKTXNeIX6XN3yHLXbr/YqeEz4aoi71ZFylXl7hj918wYlhJgAAMYwAAGMIBpVrWPiqTaI+qswyID18QVcb7aHXFFXdw56spX3N203NmwUmTbSdE33CjWfNVZbzXRucyMYSkBBjCAAQxgAAOYZku+I5b3RBgWddbVIm2OWd5xrF3UhjtELbdb/DZj4k2zZ2JUE+IZYyIDzxTfp+sTb73tYMawlAADGMAABjCAAUzTJt8/LVdcv7Pcp3BbVGtV9bdTfBZdwP9ZrsyqXcjuW67RNkS6VmNRFeHJYi7uF7s8MGNYSoABDGAAAxjAAMZaYFezg+6+d7fWcn13srjfg9qdt008eK54DltNfFYpfpFRK+3iOytqvkOWd5dgxrCUAAMYwAAGMIABTLMl32rxHLbQHndn3PVafq+tKlKuOpdCJdXIwCNiVE/FnU1cOy1qyDGqny3vpjbIjGEpAQYwgAEMYAADGE6ymKe2Wd69IbpxN1h+621K7CTBjGEpAQYwgAEMAgxgAIMQQgghhBBCCCGEEEIIvVIvARgU2v4xLaTRAAAAAElFTkSuQmCC"/>
+<rect x="30" y="90" width="280" height="10" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<text x="318" y="100" text-anchor="start" font-size="13" font-weight="700" fill="#2563eb">baris 0</text>
+<rect x="30" y="230" width="280" height="10" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+<text x="318" y="240" text-anchor="start" font-size="13" font-weight="700" fill="#16a34a">baris 14</text>
+<rect x="30" y="290" width="280" height="10" fill="none" stroke="#ea580c" stroke-width="2.5"/>
+<text x="318" y="300" text-anchor="start" font-size="13" font-weight="700" fill="#ea580c">baris 20</text>
+<rect x="30" y="360" width="280" height="10" fill="none" stroke="#9333ea" stroke-width="2.5"/>
+<text x="318" y="370" text-anchor="start" font-size="13" font-weight="700" fill="#9333ea">baris 27</text>
+<text x="170" y="394" text-anchor="middle" font-size="13" font-weight="400" fill="#334155">28 baris × 28 kolom, 1 kanal warna</text>
+<line x1="384" y1="230" x2="452" y2="230" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="780" y="74" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">2. Ambil baris satu per satu, dari atas ke bawah</text>
+<text x="470" y="112" text-anchor="start" font-size="14" font-weight="700" fill="#2563eb">baris 0</text>
+<image x="544" y="92" width="392" height="28" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYgAAAAcCAAAAABeqHcbAAAAIklEQVR42u3BAQ0AAADCoPdPbQ43oAAAAAAAAAAAAADgwwAq/AABPsrB1wAAAABJRU5ErkJggg=="/>
+<rect x="544" y="92" width="392" height="28" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<text x="950" y="112" text-anchor="start" font-size="13" font-weight="700" fill="#2563eb">posisi 0–27</text>
+<text x="470" y="192" text-anchor="start" font-size="14" font-weight="700" fill="#16a34a">baris 14</text>
+<image x="544" y="172" width="392" height="28" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYgAAAAcCAAAAABeqHcbAAAAeUlEQVR42u3ROwqEQBREUT/grMTtuFnXZSKIwTC2cSUvEsbg3KygUbpP3xX1scZYQ3HyG+vqnmiLdcQ6Y02xWqxfcaNW3OFT/GEvvjnHWmKtxXvqb4EAIRAgBAKEQIAQCBACAUIgQAgECIEAIRAgBAKEQAgECIF4czcsKAs4rqODeAAAAABJRU5ErkJggg=="/>
+<rect x="544" y="172" width="392" height="28" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+<text x="950" y="192" text-anchor="start" font-size="13" font-weight="700" fill="#16a34a">posisi 392–419</text>
+<text x="470" y="272" text-anchor="start" font-size="14" font-weight="700" fill="#ea580c">baris 20</text>
+<image x="544" y="252" width="392" height="28" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYgAAAAcCAAAAABeqHcbAAAAjElEQVR42u3RsQ2CQACFYbAwmogmtjbswwwMw4xMwAY2RgLB0Pqaqym+1/3J5S6Xr+6q/w1Rl6g56hN1izpH3aO+UVPhlmvh9UfUK2qMaqOeUUvUO2otnNyimqhfVF34UR91quwQAwHCQIAwECAMBAgDAcJAgDAQIAwECAMBwkCAMBAgDISBAGEgjrwdxBENeyvxFG0AAAAASUVORK5CYII="/>
+<rect x="544" y="252" width="392" height="28" fill="none" stroke="#ea580c" stroke-width="2.5"/>
+<text x="950" y="272" text-anchor="start" font-size="13" font-weight="700" fill="#ea580c">posisi 560–587</text>
+<text x="470" y="352" text-anchor="start" font-size="14" font-weight="700" fill="#9333ea">baris 27</text>
+<image x="544" y="332" width="392" height="28" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYgAAAAcCAAAAABeqHcbAAAAIklEQVR42u3BAQ0AAADCoPdPbQ43oAAAAAAAAAAAAADgwwAq/AABPsrB1wAAAABJRU5ErkJggg=="/>
+<rect x="544" y="332" width="392" height="28" fill="none" stroke="#9333ea" stroke-width="2.5"/>
+<text x="950" y="352" text-anchor="start" font-size="13" font-weight="700" fill="#9333ea">posisi 756–783</text>
+<text x="740" y="150" text-anchor="middle" font-size="22" font-weight="700" fill="#475569">...</text>
+<text x="740" y="230" text-anchor="middle" font-size="22" font-weight="700" fill="#475569">...</text>
+<text x="740" y="310" text-anchor="middle" font-size="22" font-weight="700" fill="#475569">...</text>
+<line x1="740" y1="372" x2="740" y2="412" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="756" y="397" text-anchor="start" font-size="13" font-weight="400" fill="#334155">sambung ujung ke ujung</text>
+<text x="40" y="436" text-anchor="start" font-size="16" font-weight="700" fill="#1e3a8a">3. Vektor [1, 784]</text>
+<image x="40" y="452" width="1020" height="44" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAADEAAAAAsCAAAAAD6LnPkAAAEKElEQVR42u3XPYjlVxnA4d/cydzJjLO7mvixRkGDRqOFRMRvsRAUtBCNwU5QI4K1nZ0WERIsbNLEUitLkSiCYhODEQQDWviFqAu6WTfqullmZ3Zs3oE/wxazayGE54HL3Ln/e857Pt5zLu9G/F9tVEfz/kz1gerJxbPN6uAmbVq0uxWb1WH1xuoL1QvVT6pr1c9PxFjN34MTbW/Futqvvjivv1S/rnari9W3qr+daLNX3aiu/g/r+kT1yerP8/ph9fZqq/pF9Wz1m+pd1Turp6qfVf+8jb37cPVo9dLq+oy96pnqdzP/jer8PH+meqh6vPrxKeO02POnq9cvnh1MjGYfb1S/rH47zz5a3Vu95jbX8snqrZMr27OG2xPrcOKt5v2qemX1g+pTtxnvp9UbZv+vz578Y+Z8Y5GbuxPzVYu9PO2+HY93b9ZqY+azri5MTr6vujRx1tWV6uzk01718OTSrZyDh6tvVn+fudyY+V2feezPZzvz99XV16oHpt3Tp4h1x+LMvrv6/sxtNX3uzf+XZi+3qpdUlxc59Fj17RNrtrm4E5Z5vnSp+s/kynry9XDaHk277Xn2r/n8vurj1fdOec98cHLr/XOmLk5/d067q9PH9mIMB/PaqV5efbf63E36vqu6p3rTrP2D1ZsX63d9+rgw67au7p592517ZG/GeLy3W5NPb5kY7509fcXcGcfr8/yMcXdxZ7wwuf3pybUz1csW5/8P89m/Z947E//s9LM599o90/fh4l7dnP6PnZu1+Wz1kepLM89r1R8n1n2L+W5N7PX0+7rq89XXq9/POPZmH5rvn5vzc2Hmv5o9/MTs372Ti++Y12pirSbOcS5uVe+p3lZ9ddpem9zbm++enfn9aT7bme+cm7vw2VnHuybG87O/+zOfM4v7Zqf6zOT3E9VzM867p92VGdMd02Z3Ym7N2I9mr4/PxuVZl+cm5sEit85PzO9U36i+Mrl6Yc7Mten7zMx7PXu5P/GPZo8PZiyHizthezHX4znszro/ujjzH6u+PHfSxfn+cZ6up7/NxW/g1uI8bC1+szYWv+/rGc/56leT06sT98iHqkfmN+TcPN+ceIeL/o6qv07bK/OdFnfM1Wn7ozk/T53i3rx/cvJy9drJm/3JZW5uZQkAAAAFBAAAoIAAAAAUEAAAgAICAABQQAAAAAoIAAAABQQAAKCAAAAAFBAAAIACAgAAUEAAAAAKCAAAAAUEAACggAAAABQQAACAAgIAAFBAAAAACggAAAAFBAAAoIAAAAAUEAAAgAICAABQQAAAAAoIAABAAQEAAKCAAAAAFBAAAIACAgAAUEAAAAAKCAAAQAEBAACggAAAABQQAACAAgIAAFBAAAAACggAAEABAQAAoIAAAAAUEAAAgAICAABQQAAAAAoIAADgxem/rBraWLTM2YIAAAAASUVORK5CYII="/>
+<rect x="40" y="452" width="1020" height="44" fill="none" stroke="#94a3b8" stroke-width="1"/>
+<rect x="40.0" y="450" width="36.4" height="48" fill="none" stroke="#2563eb" stroke-width="3"/>
+<text x="58.2" y="518" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb">baris 0</text>
+<rect x="550.0" y="450" width="36.4" height="48" fill="none" stroke="#16a34a" stroke-width="3"/>
+<text x="568.2" y="518" text-anchor="middle" font-size="13" font-weight="700" fill="#16a34a">baris 14</text>
+<rect x="768.6" y="450" width="36.4" height="48" fill="none" stroke="#ea580c" stroke-width="3"/>
+<text x="786.8" y="518" text-anchor="middle" font-size="13" font-weight="700" fill="#ea580c">baris 20</text>
+<rect x="1023.6" y="450" width="36.4" height="48" fill="none" stroke="#9333ea" stroke-width="3"/>
+<text x="1041.8" y="518" text-anchor="middle" font-size="13" font-weight="700" fill="#9333ea">baris 27</text>
+<text x="550" y="556" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">1 × 28 × 28 = 784 nilai. Nilai tiap piksel tetap sama, hanya susunannya yang berubah.</text>
+<text x="550" y="582" text-anchor="middle" font-size="14" font-weight="400" fill="#334155">Vektor ini yang masuk ke layer linear: nn.Linear(in_features=784, ...)</text>
+</svg>

@@ -13198,6 +13198,13 @@ bisa dipakai sendiri.</p>
 </span></code></pre></div>
 <p>Bentuk berubah dari <code>[1, 28, 28]</code> menjadi <code>[1, 784]</code>. Semua nilai kini ada dalam satu vektor besar (dan <code>squeeze()</code>
 akan membuang dimensi tambahan). Angka 784 berasal dari 28 × 28: satu nilai per piksel.</p>
+<p>Ilustrasi berikut memakai gambar sepatu bot <code>train_data[0]</code> dari sub-bab <a href="../visualisasi-gambar/">Visualisasi Gambar</a>:</p>
+<p><img alt="nn.Flatten menyambung 28 baris piksel gambar sepatu bot menjadi satu vektor berisi 784 nilai" src="../../assets/images/fashion-mnist-flatten.svg" /></p>
+<ul>
+<li>Baris 0 menempati posisi 0–27 di vektor, baris 1 posisi 28–55, dan seterusnya sampai baris 27 di posisi 756–783.</li>
+<li>Piksel di baris <code>b</code> dan kolom <code>k</code> pindah ke posisi <code>b × 28 + k</code>. Misalnya baris 14 kolom 0 ada di posisi 392.</li>
+<li>Tidak ada nilai yang dihitung atau dibuang. <code>nn.Flatten</code> juga tidak punya parameter yang dipelajari.</li>
+</ul>
 <p>Konsepnya mirip dengan contoh sebelumnya (mobil swakemudi yang menyandikan delapan kamera menjadi satu ruang vektor):
 kita mengondensasi informasi menjadi satu ruang vektor tunggal. Kasus kita lebih sederhana karena hanya satu gambar.</p>
 <h2 id="mengapa-diratakan">Mengapa diratakan?<a class="headerlink" href="#mengapa-diratakan" title="Permanent link">&para;</a></h2>
