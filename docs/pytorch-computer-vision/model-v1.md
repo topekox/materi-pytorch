@@ -83,6 +83,65 @@ Jika GPU aktif, hasilnya perangkat `cuda` dengan indeks 0, yaitu GPU pertama yan
 
 Sekarang `model_1` sudah dibuat. Berikutnya: loss function dan optimizer. Petunjuknya, keduanya bisa sama persis dengan `model_0`.
 
+## Kode lengkap
+
+Semua kode yang dibutuhkan halaman ini, berurutan dan bisa langsung dijalankan.
+
+```python
+import torch
+from torch import nn
+from torchvision import datasets
+from torchvision.transforms import ToTensor
+
+# Data latih
+train_data = datasets.FashionMNIST(
+    root="data",             # tujuan unduhan
+    train=True,              # data latih
+    download=True,           # unduh jika belum ada
+    transform=ToTensor(),    # ubah gambar menjadi tensor
+    target_transform=None    # label dibiarkan apa adanya
+)
+
+# Data uji
+test_data = datasets.FashionMNIST(
+    root="data",
+    train=False,             # data uji
+    download=True,
+    transform=ToTensor(),
+    target_transform=None
+)
+
+class_names = train_data.classes
+
+# Kode device agnostic
+device = "cuda" if torch.cuda.is_available() else "cpu"
+device
+
+class FashionMNISTModelV1(nn.Module):
+    def __init__(self, input_shape: int, hidden_units: int, output_shape: int):
+        super().__init__()
+        self.layer_stack = nn.Sequential(
+            nn.Flatten(),  # ratakan input menjadi satu vektor
+            nn.Linear(in_features=input_shape, out_features=hidden_units),
+            nn.ReLU(),     # fungsi non-linear
+            nn.Linear(in_features=hidden_units, out_features=output_shape),
+            nn.ReLU()      # fungsi non-linear
+        )
+
+    def forward(self, x: torch.Tensor):
+        return self.layer_stack(x)
+
+torch.manual_seed(42)
+model_1 = FashionMNISTModelV1(input_shape=784,                  # keluaran Flatten (28 * 28)
+                              hidden_units=10,                  # sama seperti model sebelumnya
+                              output_shape=len(class_names)     # satu neuron per kelas
+                              ).to(device)                      # kirim ke device target
+
+model_1
+
+next(model_1.parameters()).device
+```
+
 ## Ringkasan
 
 - `FashionMNISTModelV1` = `FashionMNISTModelV0` + dua `nn.ReLU()`.

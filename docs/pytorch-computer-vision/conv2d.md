@@ -106,6 +106,35 @@ Ubah nilai-nilai ini dan lihat bentuk keluarannya:
 
 Cobalah sendiri dengan berbagai nilai pada gambar dummy. Apa yang terjadi jika `out_channels` diubah menjadi 64? Coba lihat.
 
+## Kode lengkap
+
+Semua kode yang dibutuhkan halaman ini, berurutan dan bisa langsung dijalankan.
+
+```python
+import torch
+from torch import nn
+
+torch.manual_seed(42)
+
+# Satu batch gambar acak: [batch, kanal warna, tinggi, lebar] (color channels first)
+images = torch.randn(size=(32, 3, 64, 64))
+test_image = images[0]
+
+print(f"Image batch shape: {images.shape}")
+print(f"Single image shape: {test_image.shape}")
+
+torch.manual_seed(42)
+
+conv_layer = nn.Conv2d(in_channels=3,      # sama dengan jumlah kanal warna gambar
+                       out_channels=10,    # jumlah hidden unit
+                       kernel_size=3,      # kernel 3 x 3
+                       stride=1,
+                       padding=0)
+
+conv_output = conv_layer(test_image.unsqueeze(dim=0))
+conv_output.shape
+```
+
 ## Ringkasan
 
 - `nn.Conv2d` menggeser kernel (filter) di atas gambar dengan `stride` tertentu, dan `padding` menambahkan piksel di tepi.

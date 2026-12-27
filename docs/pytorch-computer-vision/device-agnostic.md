@@ -42,6 +42,18 @@ non-linearitas dan berjalan di GPU bisa lebih baik?
 
 Tantangannya: buat model dengan fungsi non-linear, jalankan di GPU, dan lihat hasilnya. Kita kerjakan bersama di sub-bab berikutnya.
 
+## Kode lengkap
+
+Semua kode yang dibutuhkan halaman ini, berurutan dan bisa langsung dijalankan.
+
+```python
+import torch
+
+# Kode device agnostic
+device = "cuda" if torch.cuda.is_available() else "cpu"
+device
+```
+
 ## Ringkasan
 
 - Ubah runtime ke GPU, lalu jalankan ulang sel dengan **Run before**.

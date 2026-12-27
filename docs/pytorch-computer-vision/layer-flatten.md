@@ -62,6 +62,63 @@ Karena baseline kita memakai **layer linear**, dan layer linear tidak bisa menan
 mengharapkan **satu vektor** sebagai input. Itulah tugas `nn.Flatten`: memadatkan gambar menjadi satu vektor fitur sebelum
 masuk ke layer linear.
 
+## Kode lengkap
+
+Semua kode yang dibutuhkan halaman ini, berurutan dan bisa langsung dijalankan.
+
+```python
+from torch import nn
+from torch.utils.data import DataLoader
+from torchvision import datasets
+from torchvision.transforms import ToTensor
+
+# Data latih
+train_data = datasets.FashionMNIST(
+    root="data",             # tujuan unduhan
+    train=True,              # data latih
+    download=True,           # unduh jika belum ada
+    transform=ToTensor(),    # ubah gambar menjadi tensor
+    target_transform=None    # label dibiarkan apa adanya
+)
+
+# Data uji
+test_data = datasets.FashionMNIST(
+    root="data",
+    train=False,             # data uji
+    download=True,
+    transform=ToTensor(),
+    target_transform=None
+)
+
+# Hyperparameter batch size
+BATCH_SIZE = 32
+
+# Ubah dataset menjadi iterable (batch)
+train_dataloader = DataLoader(dataset=train_data,
+                              batch_size=BATCH_SIZE,
+                              shuffle=True)
+
+test_dataloader = DataLoader(dataset=test_data,
+                             batch_size=BATCH_SIZE,
+                             shuffle=False)  # data uji tidak diacak
+
+train_features_batch, train_labels_batch = next(iter(train_dataloader))
+train_features_batch.shape, train_labels_batch.shape
+
+# Buat layer flatten
+flatten_model = nn.Flatten()
+
+# Ambil satu sampel
+x = train_features_batch[0]
+x.shape
+
+# Ratakan sampel
+output = flatten_model(x)  # forward pass di dalam layer flatten
+
+print(f"Shape before flattening: {x.shape} -> [color_channels, height, width]")
+print(f"Shape after flattening: {output.shape} -> [color_channels, height*width]")
+```
+
 ## Ringkasan
 
 - Model baseline adalah model sederhana yang akan diperbaiki oleh eksperimen berikutnya.

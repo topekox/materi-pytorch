@@ -66,6 +66,82 @@ optimizer = torch.optim.SGD(params=model_0.parameters(),
 Parameter yang dioptimalkan adalah semua angka acak di `model_0`, agar lebih baik mewakili data. Learning rate 0,1 sengaja
 tinggi karena dataset ini sederhana. Jika tidak berhasil, kita bisa menyesuaikannya lewat eksperimen.
 
+## Kode lengkap
+
+Semua kode yang dibutuhkan halaman ini, berurutan dan bisa langsung dijalankan.
+
+```python
+import requests
+from pathlib import Path
+
+import torch
+from torch import nn
+from torchvision import datasets
+from torchvision.transforms import ToTensor
+
+# Data latih
+train_data = datasets.FashionMNIST(
+    root="data",             # tujuan unduhan
+    train=True,              # data latih
+    download=True,           # unduh jika belum ada
+    transform=ToTensor(),    # ubah gambar menjadi tensor
+    target_transform=None    # label dibiarkan apa adanya
+)
+
+# Data uji
+test_data = datasets.FashionMNIST(
+    root="data",
+    train=False,             # data uji
+    download=True,
+    transform=ToTensor(),
+    target_transform=None
+)
+
+class_names = train_data.classes
+
+# Unduh helper functions jika belum ada
+if Path("helper_functions.py").is_file():
+    print("helper_functions.py already exists, skipping download...")
+else:
+    print("Downloading helper_functions.py")
+    request = requests.get("https://raw.githubusercontent.com/mrdbourke/pytorch-deep-learning/main/helper_functions.py")
+    with open("helper_functions.py", "wb") as f:
+        f.write(request.content)
+
+# Impor fungsi akurasi
+from helper_functions import accuracy_fn
+
+class FashionMNISTModelV0(nn.Module):
+    def __init__(self, input_shape: int, hidden_units: int, output_shape: int):
+        super().__init__()
+        self.layer_stack = nn.Sequential(
+            nn.Flatten(),  # ratakan gambar menjadi satu vektor
+            nn.Linear(in_features=input_shape, out_features=hidden_units),
+            nn.Linear(in_features=hidden_units, out_features=output_shape)
+        )
+
+    def forward(self, x):
+        return self.layer_stack(x)
+
+torch.manual_seed(42)
+
+# Buat model dengan parameter input
+model_0 = FashionMNISTModelV0(
+    input_shape=784,                 # 28 * 28
+    hidden_units=10,                 # jumlah hidden unit
+    output_shape=len(class_names)    # satu per kelas
+).to("cpu")
+
+model_0
+
+# Loss function untuk multiclass
+loss_fn = nn.CrossEntropyLoss()
+
+# Optimizer: perbarui parameter model_0
+optimizer = torch.optim.SGD(params=model_0.parameters(),
+                            lr=0.1)
+```
+
 ## Ringkasan
 
 - Loss: `nn.CrossEntropyLoss`. Optimizer: `torch.optim.SGD` (`lr=0.1`). Metrik: akurasi.

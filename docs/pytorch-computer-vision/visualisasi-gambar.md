@@ -48,6 +48,8 @@ plt.imshow(image.squeeze())
 plt.title(label);
 ```
 
+![Output: sepatu bot pergelangan dengan peta warna bawaan Matplotlib dan judul 9](../assets/images/fashion-mnist-ankle-boot.png)
+
 Gambar sepatu bot pergelangan muncul (agak kasar karena hanya 28 × 28 piksel), dengan judul `9`. Agar gambar tampil
 grayscale, ubah *color map*:
 
@@ -56,6 +58,8 @@ plt.imshow(image.squeeze(), cmap="gray")
 plt.title(class_names[label])
 plt.axis(False);
 ```
+
+![Output: sepatu bot pergelangan dalam grayscale dengan judul Ankle boot](../assets/images/fashion-mnist-ankle-boot-gray.png)
 
 Di Matplotlib, parameter untuk mengubah warna adalah `cmap` (*color map*). `plt.axis(False)` menghilangkan sumbu.
 
@@ -76,6 +80,8 @@ for i in range(1, rows * cols + 1):
     plt.axis(False);
 ```
 
+![Output: 16 sampel acak FashionMNIST dalam grid 4 × 4 beserta nama kelasnya](../assets/images/fashion-mnist-sampel-acak.png)
+
 - `torch.randint(0, len(train_data), size=[1])` menghasilkan indeks acak antara 0 dan 60.000. Dengan `manual_seed`, indeksnya
   sama setiap kali. Hapus seed jika ingin gambar yang berbeda tiap kali.
 - `fig.add_subplot(rows, cols, i)` menambahkan subplot pada grid 4 × 4.
@@ -92,6 +98,62 @@ Setelah melihat beberapa kumpulan sampel:
 Jika kita sendiri bingung melihat sampel dan labelnya, model kemungkinan juga akan bingung. Bisakah kita menulis program berbasis
 aturan, misalnya "persegi panjang dengan gesper di tengah kemungkinan tas"? Mungkin bisa, tetapi lebih baik membuat
 algoritma machine learning yang menemukan pola sendiri dari data. Itu yang akan kita lakukan.
+
+## Kode lengkap
+
+Semua kode yang dibutuhkan halaman ini, berurutan dan bisa langsung dijalankan.
+
+```python
+import matplotlib.pyplot as plt
+import torch
+from torchvision import datasets
+from torchvision.transforms import ToTensor
+
+# Data latih
+train_data = datasets.FashionMNIST(
+    root="data",             # tujuan unduhan
+    train=True,              # data latih
+    download=True,           # unduh jika belum ada
+    transform=ToTensor(),    # ubah gambar menjadi tensor
+    target_transform=None    # label dibiarkan apa adanya
+)
+
+# Data uji
+test_data = datasets.FashionMNIST(
+    root="data",
+    train=False,             # data uji
+    download=True,
+    transform=ToTensor(),
+    target_transform=None
+)
+
+class_names = train_data.classes
+
+image, label = train_data[0]
+print(f"Image shape: {image.shape}")
+
+# plt.imshow(image) memunculkan error bentuk, jadi pakai squeeze()
+plt.imshow(image.squeeze())
+plt.title(label);
+plt.show()
+
+plt.imshow(image.squeeze(), cmap="gray")
+plt.title(class_names[label])
+plt.axis(False);
+plt.show()
+
+torch.manual_seed(42)
+fig = plt.figure(figsize=(9, 9))
+rows, cols = 4, 4
+for i in range(1, rows * cols + 1):
+    random_idx = torch.randint(0, len(train_data), size=[1]).item()
+    img, label = train_data[random_idx]
+    fig.add_subplot(rows, cols, i)
+    plt.imshow(img.squeeze(), cmap="gray")
+    plt.title(class_names[label])
+    plt.axis(False);
+plt.show()
+```
 
 ## Ringkasan
 

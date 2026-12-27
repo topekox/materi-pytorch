@@ -397,6 +397,37 @@ Ada hampir tak terbatas cara menumpuk layer CNN. Gambar di atas hanya memperliha
 
 Cara terbaik berlatih adalah dengan menulis kodenya. Sub-bab berikutnya langsung ke notebook.
 
+## Kode lengkap
+
+Semua kode yang dibutuhkan halaman ini, berurutan dan bisa langsung dijalankan.
+
+```python
+import torch
+from torch import nn
+
+torch.manual_seed(42)
+
+# Satu gambar acak: [batch, kanal warna, tinggi, lebar]
+image = torch.rand(size=(1, 3, 32, 32))
+
+conv_layer = nn.Conv2d(in_channels=3, out_channels=10, kernel_size=3)  # 10 filter
+relu_layer = nn.ReLU()
+max_pool_layer = nn.MaxPool2d(kernel_size=2)
+
+x = conv_layer(image)
+print(f"Setelah Conv2d   : {x.shape}")
+x = relu_layer(x)
+print(f"Setelah ReLU     : {x.shape}")
+x = max_pool_layer(x)
+print(f"Setelah MaxPool2d: {x.shape}")
+```
+
+```text title="Output"
+Setelah Conv2d   : torch.Size([1, 10, 30, 30])
+Setelah ReLU     : torch.Size([1, 10, 30, 30])
+Setelah MaxPool2d: torch.Size([1, 10, 15, 15])
+```
+
 ## Ringkasan
 
 - CNN = *convolutional neural network*, model yang baik untuk menemukan pola pada gambar.

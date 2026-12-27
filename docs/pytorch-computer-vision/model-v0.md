@@ -104,6 +104,65 @@ baik mewakili **fitur** data. Fitur bisa berupa apa saja, misalnya pada gambar t
 kiri dan kanan. Kita **tidak** memberi tahu model fitur apa yang harus dipelajari. Keajaiban machine learning adalah model
 menemukannya sendiri, dan bobot serta bias itulah yang mewakili fitur-fitur di gambar kita.
 
+## Kode lengkap
+
+Semua kode yang dibutuhkan halaman ini, berurutan dan bisa langsung dijalankan.
+
+```python
+import torch
+from torch import nn
+from torchvision import datasets
+from torchvision.transforms import ToTensor
+
+# Data latih
+train_data = datasets.FashionMNIST(
+    root="data",             # tujuan unduhan
+    train=True,              # data latih
+    download=True,           # unduh jika belum ada
+    transform=ToTensor(),    # ubah gambar menjadi tensor
+    target_transform=None    # label dibiarkan apa adanya
+)
+
+# Data uji
+test_data = datasets.FashionMNIST(
+    root="data",
+    train=False,             # data uji
+    download=True,
+    transform=ToTensor(),
+    target_transform=None
+)
+
+class_names = train_data.classes
+
+class FashionMNISTModelV0(nn.Module):
+    def __init__(self, input_shape: int, hidden_units: int, output_shape: int):
+        super().__init__()
+        self.layer_stack = nn.Sequential(
+            nn.Flatten(),  # ratakan gambar menjadi satu vektor
+            nn.Linear(in_features=input_shape, out_features=hidden_units),
+            nn.Linear(in_features=hidden_units, out_features=output_shape)
+        )
+
+    def forward(self, x):
+        return self.layer_stack(x)
+
+torch.manual_seed(42)
+
+# Buat model dengan parameter input
+model_0 = FashionMNISTModelV0(
+    input_shape=784,                 # 28 * 28
+    hidden_units=10,                 # jumlah hidden unit
+    output_shape=len(class_names)    # satu per kelas
+).to("cpu")
+
+model_0
+
+dummy_x = torch.rand([1, 1, 28, 28])  # satu batch, satu kanal, 28 x 28
+model_0(dummy_x).shape
+
+model_0.state_dict()
+```
+
 ## Ringkasan
 
 - `FashionMNISTModelV0` = `nn.Flatten` + dua `nn.Linear`, tanpa non-linearitas.

@@ -77,6 +77,29 @@ dengan datanya.
   tutorial resmi melatih ulang model terlatih untuk deteksi objek dan segmentasi. Tingkatnya lebih lanjut, jadi sebaiknya
   dibaca setelah menyelesaikan bab ini dan bab [transfer learning](../pytorch-transfer-learning/index.md).
 
+## Kode lengkap
+
+Semua kode yang dibutuhkan halaman ini, berurutan dan bisa langsung dijalankan.
+
+```python
+# Impor PyTorch
+import torch
+from torch import nn
+
+# Impor torchvision
+import torchvision
+from torchvision import datasets
+from torchvision import transforms
+from torchvision.transforms import ToTensor
+
+# Pustaka untuk visualisasi
+import matplotlib.pyplot as plt
+
+# Periksa versi
+print(torch.__version__)
+print(torchvision.__version__)
+```
+
 ## Ringkasan
 
 - `torchvision` adalah pustaka domain PyTorch untuk computer vision.

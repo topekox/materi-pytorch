@@ -52,6 +52,27 @@ perangkat kerasmu.
 Kini semua bagian sudah lengkap: loss function, optimizer, metrik evaluasi, fungsi pengukur waktu, model, dan data. Sub-bab
 berikutnya melatih model baseline pertama.
 
+## Kode lengkap
+
+Semua kode yang dibutuhkan halaman ini, berurutan dan bisa langsung dijalankan.
+
+```python
+from timeit import default_timer as timer
+
+import torch
+
+def print_train_time(start: float, end: float, device: torch.device = None):
+    """Mencetak selisih antara waktu mulai dan waktu selesai."""
+    total_time = end - start
+    print(f"Train time on {device}: {total_time:.3f} seconds")
+    return total_time
+
+start_time = timer()
+# ... kode (misalnya training model) ...
+end_time = timer()
+print_train_time(start=start_time, end=end_time, device="cpu")
+```
+
 ## Ringkasan
 
 - Lacak performa (loss, akurasi) dan kecepatan. Keduanya sering saling bertukar.

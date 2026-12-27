@@ -34,7 +34,7 @@ Dua alasan utama:
 
 32 adalah batch size yang umum pada masalah tingkat pemula. Nilainya bisa diubah, dan kamu akan menemukan angka lain. Konsep
 mini-batch sangat umum di deep learning dan berlaku juga untuk teks maupun audio. Untuk teorinya, cari "mini-batch gradient
-descent" (misalnya materi Andrew Ng).
+descent".
 
 ## Diacak (shuffle)
 
@@ -46,6 +46,58 @@ seterusnya.
 Jumlah batch = jumlah sampel dibagi batch size. Untuk data latih: 60.000 ÷ 32 = 1875 batch. Untuk data uji (10.000 sampel),
 datanya juga dibatch, tetapi **tidak diacak**: model tidak pernah melihat data uji saat training, dan urutan tetap
 mempermudah membandingkan beberapa model.
+
+Dengan gambar FashionMNIST yang sudah kita lihat di sub-bab [Visualisasi Gambar](visualisasi-gambar.md), pembagiannya seperti ini:
+
+![FashionMNIST diacak lalu dibagi menjadi 1875 batch berisi 32 gambar](../assets/images/fashion-mnist-batch.svg)
+
+- Setiap batch berisi campuran kelas karena data latih diacak. Susunan gambar di tiap batch pada ilustrasi ini hanya contoh.
+- Tiap gambar membawa labelnya, misalnya `9` untuk Ankle boot dan `6` untuk Shirt.
+- Dalam satu epoch, setiap gambar muncul tepat di satu batch.
+
+## Kode lengkap
+
+Semua kode yang dibutuhkan halaman ini, berurutan dan bisa langsung dijalankan. Penjelasan `DataLoader` baris demi baris
+ada di sub-bab [DataLoader](dataloader.md).
+
+```python
+from torch.utils.data import DataLoader
+from torchvision import datasets
+from torchvision.transforms import ToTensor
+
+# Data latih
+train_data = datasets.FashionMNIST(
+    root="data",             # tujuan unduhan
+    train=True,              # data latih
+    download=True,           # unduh jika belum ada
+    transform=ToTensor(),    # ubah gambar menjadi tensor
+    target_transform=None    # label dibiarkan apa adanya
+)
+
+# Data uji
+test_data = datasets.FashionMNIST(
+    root="data",
+    train=False,             # data uji
+    download=True,
+    transform=ToTensor(),
+    target_transform=None
+)
+
+# Hyperparameter batch size
+BATCH_SIZE = 32
+
+# Ubah dataset menjadi iterable (batch)
+train_dataloader = DataLoader(dataset=train_data,
+                              batch_size=BATCH_SIZE,
+                              shuffle=True)
+
+test_dataloader = DataLoader(dataset=test_data,
+                             batch_size=BATCH_SIZE,
+                             shuffle=False)  # data uji tidak diacak
+
+print(f"Length of train dataloader: {len(train_dataloader)} batches of {BATCH_SIZE}")
+print(f"Length of test dataloader: {len(test_dataloader)} batches of {BATCH_SIZE}")
+```
 
 ## Ringkasan
 

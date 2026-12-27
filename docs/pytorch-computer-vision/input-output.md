@@ -105,6 +105,32 @@ Kita mengikuti alur kerja PyTorch yang sudah dikenal:
 
 Ini baru gambaran umum dari yang akan kita kode. Pertanyaan berikutnya: apa itu CNN?
 
+## Kode lengkap
+
+Semua kode yang dibutuhkan halaman ini, berurutan dan bisa langsung dijalankan.
+
+```python
+import torch
+
+# Satu batch berisi 32 gambar grayscale 28 x 28, color channels first (NCHW)
+images_nchw = torch.rand(size=(32, 1, 28, 28))
+print(f"NCHW: {images_nchw.shape}")
+
+# Pindahkan kanal warna ke akhir (NHWC): datanya sama, hanya urutannya berbeda
+images_nhwc = images_nchw.permute(0, 2, 3, 1)
+print(f"NHWC: {images_nhwc.shape}")
+
+# Kembalikan ke NCHW
+images_back = images_nhwc.permute(0, 3, 1, 2)
+print(f"Kembali ke NCHW: {images_back.shape}")
+```
+
+```text title="Output"
+NCHW: torch.Size([32, 1, 28, 28])
+NHWC: torch.Size([32, 28, 28, 1])
+Kembali ke NCHW: torch.Size([32, 1, 28, 28])
+```
+
 ## Ringkasan
 
 - Gambar diwakili tensor: batch, kanal warna, tinggi, dan lebar. Bawaan PyTorch: color channels first (NCHW).

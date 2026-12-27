@@ -97,6 +97,58 @@ Urutannya pada CNN:
 Bacaan tambahan: coba unggah gambarmu sendiri di CNN Explainer. Tantangan berikutnya: buat tensor dummy dan lewatkan ke seluruh model untuk melihat
 perubahan bentuknya di blok konvolusi 1 dan 2.
 
+## Kode lengkap
+
+Semua kode yang dibutuhkan halaman ini, berurutan dan bisa langsung dijalankan.
+
+```python
+import torch
+from torch import nn
+
+torch.manual_seed(42)
+
+# Satu batch gambar acak: [batch, kanal warna, tinggi, lebar] (color channels first)
+images = torch.randn(size=(32, 3, 64, 64))
+test_image = images[0]
+
+print(f"Image batch shape: {images.shape}")
+print(f"Single image shape: {test_image.shape}")
+
+torch.manual_seed(42)
+
+print(f"Test image original shape: {test_image.shape}")
+print(f"Test image with unsqueezed dimension: {test_image.unsqueeze(dim=0).shape}")
+
+# Layer konvolusi dan layer max pool
+conv_layer = nn.Conv2d(in_channels=3,
+                       out_channels=10,
+                       kernel_size=3,
+                       stride=1,
+                       padding=1)
+max_pool_layer = nn.MaxPool2d(kernel_size=2)
+
+# Lewat layer konvolusi
+test_image_through_conv = conv_layer(test_image.unsqueeze(dim=0))
+print(f"Shape after going through conv_layer(): {test_image_through_conv.shape}")
+
+# Lalu lewat layer max pool
+test_image_through_conv_and_max_pool = max_pool_layer(test_image_through_conv)
+print(f"Shape after going through conv_layer() and max_pool_layer(): {test_image_through_conv_and_max_pool.shape}")
+
+torch.manual_seed(42)
+
+# Tensor acak empat dimensi: [batch, kanal, tinggi, lebar]
+random_tensor = torch.randn(size=(1, 1, 2, 2))
+
+max_pool_layer = nn.MaxPool2d(kernel_size=2)
+max_pool_tensor = max_pool_layer(random_tensor)
+
+print(f"Random tensor:\n{random_tensor}")
+print(f"Random tensor shape: {random_tensor.shape}")
+print(f"Max pool tensor:\n{max_pool_tensor}")
+print(f"Max pool tensor shape: {max_pool_tensor.shape}")
+```
+
 ## Ringkasan
 
 - `nn.MaxPool2d` mengambil nilai maksimum dari jendela dan tidak punya parameter yang dipelajari.
