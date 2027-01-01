@@ -61,9 +61,27 @@ model_0_results = eval_model(model=model_0,
 model_0_results
 ```
 
-Hasilnya sebuah `dict` dengan kunci `model_name` (`'FashionMNISTModelV0'`), `model_loss`, dan `model_acc` (nilai pada data uji).
-Pada percobaan di sini akurasinya sekitar 83% dan loss sekitar 0,47. Nilaimu bisa sedikit berbeda, tetapi harus di kisaran yang
-sama.
+Contoh hasil saat dijalankan di Google Colab dengan CPU:
+
+```text title="Output"
+100%|██████████| 313/313 [00:01<00:00, 288.11it/s]
+{'model_name': 'FashionMNISTModelV0',
+ 'model_loss': 0.47663894295692444,
+ 'model_acc': 83.42651757188499}
+```
+
+Cara membacanya:
+
+| Bagian | Artinya |
+| --- | --- |
+| `313/313` | semua batch data uji sudah diproses (10.000 gambar dibagi 32 per batch) |
+| `288.11it/s` | rata-rata 288 batch per detik |
+| `model_name` | nama class model |
+| `model_loss` | rata-rata loss per batch pada data uji, sekitar 0,477 |
+| `model_acc` | rata-rata akurasi per batch pada data uji, sekitar 83,43% |
+
+Loss dan akurasinya sama dengan hasil uji pada epoch terakhir di [Training Loop per Batch](training-loop-batch.md) (`0.47664` dan
+`83.43`), karena model dan data ujinya sama. Nilaimu bisa sedikit berbeda, tetapi harus di kisaran yang sama.
 
 Kita bisa memakai ulang dictionary ini nanti: jika ada `model_1_results` dan `model_2_results`, semuanya bisa dibandingkan.
 

@@ -32,7 +32,13 @@ device = "cuda" if torch.cuda.is_available() else "cpu"
 device
 ```
 
-Jika GPU aktif, hasilnya `'cuda'`, jika tidak `'cpu'`. Dengan begitu, perangkat keras apa pun yang tersedia akan dimanfaatkan.
+Contoh hasil saat dijalankan di Google Colab dengan GPU T4:
+
+```text title="Output"
+'cuda'
+```
+
+Jika GPU tidak aktif, hasilnya `'cpu'`. Dengan begitu, perangkat keras apa pun yang tersedia akan dimanfaatkan.
 
 ## Model berikutnya
 

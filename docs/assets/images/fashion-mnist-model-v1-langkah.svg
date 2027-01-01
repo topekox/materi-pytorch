@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 914" width="1000" height="914" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="11" refY="6.5" orient="auto"><path d="M0,0 L13,6.5 L0,13 z" fill="#475569"/></marker></defs>
+<rect width="1000" height="914" fill="#ffffff"/>
+<text x="500" y="36" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Model V1 diurai langkah demi langkah</text>
+<text x="500" y="62" text-anchor="middle" font-size="15" font-weight="400" fill="#c2410c">Kotak oranye hanya ada di V1. Model V0 tidak punya langkah 3 dan 5.</text>
+<rect x="20" y="80" width="960" height="92" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+<text x="44" y="122" text-anchor="start" font-size="20" font-weight="700" fill="#0f172a">Gambar</text>
+<text x="44" y="152" text-anchor="start" font-size="14.5" font-weight="400" fill="#334155">28 × 28 piksel</text>
+<rect x="20" y="198" width="960" height="92" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+<circle cx="58" cy="234" r="15" fill="#64748b"/>
+<text x="58" y="240" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">1</text>
+<text x="84" y="240" text-anchor="start" font-size="20" font-weight="700" fill="#0f172a">Flatten</text>
+<text x="44" y="270" text-anchor="start" font-size="14.5" font-weight="400" fill="#334155">baris piksel disambung jadi satu</text>
+<line x1="653" y1="175" x2="653" y2="195" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+<rect x="20" y="316" width="960" height="92" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<circle cx="58" cy="352" r="15" fill="#2563eb"/>
+<text x="58" y="358" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">2</text>
+<text x="84" y="358" text-anchor="start" font-size="20" font-weight="700" fill="#0f172a">Linear</text>
+<text x="44" y="388" text-anchor="start" font-size="14.5" font-weight="400" fill="#334155">784 piksel diringkas jadi 10 nilai</text>
+<line x1="653" y1="293" x2="653" y2="313" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+<rect x="20" y="434" width="960" height="92" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="3"/>
+<circle cx="58" cy="470" r="15" fill="#ea580c"/>
+<text x="58" y="476" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">3</text>
+<text x="84" y="476" text-anchor="start" font-size="20" font-weight="700" fill="#0f172a">ReLU</text>
+<text x="44" y="506" text-anchor="start" font-size="14.5" font-weight="400" fill="#334155">nilai negatif jadi 0</text>
+<line x1="653" y1="411" x2="653" y2="431" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+<rect x="20" y="552" width="960" height="92" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<circle cx="58" cy="588" r="15" fill="#2563eb"/>
+<text x="58" y="594" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">4</text>
+<text x="84" y="594" text-anchor="start" font-size="20" font-weight="700" fill="#0f172a">Linear</text>
+<text x="44" y="624" text-anchor="start" font-size="14.5" font-weight="400" fill="#334155">10 nilai diolah jadi 10 skor kelas</text>
+<line x1="653" y1="529" x2="653" y2="549" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+<rect x="20" y="670" width="960" height="92" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="3"/>
+<circle cx="58" cy="706" r="15" fill="#ea580c"/>
+<text x="58" y="712" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">5</text>
+<text x="84" y="712" text-anchor="start" font-size="20" font-weight="700" fill="#0f172a">ReLU</text>
+<text x="44" y="742" text-anchor="start" font-size="14.5" font-weight="400" fill="#334155">skor negatif jadi 0</text>
+<line x1="653" y1="647" x2="653" y2="667" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+<rect x="20" y="788" width="960" height="92" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="44" y="830" text-anchor="start" font-size="20" font-weight="700" fill="#0f172a">Hasil</text>
+<text x="44" y="860" text-anchor="start" font-size="14.5" font-weight="400" fill="#334155">pilih kelas dengan skor terbesar</text>
+<line x1="653" y1="765" x2="653" y2="785" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+<image x="616" y="89" width="74" height="74" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMQAAADECAAAAADlzdG3AAAESElEQVR42u2du0+UQRTFZ588RPABiqgREl80BuM7GgojJloZNdqqsbH2P7DQRGutLO0tjK/Yo1ETDRYWKsasGFERiAi4y4LFvcX3SyaEhmQf5zYnCzPf7Nm9OTnfnTvfhqBQKBQKhUKhUCgUCoVC4ZFaxosu4I8rDY4YPI5NyBjMLfn9+grpWvgmREIkRKIGSWSX8ZMpG2w1uGwwY/DXYNbgZUxbU7hYKjYko3QSCZEQibqT2Awk9qjBMYOvBg0GzQYDBncNRmFRy7h0i8G8wbTSSSREQiTqTmKLeLXPoDtmPJ8a7Da4afDa4J3Be4P9uNigwXOlk0iIhEiEuqnFsgg7AOFcZVCCDfV4ZfARCu0X68Q8H3nW4I7SSSREQiRqWWKj811iX8C+hlhNlX53FvL7xuADJpww6DHYqHQSCZEQiVouFCws8r9xgw0huc/lRdhcSJZWXVubILHee3AIn/Y6gydKJ5EQCZGo11pswF4Wq6++QzVp8BtGdz7WStCMXS8fslnpJBIiIRJ1ILGpWJuWe9MuWFSvCeTxynu32gzGIKo+csqg1WAIK+xVOomESIhEHRQK2KZ1HhWCHwaNsKEr4EaLKCKU8NZ83lqD2wZ9GKJ0EgmREIlQk9td2diJgAMGD+Fi05BYFmHHUKDNQYXHQ2RH7JbBPaWTSIiESFSRi03FyqepRdqtooddH6EKMIP7fre9P7FQI1YIsfV85K6QLOUqnURCJESiKiSWd/pzS57fb3DG4DBEdQzamsUK01i2AUq7gCEBV3HZPm3wQOkkEiIhElVbKFgTkttW20OywuoityNWDCihB+sbbv/zKK0WscE1iCJCP1zsJK7iZ2x7lU4iIRIiUQ0S692n1ww6QvJAVhmOcwJGtzl2IGsGR1/PheSxWH/g1uoQOZYwjCF/YGabIL+tWF3pJBIiIRIVKrEZnPbvgn6WY3fsGcgow5uv2g0uGBw3uAJP67b3M7R1W8zh5qC7ebyzLUonkRAJkahoib1keMPgE7xiCyqlAZLnalqAcHbgk/GnC5wKyUJrD9oF9gDS0NY0RJWu29/EQaWTSIiESFRyZEchla3wmAUobR5D/FzWFwyZwXT3wvdD8sFZ3SjzFlF8KMGi0sXy5Fce5WGlk0iIhEhUqMSOhOQufgEesx0C+Csk262ysUcONOKmPo15vWgJKKDptQEjS1Bo7p11YvOrT+kkEiIhEhUtsW9hNS/ivn8YppRmthGvvED7DzaUzVff4UbLEGquQGs7EdPdHjQWKJ1EQiREIlRD09ZJg6sG6+FbJ2L9BWx6zcQeG5uLNW3lYsunIJwBE+bhYofQrKB0EgmREIkKldh07MxWwE/CXA/J5wi2gX0mdq4gFfuBmBEsNIXpASNLsV+NeRaSjWCDSieREAmRqMlnFOwMyeYBL6ZuCsnNryLaE/RNiIRIiES9klAoFAqFQqFQKKov/gPgVdp0aLfR0wAAAABJRU5ErkJggg=="/>
+<rect x="354" y="218" width="54" height="36" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="381" y="242" text-anchor="middle" font-size="15" font-weight="400" fill="#334155">1</text>
+<rect x="414" y="218" width="54" height="36" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="441" y="242" text-anchor="middle" font-size="15" font-weight="400" fill="#334155">2</text>
+<rect x="474" y="218" width="54" height="36" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="501" y="242" text-anchor="middle" font-size="15" font-weight="400" fill="#334155">3</text>
+<rect x="534" y="218" width="54" height="36" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="561" y="242" text-anchor="middle" font-size="15" font-weight="400" fill="#334155">4</text>
+<rect x="594" y="218" width="54" height="36" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="621" y="242" text-anchor="middle" font-size="15" font-weight="400" fill="#334155">5</text>
+<text x="681" y="244" text-anchor="middle" font-size="22" font-weight="700" fill="#334155">…</text>
+<rect x="714" y="218" width="54" height="36" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="741" y="242" text-anchor="middle" font-size="15" font-weight="400" fill="#334155">781</text>
+<rect x="774" y="218" width="54" height="36" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="801" y="242" text-anchor="middle" font-size="15" font-weight="400" fill="#334155">782</text>
+<rect x="834" y="218" width="54" height="36" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="861" y="242" text-anchor="middle" font-size="15" font-weight="400" fill="#334155">783</text>
+<rect x="894" y="218" width="54" height="36" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="921" y="242" text-anchor="middle" font-size="15" font-weight="400" fill="#334155">784</text>
+<text x="653" y="276" text-anchor="middle" font-size="13" font-weight="400" fill="#64748b">nomor piksel: dari ke-1 sampai ke-784</text>
+<rect x="354" y="344" width="54" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="381" y="369" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">2</text>
+<rect x="414" y="344" width="54" height="36" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="441" y="369" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">−1</text>
+<rect x="474" y="344" width="54" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="501" y="369" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">4</text>
+<rect x="534" y="344" width="54" height="36" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="561" y="369" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">−3</text>
+<rect x="594" y="344" width="54" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="621" y="369" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">1</text>
+<rect x="654" y="344" width="54" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="681" y="369" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">5</text>
+<rect x="714" y="344" width="54" height="36" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="741" y="369" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">−2</text>
+<rect x="774" y="344" width="54" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="801" y="369" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">3</text>
+<rect x="834" y="344" width="54" height="36" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="861" y="369" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">−4</text>
+<rect x="894" y="344" width="54" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="921" y="369" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">2</text>
+<rect x="354" y="462" width="54" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="381" y="487" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">2</text>
+<rect x="414" y="462" width="54" height="36" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="441" y="487" text-anchor="middle" font-size="18" font-weight="700" fill="#64748b">0</text>
+<rect x="474" y="462" width="54" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="501" y="487" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">4</text>
+<rect x="534" y="462" width="54" height="36" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="561" y="487" text-anchor="middle" font-size="18" font-weight="700" fill="#64748b">0</text>
+<rect x="594" y="462" width="54" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="621" y="487" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">1</text>
+<rect x="654" y="462" width="54" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="681" y="487" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">5</text>
+<rect x="714" y="462" width="54" height="36" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="741" y="487" text-anchor="middle" font-size="18" font-weight="700" fill="#64748b">0</text>
+<rect x="774" y="462" width="54" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="801" y="487" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">3</text>
+<rect x="834" y="462" width="54" height="36" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="861" y="487" text-anchor="middle" font-size="18" font-weight="700" fill="#64748b">0</text>
+<rect x="894" y="462" width="54" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="921" y="487" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">2</text>
+<rect x="354" y="580" width="54" height="36" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="381" y="605" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">−2</text>
+<rect x="414" y="580" width="54" height="36" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="441" y="605" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">−4</text>
+<rect x="474" y="580" width="54" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="501" y="605" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">1</text>
+<rect x="534" y="580" width="54" height="36" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="561" y="605" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">−1</text>
+<rect x="594" y="580" width="54" height="36" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="621" y="605" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">−3</text>
+<rect x="654" y="580" width="54" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="681" y="605" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">4</text>
+<rect x="714" y="580" width="54" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="741" y="605" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">2</text>
+<rect x="774" y="580" width="54" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="801" y="605" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">5</text>
+<rect x="834" y="580" width="54" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="861" y="605" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">1</text>
+<rect x="894" y="580" width="54" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="921" y="605" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">8</text>
+<rect x="354" y="684" width="54" height="36" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="381" y="709" text-anchor="middle" font-size="18" font-weight="700" fill="#64748b">0</text>
+<rect x="414" y="684" width="54" height="36" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="441" y="709" text-anchor="middle" font-size="18" font-weight="700" fill="#64748b">0</text>
+<rect x="474" y="684" width="54" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="501" y="709" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">1</text>
+<rect x="534" y="684" width="54" height="36" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="561" y="709" text-anchor="middle" font-size="18" font-weight="700" fill="#64748b">0</text>
+<rect x="594" y="684" width="54" height="36" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="621" y="709" text-anchor="middle" font-size="18" font-weight="700" fill="#64748b">0</text>
+<rect x="654" y="684" width="54" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="681" y="709" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">4</text>
+<rect x="714" y="684" width="54" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="741" y="709" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">2</text>
+<rect x="774" y="684" width="54" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="801" y="709" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">5</text>
+<rect x="834" y="684" width="54" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="861" y="709" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">1</text>
+<rect x="894" y="684" width="54" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="921" y="709" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">8</text>
+<text x="381" y="744" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">T-shirt</text>
+<text x="441" y="744" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">Trouser</text>
+<text x="501" y="744" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">Pullover</text>
+<text x="561" y="744" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">Dress</text>
+<text x="621" y="744" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">Coat</text>
+<text x="681" y="744" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">Sandal</text>
+<text x="741" y="744" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">Shirt</text>
+<text x="801" y="744" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">Sneaker</text>
+<text x="861" y="744" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">Bag</text>
+<text x="921" y="744" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Boot</text>
+<rect x="891" y="679" width="60" height="74" rx="8" fill="none" stroke="#16a34a" stroke-width="3"/>
+<text x="653" y="844" text-anchor="middle" font-size="22" font-weight="700" fill="#15803d">Skor terbesar 8 → Ankle boot</text>
+<text x="980" y="902" text-anchor="end" font-size="13" font-weight="400" fill="#64748b">Nilai dan skor di gambar ini hanya contoh</text>
+</svg>

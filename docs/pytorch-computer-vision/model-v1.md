@@ -18,8 +18,65 @@ Tetapi, model hanya dengan layer linear (baseline kita) sudah bekerja cukup baik
 tampak seperti garis-garis lurus. Namun ada juga bagian yang mungkin non-linear. Sulit menebaknya, dan di situlah eksperimen berperan:
 terkadang kita tidak tahu apakah sebuah model akan bekerja di datamu, jadi kita coba berbagai hal.
 
-Model V1 mirip V0, hanya ditambah dua layer **ReLU** di antara layer linear. ReLU mengubah nilai negatif menjadi nol dan
+Model V1 mirip V0, hanya ditambah dua layer **ReLU** setelah tiap layer linear. ReLU mengubah nilai negatif menjadi nol dan
 membiarkan nilai positif.
+
+![Model V1 sama dengan Model V0, ditambah ReLU setelah tiap layer linear](../assets/images/fashion-mnist-model-v1.svg)
+
+Jika digambar sebagai jaringan neuron, bentuknya seperti ini:
+
+![Jaringan neuron Model V1: 784 piksel, 10 neuron, ReLU, 10 neuron, ReLU, lalu 10 kelas](../assets/images/fashion-mnist-model-v1-neuron.svg)
+
+- **Garis abu-abu** adalah bobot yang dilatih. Setiap neuron di layer linear terhubung ke semua nilai sebelumnya.
+- **Garis oranye** menuju ReLU hanya satu untuk tiap neuron dan tidak punya bobot.
+- Di akhir ada 10 keluaran, satu untuk tiap kelas pakaian.
+
+Jika diurai, inilah yang terjadi pada satu gambar sepatu ketika melewati Model V1:
+
+![Satu gambar diurai melewati Flatten, Linear, ReLU, Linear, dan ReLU sampai menjadi prediksi Ankle boot](../assets/images/fashion-mnist-model-v1-langkah.svg)
+
+Ikuti warna kotak angkanya: **merah** adalah nilai negatif, dan setelah melewati ReLU nilai itu menjadi 0 (**abu-abu**). Nilai **hijau**
+tidak berubah.
+
+ReLU bekerja seperti penyaring. Setiap nilai diperiksa satu per satu (angka di gambar hanya contoh):
+
+![ReLU mengubah nilai negatif menjadi 0 dan membiarkan nilai positif](../assets/images/fashion-mnist-relu.svg)
+
+- Jumlah nilai yang masuk dan keluar sama, jadi ReLU tidak mengubah bentuk data.
+- ReLU tidak punya bobot yang dilatih, jadi jumlah parameter V1 sama dengan V0: 7.960.
+- Karena layer terakhir V1 juga ReLU, skor keluarannya tidak pernah negatif.
+
+??? note "Apa itu layer Linear?"
+
+    Layer linear menghitung **jumlah berbobot**: setiap nilai masuk dikalikan dengan bobotnya, semuanya dijumlahkan, lalu ditambah bias.
+
+    ```text
+    hasil = (x1 × w1) + (x2 × w2) + ... + bias
+    ```
+
+    Contoh satu neuron dengan tiga piksel (angkanya hanya contoh):
+
+    | Piksel | Bobot | Hasil kali |
+    | --- | --- | --- |
+    | 0,5 | 2 | 1,0 |
+    | 1,0 | -1 | -1,0 |
+    | 0,2 | 3 | 0,6 |
+
+    Jumlahnya 0,6. Jika biasnya 0,1, keluaran neuron itu **0,7**.
+
+    Bobot menunjukkan seberapa besar pengaruh sebuah piksel bagi neuron itu. Bobot positif menaikkan hasil, bobot negatif menurunkannya,
+    dan bobot yang mendekati 0 membuat pikselnya hampir diabaikan. Bobot dan bias inilah yang diperbarui `optimizer.step()` saat training.
+
+    Model V1 punya dua layer linear:
+
+    1. `nn.Linear(784, 10)`: 10 neuron, masing-masing melihat semua 784 piksel dan menghasilkan satu nilai.
+    2. `nn.Linear(10, 10)`: 10 nilai itu diolah menjadi 10 skor, satu untuk tiap kelas pakaian.
+
+    !!! note "Mengapa disebut linear, dan mengapa perlu ReLU?"
+        Perhitungannya hanya perkalian dan penjumlahan. Untuk satu input, rumusnya `y = w × x + b`, dan grafiknya garis lurus.
+
+        Dua layer linear yang ditumpuk langsung tetap setara dengan satu layer linear, jadi hanya bisa membentuk pola lurus. ReLU di
+        antara keduanya membuat model bisa mempelajari pola yang berbelok.
 
 ## Kodenya
 
