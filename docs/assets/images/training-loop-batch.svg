@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 778" width="1100" height="778" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#475569"/></marker><marker id="g" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#16a34a"/></marker><marker id="o" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#ea580c"/></marker><marker id="b" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#2563eb"/></marker></defs>
+<rect width="1100" height="778" fill="#ffffff"/>
+<text x="550" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Training loop per batch: loop batch di dalam loop epoch</text>
+<rect x="20" y="52" width="1060" height="706" rx="14" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>
+<text x="90" y="80" text-anchor="start" font-size="16" font-weight="700" fill="#1e3a8a">Loop epoch (3 kali)</text>
+<text x="1050" y="80" text-anchor="end" font-size="13" font-weight="400" fill="#1e3a8a" font-family="Consolas, Menlo, monospace">for epoch in tqdm(range(epochs)):</text>
+<rect x="90" y="96" width="960" height="182" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="126" y="124" text-anchor="start" font-size="16" font-weight="700" fill="#14532d">Training: loop batch latih (1.875 kali per epoch)</text>
+<text x="1014" y="124" text-anchor="end" font-size="13" font-weight="400" fill="#14532d" font-family="Consolas, Menlo, monospace">for batch, (X, y) in enumerate(train_dataloader):</text>
+<rect x="126" y="142" width="132" height="76" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+<text x="192.0" y="174" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Ambil batch</text>
+<text x="192.0" y="198" text-anchor="middle" font-size="11.5" font-weight="400" fill="#334155" font-family="Consolas, Menlo, monospace">X, y (32 data)</text>
+<rect x="277.2" y="142" width="132" height="76" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+<text x="343.2" y="174" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">1. Forward</text>
+<text x="343.2" y="198" text-anchor="middle" font-size="11.5" font-weight="400" fill="#334155" font-family="Consolas, Menlo, monospace">model_0(X)</text>
+<path d="M260.0,180 L275.2,180" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="428.4" y="142" width="132" height="76" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+<text x="494.4" y="174" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">2. Loss</text>
+<text x="494.4" y="198" text-anchor="middle" font-size="11.5" font-weight="400" fill="#334155" font-family="Consolas, Menlo, monospace">train_loss += loss</text>
+<path d="M411.2,180 L426.4,180" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="579.5999999999999" y="142" width="132" height="76" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+<text x="645.5999999999999" y="174" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">3. Zero grad</text>
+<text x="645.5999999999999" y="198" text-anchor="middle" font-size="11.5" font-weight="400" fill="#334155" font-family="Consolas, Menlo, monospace">zero_grad()</text>
+<path d="M562.3999999999999,180 L577.5999999999999,180" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="730.8" y="142" width="132" height="76" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+<text x="796.8" y="174" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">4. Backward</text>
+<text x="796.8" y="198" text-anchor="middle" font-size="11.5" font-weight="400" fill="#334155" font-family="Consolas, Menlo, monospace">loss.backward()</text>
+<path d="M713.5999999999999,180 L728.8,180" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="882.0" y="142" width="132" height="76" rx="10" fill="#fef08a" stroke="#ca8a04" stroke-width="3"/>
+<text x="948.0" y="174" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">5. Step</text>
+<text x="948.0" y="198" text-anchor="middle" font-size="11.5" font-weight="400" fill="#334155" font-family="Consolas, Menlo, monospace">optimizer.step()</text>
+<path d="M864.8,180 L880.0,180" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M948.0,218 L948.0,244 L192.0,244 L192.0,221" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="550" y="264" text-anchor="middle" font-size="13" font-weight="400" fill="#14532d">ulangi untuk batch berikutnya: bobot model berubah di setiap putaran</text>
+<path d="M570,279 L570,304" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="240" y="306" width="660" height="42" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text x="262" y="333" text-anchor="start" font-size="14" font-weight="700" fill="#0f172a" font-family="Consolas, Menlo, monospace">train_loss /= len(train_dataloader)</text>
+<text x="878" y="333" text-anchor="end" font-size="13" font-weight="400" fill="#334155">rata-rata loss latih per batch</text>
+<path d="M570,349 L570,374" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="90" y="376" width="960" height="182" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="126" y="404" text-anchor="start" font-size="16" font-weight="700" fill="#9a3412">Testing: loop batch uji (313 kali per epoch)</text>
+<text x="1014" y="404" text-anchor="end" font-size="13" font-weight="400" fill="#9a3412" font-family="Consolas, Menlo, monospace">for X_test, y_test in test_dataloader:</text>
+<rect x="126" y="422" width="186" height="76" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+<text x="219.0" y="454" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Ambil batch</text>
+<text x="219.0" y="478" text-anchor="middle" font-size="11.5" font-weight="400" fill="#334155" font-family="Consolas, Menlo, monospace">X_test, y_test</text>
+<rect x="360" y="422" width="186" height="76" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+<text x="453.0" y="454" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">1. Forward</text>
+<text x="453.0" y="478" text-anchor="middle" font-size="11.5" font-weight="400" fill="#334155" font-family="Consolas, Menlo, monospace">model_0(X_test)</text>
+<path d="M314,460 L358,460" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="594" y="422" width="186" height="76" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+<text x="687.0" y="454" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">2. Loss</text>
+<text x="687.0" y="478" text-anchor="middle" font-size="11.5" font-weight="400" fill="#334155" font-family="Consolas, Menlo, monospace">test_loss += ...</text>
+<path d="M548,460 L592,460" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="828" y="422" width="186" height="76" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+<text x="921.0" y="454" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">3. Akurasi</text>
+<text x="921.0" y="478" text-anchor="middle" font-size="11.5" font-weight="400" fill="#334155" font-family="Consolas, Menlo, monospace">test_acc += ...</text>
+<path d="M782,460 L826,460" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M921.0,498 L921.0,524 L219.0,524 L219.0,501" fill="none" stroke="#ea580c" stroke-width="2.5" marker-end="url(#o)"/>
+<text x="550" y="544" text-anchor="middle" font-size="13" font-weight="400" fill="#9a3412">ulangi untuk batch berikutnya: tanpa optimizer, bobot model tidak berubah</text>
+<path d="M570,559 L570,584" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="240" y="586" width="660" height="42" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text x="262" y="613" text-anchor="start" font-size="14" font-weight="700" fill="#0f172a" font-family="Consolas, Menlo, monospace">test_loss, test_acc /= len(...)</text>
+<text x="878" y="613" text-anchor="end" font-size="13" font-weight="400" fill="#334155">rata-rata loss dan akurasi uji per batch</text>
+<path d="M570,629 L570,654" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="240" y="656" width="660" height="42" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text x="570" y="683" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Cetak train loss, test loss, dan test acc</text>
+<path d="M238,677 L55,677 L55,187 L88,187" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#b)"/>
+<text x="70" y="730" text-anchor="start" font-size="13" font-weight="400" fill="#1e3a8a">ulangi untuk epoch berikutnya</text>
+<rect x="590" y="715" width="24" height="18" rx="4" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+<text x="624" y="729" text-anchor="start" font-size="13" font-weight="400" fill="#334155">satu-satunya langkah yang mengubah bobot model</text>
+</svg>

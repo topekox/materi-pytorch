@@ -81,6 +81,8 @@ Batch 0: w = 0.300
 
 Dengan data dan jumlah epoch yang sama, dua pembaruan membawa `w` lebih dekat ke 2 (0,575) daripada satu pembaruan (0,3).
 
+![Dengan batch_size 2 bobot w diperbarui dua kali menjadi 0,575, dengan batch_size 4 hanya sekali menjadi 0,3](../assets/images/training-loop-batch-bobot.svg)
+
 !!! note "Batch kecil tidak selalu lebih baik"
     Setiap batch hanya mewakili sebagian data, jadi arah perbaikannya bisa sedikit meleset. Batch yang terlalu kecil juga bisa membuat
     training lebih lama. Ukuran 32 adalah titik awal yang umum.
@@ -94,6 +96,13 @@ Dengan data dan jumlah epoch yang sama, dua pembaruan membawa `w` lebih dekat ke
 5. Ukur waktunya.
 
 Model dilatih dan dievaluasi dalam satu loop yang sama.
+
+![Loop epoch berisi loop batch latih dengan lima langkah training, lalu loop batch uji tanpa optimizer](../assets/images/training-loop-batch.svg)
+
+- **Kotak biru** adalah loop epoch. Di dalamnya ada dua loop batch yang berjalan bergantian: training (hijau), lalu testing (oranye).
+- **Kotak kuning** adalah `optimizer.step()`. Letaknya di dalam loop batch latih, jadi bobot diperbarui 1.875 kali per epoch.
+- Loss dirata-ratakan **setelah** loop batch selesai, bukan di dalamnya.
+- Data uji berisi 10.000 gambar, jadi ada 313 batch: 312 batch penuh dan satu batch terakhir berisi 16 gambar.
 
 ## `tqdm`
 

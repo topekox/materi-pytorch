@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 496" width="1100" height="496" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#475569"/></marker><marker id="g" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#16a34a"/></marker><marker id="o" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#ea580c"/></marker><marker id="b" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#2563eb"/></marker></defs>
+<rect width="1100" height="496" fill="#ffffff"/>
+<text x="550" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Empat data yang sama, satu epoch: kapan bobot w diperbarui?</text>
+<text x="550" y="56" text-anchor="middle" font-size="13" font-weight="400" fill="#334155">Pola y = 2 × x, jawaban yang benar w = 2, learning rate 0,01</text>
+<rect x="20" y="76" width="1060" height="140" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="44" y="104" text-anchor="start" font-size="16" font-weight="700" fill="#14532d">batch_size = 2: dua pembaruan</text>
+<rect x="44" y="134" width="104" height="50" rx="25" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text x="96" y="165" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">w = 0</text>
+<path d="M152,159 L186,159" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="190" y="118" width="114" height="82" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+<text x="247.0" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">Batch 0</text>
+<rect x="200" y="148" width="44" height="42" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+<text x="222" y="166" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">x=1</text>
+<text x="222" y="183" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">y=2</text>
+<rect x="250" y="148" width="44" height="42" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+<text x="272" y="166" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">x=2</text>
+<text x="272" y="183" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">y=4</text>
+<path d="M308,159 L436,159" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="372.0" y="149" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">gradien -10</text>
+<rect x="440" y="134" width="104" height="50" rx="25" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+<text x="492" y="165" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">w = 0,1</text>
+<path d="M548,159 L582,159" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="586" y="118" width="114" height="82" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+<text x="643.0" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">Batch 1</text>
+<rect x="596" y="148" width="44" height="42" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+<text x="618" y="166" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">x=3</text>
+<text x="618" y="183" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">y=6</text>
+<rect x="646" y="148" width="44" height="42" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+<text x="668" y="166" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">x=4</text>
+<text x="668" y="183" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">y=8</text>
+<path d="M704,159 L832,159" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="768.0" y="149" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">gradien -47,5</text>
+<rect x="836" y="134" width="104" height="50" rx="25" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+<text x="888" y="165" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">w = 0,575</text>
+<rect x="20" y="232" width="1060" height="140" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="44" y="260" text-anchor="start" font-size="16" font-weight="700" fill="#9a3412">batch_size = 4: satu pembaruan</text>
+<rect x="44" y="290" width="104" height="50" rx="25" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text x="96" y="321" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">w = 0</text>
+<path d="M152,315 L186,315" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="190" y="274" width="214" height="82" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+<text x="297.0" y="294" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">Batch 0 (semua data)</text>
+<rect x="200" y="304" width="44" height="42" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+<text x="222" y="322" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">x=1</text>
+<text x="222" y="339" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">y=2</text>
+<rect x="250" y="304" width="44" height="42" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+<text x="272" y="322" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">x=2</text>
+<text x="272" y="339" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">y=4</text>
+<rect x="300" y="304" width="44" height="42" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+<text x="322" y="322" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">x=3</text>
+<text x="322" y="339" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">y=6</text>
+<rect x="350" y="304" width="44" height="42" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+<text x="372" y="322" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">x=4</text>
+<text x="372" y="339" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">y=8</text>
+<path d="M408,315 L832,315" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="620.0" y="305" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">gradien -30</text>
+<rect x="836" y="290" width="104" height="50" rx="25" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+<text x="888" y="321" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">w = 0,3</text>
+<text x="550" y="402" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Posisi w setelah satu epoch</text>
+<line x1="100" y1="452" x2="1000" y2="452" stroke="#475569" stroke-width="2.5"/>
+<line x1="100" y1="446" x2="100" y2="458" stroke="#475569" stroke-width="2"/>
+<text x="100" y="476" text-anchor="middle" font-size="13" font-weight="400" fill="#334155">0</text>
+<line x1="325.0" y1="446" x2="325.0" y2="458" stroke="#475569" stroke-width="2"/>
+<text x="325.0" y="476" text-anchor="middle" font-size="13" font-weight="400" fill="#334155">0,5</text>
+<line x1="550" y1="446" x2="550" y2="458" stroke="#475569" stroke-width="2"/>
+<text x="550" y="476" text-anchor="middle" font-size="13" font-weight="400" fill="#334155">1</text>
+<line x1="775.0" y1="446" x2="775.0" y2="458" stroke="#475569" stroke-width="2"/>
+<text x="775.0" y="476" text-anchor="middle" font-size="13" font-weight="400" fill="#334155">1,5</text>
+<line x1="1000" y1="446" x2="1000" y2="458" stroke="#475569" stroke-width="2"/>
+<text x="1000" y="476" text-anchor="middle" font-size="13" font-weight="400" fill="#334155">2</text>
+<circle cx="235.0" cy="452" r="9" fill="#ea580c"/>
+<text x="235.0" y="434" text-anchor="middle" font-size="14" font-weight="700" fill="#9a3412">0,3</text>
+<circle cx="358.75" cy="452" r="9" fill="#16a34a"/>
+<text x="358.75" y="434" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">0,575</text>
+<circle cx="1000" cy="452" r="9" fill="#2563eb"/>
+<text x="1000" y="434" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">target</text>
+</svg>
