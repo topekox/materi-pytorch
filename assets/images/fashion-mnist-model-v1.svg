@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 398" width="1000" height="398" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="11" refY="6.5" orient="auto"><path d="M0,0 L13,6.5 L0,13 z" fill="#475569"/></marker></defs>
+<rect width="1000" height="398" fill="#ffffff"/>
+<text x="500" y="38" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Model V1 = Model V0 + ReLU</text>
+<text x="30" y="84" text-anchor="start" font-size="19" font-weight="700" fill="#334155">Model V0</text>
+<image x="30" y="104" width="84" height="84" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMQAAADECAAAAADlzdG3AAAESElEQVR42u2du0+UQRTFZ588RPABiqgREl80BuM7GgojJloZNdqqsbH2P7DQRGutLO0tjK/Yo1ETDRYWKsasGFERiAi4y4LFvcX3SyaEhmQf5zYnCzPf7Nm9OTnfnTvfhqBQKBQKhUKhUCgUCoVC4ZFaxosu4I8rDY4YPI5NyBjMLfn9+grpWvgmREIkRKIGSWSX8ZMpG2w1uGwwY/DXYNbgZUxbU7hYKjYko3QSCZEQibqT2Awk9qjBMYOvBg0GzQYDBncNRmFRy7h0i8G8wbTSSSREQiTqTmKLeLXPoDtmPJ8a7Da4afDa4J3Be4P9uNigwXOlk0iIhEiEuqnFsgg7AOFcZVCCDfV4ZfARCu0X68Q8H3nW4I7SSSREQiRqWWKj811iX8C+hlhNlX53FvL7xuADJpww6DHYqHQSCZEQiVouFCws8r9xgw0huc/lRdhcSJZWXVubILHee3AIn/Y6gydKJ5EQCZGo11pswF4Wq6++QzVp8BtGdz7WStCMXS8fslnpJBIiIRJ1ILGpWJuWe9MuWFSvCeTxynu32gzGIKo+csqg1WAIK+xVOomESIhEHRQK2KZ1HhWCHwaNsKEr4EaLKCKU8NZ83lqD2wZ9GKJ0EgmREIlQk9td2diJgAMGD+Fi05BYFmHHUKDNQYXHQ2RH7JbBPaWTSIiESFSRi03FyqepRdqtooddH6EKMIP7fre9P7FQI1YIsfV85K6QLOUqnURCJESiKiSWd/pzS57fb3DG4DBEdQzamsUK01i2AUq7gCEBV3HZPm3wQOkkEiIhElVbKFgTkttW20OywuoityNWDCihB+sbbv/zKK0WscE1iCJCP1zsJK7iZ2x7lU4iIRIiUQ0S692n1ww6QvJAVhmOcwJGtzl2IGsGR1/PheSxWH/g1uoQOZYwjCF/YGabIL+tWF3pJBIiIRIVKrEZnPbvgn6WY3fsGcgow5uv2g0uGBw3uAJP67b3M7R1W8zh5qC7ebyzLUonkRAJkahoib1keMPgE7xiCyqlAZLnalqAcHbgk/GnC5wKyUJrD9oF9gDS0NY0RJWu29/EQaWTSIiESFRyZEchla3wmAUobR5D/FzWFwyZwXT3wvdD8sFZ3SjzFlF8KMGi0sXy5Fce5WGlk0iIhEhUqMSOhOQufgEesx0C+Csk262ysUcONOKmPo15vWgJKKDptQEjS1Bo7p11YvOrT+kkEiIhEhUtsW9hNS/ivn8YppRmthGvvED7DzaUzVff4UbLEGquQGs7EdPdHjQWKJ1EQiREIlRD09ZJg6sG6+FbJ2L9BWx6zcQeG5uLNW3lYsunIJwBE+bhYofQrKB0EgmREIkKldh07MxWwE/CXA/J5wi2gX0mdq4gFfuBmBEsNIXpASNLsV+NeRaSjWCDSieREAmRqMlnFOwMyeYBL6ZuCsnNryLaE/RNiIRIiES9klAoFAqFQqFQKKov/gPgVdp0aLfR0wAAAABJRU5ErkJggg=="/>
+<line x1="117" y1="146" x2="143" y2="146" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+<rect x="146" y="104" width="112" height="84" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="202" y="142" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">Flatten</text>
+<text x="202" y="166" text-anchor="middle" font-size="13.5" font-weight="400" fill="#334155">ratakan gambar</text>
+<line x1="261" y1="146" x2="283" y2="146" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+<rect x="286" y="104" width="112" height="84" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="342" y="142" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">Linear</text>
+<text x="342" y="166" text-anchor="middle" font-size="13.5" font-weight="400" fill="#334155">hitung 10 nilai</text>
+<line x1="401" y1="146" x2="563" y2="146" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+<rect x="566" y="104" width="112" height="84" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="622" y="142" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">Linear</text>
+<text x="622" y="166" text-anchor="middle" font-size="13.5" font-weight="400" fill="#334155">hitung 10 skor</text>
+<line x1="681" y1="146" x2="843" y2="146" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+<rect x="846" y="104" width="112" height="84" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="902" y="142" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">Hasil</text>
+<text x="902" y="166" text-anchor="middle" font-size="13.5" font-weight="400" fill="#334155">skor tiap kelas</text>
+<text x="30" y="232" text-anchor="start" font-size="19" font-weight="700" fill="#c2410c">Model V1</text>
+<image x="30" y="252" width="84" height="84" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMQAAADECAAAAADlzdG3AAAESElEQVR42u2du0+UQRTFZ588RPABiqgREl80BuM7GgojJloZNdqqsbH2P7DQRGutLO0tjK/Yo1ETDRYWKsasGFERiAi4y4LFvcX3SyaEhmQf5zYnCzPf7Nm9OTnfnTvfhqBQKBQKhUKhUCgUCoVC4ZFaxosu4I8rDY4YPI5NyBjMLfn9+grpWvgmREIkRKIGSWSX8ZMpG2w1uGwwY/DXYNbgZUxbU7hYKjYko3QSCZEQibqT2Awk9qjBMYOvBg0GzQYDBncNRmFRy7h0i8G8wbTSSSREQiTqTmKLeLXPoDtmPJ8a7Da4afDa4J3Be4P9uNigwXOlk0iIhEiEuqnFsgg7AOFcZVCCDfV4ZfARCu0X68Q8H3nW4I7SSSREQiRqWWKj811iX8C+hlhNlX53FvL7xuADJpww6DHYqHQSCZEQiVouFCws8r9xgw0huc/lRdhcSJZWXVubILHee3AIn/Y6gydKJ5EQCZGo11pswF4Wq6++QzVp8BtGdz7WStCMXS8fslnpJBIiIRJ1ILGpWJuWe9MuWFSvCeTxynu32gzGIKo+csqg1WAIK+xVOomESIhEHRQK2KZ1HhWCHwaNsKEr4EaLKCKU8NZ83lqD2wZ9GKJ0EgmREIlQk9td2diJgAMGD+Fi05BYFmHHUKDNQYXHQ2RH7JbBPaWTSIiESFSRi03FyqepRdqtooddH6EKMIP7fre9P7FQI1YIsfV85K6QLOUqnURCJESiKiSWd/pzS57fb3DG4DBEdQzamsUK01i2AUq7gCEBV3HZPm3wQOkkEiIhElVbKFgTkttW20OywuoityNWDCihB+sbbv/zKK0WscE1iCJCP1zsJK7iZ2x7lU4iIRIiUQ0S692n1ww6QvJAVhmOcwJGtzl2IGsGR1/PheSxWH/g1uoQOZYwjCF/YGabIL+tWF3pJBIiIRIVKrEZnPbvgn6WY3fsGcgow5uv2g0uGBw3uAJP67b3M7R1W8zh5qC7ebyzLUonkRAJkahoib1keMPgE7xiCyqlAZLnalqAcHbgk/GnC5wKyUJrD9oF9gDS0NY0RJWu29/EQaWTSIiESFRyZEchla3wmAUobR5D/FzWFwyZwXT3wvdD8sFZ3SjzFlF8KMGi0sXy5Fce5WGlk0iIhEhUqMSOhOQufgEesx0C+Csk262ysUcONOKmPo15vWgJKKDptQEjS1Bo7p11YvOrT+kkEiIhEhUtsW9hNS/ivn8YppRmthGvvED7DzaUzVff4UbLEGquQGs7EdPdHjQWKJ1EQiREIlRD09ZJg6sG6+FbJ2L9BWx6zcQeG5uLNW3lYsunIJwBE+bhYofQrKB0EgmREIkKldh07MxWwE/CXA/J5wi2gX0mdq4gFfuBmBEsNIXpASNLsV+NeRaSjWCDSieREAmRqMlnFOwMyeYBL6ZuCsnNryLaE/RNiIRIiES9klAoFAqFQqFQKKov/gPgVdp0aLfR0wAAAABJRU5ErkJggg=="/>
+<line x1="117" y1="294" x2="143" y2="294" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+<rect x="146" y="252" width="112" height="84" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="202" y="290" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">Flatten</text>
+<text x="202" y="314" text-anchor="middle" font-size="13.5" font-weight="400" fill="#334155">ratakan gambar</text>
+<line x1="261" y1="294" x2="283" y2="294" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+<rect x="286" y="252" width="112" height="84" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="342" y="290" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">Linear</text>
+<text x="342" y="314" text-anchor="middle" font-size="13.5" font-weight="400" fill="#334155">hitung 10 nilai</text>
+<line x1="401" y1="294" x2="423" y2="294" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+<rect x="426" y="252" width="112" height="84" rx="12" fill="#fed7aa" stroke="#ea580c" stroke-width="3"/>
+<text x="482" y="290" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">ReLU</text>
+<text x="482" y="314" text-anchor="middle" font-size="13.5" font-weight="400" fill="#334155">negatif jadi 0</text>
+<line x1="541" y1="294" x2="563" y2="294" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+<rect x="566" y="252" width="112" height="84" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="622" y="290" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">Linear</text>
+<text x="622" y="314" text-anchor="middle" font-size="13.5" font-weight="400" fill="#334155">hitung 10 skor</text>
+<line x1="681" y1="294" x2="703" y2="294" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+<rect x="706" y="252" width="112" height="84" rx="12" fill="#fed7aa" stroke="#ea580c" stroke-width="3"/>
+<text x="762" y="290" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">ReLU</text>
+<text x="762" y="314" text-anchor="middle" font-size="13.5" font-weight="400" fill="#334155">negatif jadi 0</text>
+<line x1="821" y1="294" x2="843" y2="294" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+<rect x="846" y="252" width="112" height="84" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="902" y="290" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">Hasil</text>
+<text x="902" y="314" text-anchor="middle" font-size="13.5" font-weight="400" fill="#334155">skor tiap kelas</text>
+<text x="500" y="374" text-anchor="middle" font-size="17" font-weight="700" fill="#c2410c">Hanya kotak oranye yang baru. Bagian lainnya sama.</text>
+</svg>
