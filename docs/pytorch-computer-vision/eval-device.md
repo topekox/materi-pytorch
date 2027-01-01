@@ -19,11 +19,17 @@ model_1_results
 
 ## Error device
 
-Kode ini menghasilkan error:
+Kode ini menghasilkan error. Bagian terpentingnya ada di baris terakhir:
 
-```text
-RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda and cpu!
+```text title="Output"
+RuntimeError: Expected all tensors to be on the same device, but got mat1 is on cpu, different from other tensors on cuda:0
+(when checking argument in method wrapper_CUDA_addmm)
 ```
+
+- `mat1 is on cpu`: data gambar (`X`) yang masuk ke layer linear masih di CPU.
+- `other tensors on cuda:0`: bobot dan bias `model_1` ada di GPU.
+
+Bunyi pesannya bisa sedikit berbeda, tergantung versi PyTorch.
 
 Ini salah satu jebakan di PyTorch, dan di deep learning pada umumnya. Ada pepatah bahwa *model deep learning gagal secara diam-diam*
 (*fail silently*). Penyebabnya: data dan model berada di perangkat yang berbeda. `model_1` sudah di GPU, sedangkan `eval_model` yang
@@ -82,8 +88,21 @@ model_1_results = eval_model(model=model_1,
 model_1_results
 ```
 
-Kini berhasil. Dibandingkan dengan `model_0_results`, baseline masih unggul. Tidak masalah. Sub-bab berikutnya meningkatkan
-levelnya ke **convolutional neural network**.
+Kini berhasil. Contoh hasil di Google Colab dengan GPU T4:
+
+```text title="Output"
+100%|██████████| 313/313 [00:01<00:00, 271.00it/s]
+{'model_name': 'FashionMNISTModelV1',
+ 'model_loss': 0.8936042785644531,
+ 'model_acc': 66.70327476038338}
+```
+
+- `313/313`: seluruh batch data uji sudah dievaluasi.
+- Loss dan akurasinya sama dengan hasil uji epoch terakhir di sub-bab [Melatih Model V1](melatih-model-v1.md) (0.89360 dan 66.70%),
+  karena model dan data ujinya sama. Di sini angkanya hanya tidak dibulatkan.
+
+Dibandingkan dengan `model_0_results` (loss 0,477 dan akurasi 83,43%), baseline masih unggul. Tidak masalah. Sub-bab berikutnya
+meningkatkan levelnya ke **convolutional neural network**.
 
 Jika angkamu sedikit berbeda dari contoh, itu wajar karena keacakan. Tetapi jika berbeda jauh, periksa kembali apakah ada sel yang
 belum dijalankan dengan benar.
