@@ -84,7 +84,29 @@ Yang berubah dari loop sebelumnya:
   akurasi per batch dihitung.
 
 Jika semuanya benar, `train_step` bisa dipanggil dengan model, data loader, loss, optimizer, fungsi akurasi, dan device, lalu
-melakukan seluruh langkah itu otomatis. Kita buktikan nanti.
+melakukan seluruh langkah itu otomatis.
+
+## Memakainya
+
+```python
+train_step(model=model_1,
+           data_loader=train_dataloader,
+           loss_fn=loss_fn,
+           optimizer=optimizer,
+           accuracy_fn=accuracy_fn,
+           device=device)
+```
+
+Contoh hasil saat dijalankan di Google Colab dengan GPU T4:
+
+```text title="Output"
+Train loss: 1.05878 | Train acc: 62.19%
+```
+
+- Satu kali pemanggilan berarti model melihat seluruh data latih satu kali, yaitu satu epoch.
+- `Train loss` dan `Train acc` adalah rata-rata dari semua batch latih.
+- Nilaimu bisa berbeda. Jika sel ini dijalankan lagi, `model_1` **melanjutkan** belajar dari bobot terakhirnya, bukan mulai dari
+  awal, jadi angkanya ikut berubah.
 
 ## Tantangan
 

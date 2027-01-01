@@ -68,6 +68,37 @@ Beberapa hal penting:
   bisa memunculkan error. Silakan coba tulis di luarnya dan lihat hasilnya.
 - Bila ingin akurasi dalam format persen yang lebih utuh, kamu bisa mengalikannya dengan 100. Jumlah desimal bebas.
 
+## Memakainya
+
+Panggil `train_step` untuk melatih, lalu `test_step` untuk mengevaluasi:
+
+```python
+train_step(model=model_1,
+           data_loader=train_dataloader,
+           loss_fn=loss_fn,
+           optimizer=optimizer,
+           accuracy_fn=accuracy_fn,
+           device=device)
+
+test_step(model=model_1,
+          data_loader=test_dataloader,
+          loss_fn=loss_fn,
+          accuracy_fn=accuracy_fn,
+          device=device)
+```
+
+Contoh hasil saat dijalankan di Google Colab dengan GPU T4:
+
+```text title="Output"
+Train loss: 1.05878 | Train acc: 62.19%
+Test loss: 0.99506 | Test acc: 64.13%
+```
+
+- Baris pertama dicetak oleh `train_step`, baris kedua oleh `test_step`.
+- Akurasi uji 64,13% berarti dari 100 gambar yang belum pernah dilihat model, sekitar 64 diprediksi benar.
+- Akurasi latih dan uji berdekatan, jadi di sini tidak terlihat tanda overfitting.
+- Nilaimu bisa berbeda, dan akan berubah jika `train_step` dijalankan lagi karena model melanjutkan belajar.
+
 ## Menyatukan keduanya
 
 Dengan dua fungsi ini, loop optimisasi kita menjadi sangat ringkas: untuk setiap epoch, panggil `train_step`, lalu `test_step`,
