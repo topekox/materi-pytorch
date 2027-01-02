@@ -57,9 +57,11 @@ Situs: https://TopekoX.github.io/materi-pytorch/ (repo `TopekoX/materi-pytorch`)
   FoodVision Mini dan FoodVision Big).
 - Bab "PyTorch 2.0 dan torch.compile" ada di `docs/pytorch-2/` (27 sub-bab: operator fusion, graph capture, default device, TF32,
   dan empat eksperimen kecepatan ResNet50/CIFAR10).
+- Bab "Extra: BERT" ada di `docs/bert/` (39 sub-bab: attention dihitung manual, BERT dibangun dari nol, MLM/NSP, fine-tuning empat tugas,
+  turunan dan batasan). Di-deploy 2 Januari 2027. Kode PyTorch-nya belum pernah dijalankan; output Python murni sudah.
 - Bab "Extra: IndoBERT" ada di `docs/indobert/` (27 sub-bab: dasar NLP, konsep BERT, Hugging Face, fine-tuning).
 - Bab "Extra: IndoBERT untuk Kaili Ledo" ada di `docs/indobert-kaili-ledo/` (24 sub-bab: data, dasar teks, konsep BERT, adaptasi, dan evaluasi).
   Jangan mengarang skor model atau contoh kalimat Kaili.
-- Semua bab di atas sudah ada di `main` dan sudah di-deploy (26 Desember 2026).
+- Semua bab lain di atas sudah ada di `main` dan sudah di-deploy (26 Desember 2026).
 - Kode training di kedua bab Extra IndoBERT belum pernah dijalankan; perlu diuji di lingkungan yang punya torch dan `transformers`.
 - Output kode yang masih kosong: nilai acak (`torch.rand`), versi torch, dan `nvidia-smi`.

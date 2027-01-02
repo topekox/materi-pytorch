@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 450" width="1000" height="450" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="1000" height="450" fill="#ffffff"/>
+<text x="500" y="34" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">Satu badan BERT, empat kepala</text>
+<rect x="20" y="58" width="465" height="178" rx="12" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="252" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Klasifikasi satu kalimat</text>
+<rect x="35" y="190" width="102.75" height="32" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/>
+<text x="86.375" y="210.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">[CLS]</text>
+<path d="M86.375 188V174" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M86.375 142V128" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="35" y="96" width="102.75" height="30" rx="8" fill="#b45309" stroke="none" stroke-width="1.5"/>
+<text x="86.375" y="115.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">positif</text>
+<rect x="145.75" y="190" width="102.75" height="32" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/>
+<text x="197.125" y="210.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">filmnya</text>
+<path d="M197.125 188V174" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="256.5" y="190" width="102.75" height="32" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/>
+<text x="307.875" y="210.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">bagus</text>
+<path d="M307.875 188V174" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="367.25" y="190" width="102.75" height="32" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/>
+<text x="418.625" y="210.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">[SEP]</text>
+<path d="M418.625 188V174" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="35" y="144" width="435" height="28" rx="8" fill="#0f766e" stroke="none" stroke-width="1.5"/>
+<text x="252.5" y="162.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">BERT</text>
+<text x="310" y="116" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">hanya memakai [CLS]</text>
+<rect x="515" y="58" width="465" height="178" rx="12" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="747" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Klasifikasi pasangan kalimat</text>
+<rect x="530" y="190" width="80.6" height="32" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/>
+<text x="570.3" y="210.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">[CLS]</text>
+<path d="M570.3 188V174" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M570.3 142V128" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="530" y="96" width="80.6" height="30" rx="8" fill="#b45309" stroke="none" stroke-width="1.5"/>
+<text x="570.3" y="115.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">searti</text>
+<rect x="618.6" y="190" width="80.6" height="32" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/>
+<text x="658.9" y="210.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">kal. A</text>
+<path d="M658.9 188V174" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="707.2" y="190" width="80.6" height="32" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/>
+<text x="747.5" y="210.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">[SEP]</text>
+<path d="M747.5 188V174" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="795.8" y="190" width="80.6" height="32" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/>
+<text x="836.1" y="210.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">kal. B</text>
+<path d="M836.1 188V174" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="884.4" y="190" width="80.6" height="32" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/>
+<text x="924.7" y="210.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">[SEP]</text>
+<path d="M924.7 188V174" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="530" y="144" width="435" height="28" rx="8" fill="#0f766e" stroke="none" stroke-width="1.5"/>
+<text x="747.5" y="162.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">BERT</text>
+<text x="805" y="116" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">hanya memakai [CLS]</text>
+<rect x="20" y="254" width="465" height="178" rx="12" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="252" y="280" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Label tiap token (NER)</text>
+<rect x="35" y="386" width="80.6" height="32" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/>
+<text x="75.3" y="406.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">[CLS]</text>
+<path d="M75.3 384V370" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="123.6" y="386" width="80.6" height="32" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/>
+<text x="163.9" y="406.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">ani</text>
+<path d="M163.9 384V370" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M163.9 338V324" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="123.6" y="292" width="80.6" height="30" rx="8" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<text x="163.9" y="311.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">B-PER</text>
+<rect x="212.2" y="386" width="80.6" height="32" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/>
+<text x="252.5" y="406.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">ke</text>
+<path d="M252.5 384V370" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M252.5 338V324" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="212.2" y="292" width="80.6" height="30" rx="8" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<text x="252.5" y="311.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">O</text>
+<rect x="300.8" y="386" width="80.6" height="32" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/>
+<text x="341.1" y="406.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">palu</text>
+<path d="M341.1 384V370" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M341.1 338V324" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="300.8" y="292" width="80.6" height="30" rx="8" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<text x="341.1" y="311.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">B-LOC</text>
+<rect x="389.4" y="386" width="80.6" height="32" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/>
+<text x="429.7" y="406.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">[SEP]</text>
+<path d="M429.7 384V370" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="35" y="340" width="435" height="28" rx="8" fill="#0f766e" stroke="none" stroke-width="1.5"/>
+<text x="252.5" y="358.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">BERT</text>
+<rect x="515" y="254" width="465" height="178" rx="12" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="747" y="280" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Tanya jawab</text>
+<rect x="530" y="386" width="55.2857" height="32" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/>
+<text x="557.643" y="406.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">[CLS]</text>
+<path d="M557.643 384V370" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="593.286" y="386" width="55.2857" height="32" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/>
+<text x="620.929" y="406.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">tanya</text>
+<path d="M620.929 384V370" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="656.571" y="386" width="55.2857" height="32" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/>
+<text x="684.214" y="406.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">[SEP]</text>
+<path d="M684.214 384V370" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="719.857" y="386" width="55.2857" height="32" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/>
+<text x="747.5" y="406.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">di</text>
+<path d="M747.5 384V370" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="783.143" y="386" width="55.2857" height="32" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/>
+<text x="810.786" y="406.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">kota</text>
+<path d="M810.786 384V370" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M810.786 338V324" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="783.143" y="292" width="55.2857" height="30" rx="8" fill="#6d28d9" stroke="none" stroke-width="1.5"/>
+<text x="810.786" y="311.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">awal</text>
+<rect x="846.429" y="386" width="55.2857" height="32" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/>
+<text x="874.071" y="406.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">palu</text>
+<path d="M874.071 384V370" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M874.071 338V324" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="846.429" y="292" width="55.2857" height="30" rx="8" fill="#be185d" stroke="none" stroke-width="1.5"/>
+<text x="874.071" y="311.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">akhir</text>
+<rect x="909.714" y="386" width="55.2857" height="32" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/>
+<text x="937.357" y="406.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">[SEP]</text>
+<path d="M937.357 384V370" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="530" y="340" width="435" height="28" rx="8" fill="#0f766e" stroke="none" stroke-width="1.5"/>
+<text x="747.5" y="358.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">BERT</text>
+</svg>

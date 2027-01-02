@@ -12,6 +12,8 @@ Tidak perlu pengalaman NLP. Yang membantu adalah pemahaman tentang [training loo
 [klasifikasi](../pytorch-classification/index.md), dan
 [transfer learning](../pytorch-transfer-learning/apa-itu-transfer-learning.md). Bacalah berurutan.
 
+Ingin memahami isi modelnya lebih dalam? Bacalah dulu bab [BERT](../bert/index.md).
+
 ## Isi bab
 
 ### Pengantar

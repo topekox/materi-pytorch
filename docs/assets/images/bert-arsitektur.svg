@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" width="1000" height="360" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="1000" height="360" fill="#ffffff"/>
+<text x="500" y="34" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">Susunan BERT base dan bentuk tensornya</text>
+<rect x="20" y="130" width="120" height="80" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/>
+<text x="80" y="166.05" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">input_ids</text>
+<text x="80" y="183.05" text-anchor="middle" font-size="13" font-weight="400" fill="#ffffff">token_type_ids</text>
+<rect x="180" y="130" width="150" height="80" rx="8" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<text x="255" y="157.55" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Embedding</text>
+<text x="255" y="174.55" text-anchor="middle" font-size="13" font-weight="400" fill="#ffffff">token + posisi</text>
+<text x="255" y="191.55" text-anchor="middle" font-size="13" font-weight="400" fill="#ffffff">+ segmen</text>
+<path d="M142 170H176" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="370" y="130" width="120" height="80" rx="8" fill="#0f766e" stroke="none" stroke-width="1.5"/>
+<text x="430" y="174.55" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Encoder 1</text>
+<path d="M332 170H366" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="510" y="130" width="120" height="80" rx="8" fill="#0f766e" stroke="none" stroke-width="1.5"/>
+<text x="570" y="174.55" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Encoder 2 – 11</text>
+<path d="M492 170H506" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="650" y="130" width="120" height="80" rx="8" fill="#0f766e" stroke="none" stroke-width="1.5"/>
+<text x="710" y="174.55" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Encoder 12</text>
+<path d="M632 170H646" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<text x="80" y="234" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">[B, L]</text>
+<text x="255" y="234" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">[B, L, 768]</text>
+<text x="430" y="234" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">[B, L, 768]</text>
+<text x="570" y="234" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">[B, L, 768]</text>
+<text x="710" y="234" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">[B, L, 768]</text>
+<path d="M772 160C792 160 792 112 812 112" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="816" y="80" width="164" height="64" rx="8" fill="#b45309" stroke="none" stroke-width="1.5"/>
+<text x="898" y="108.05" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Vektor tiap token</text>
+<text x="898" y="125.05" text-anchor="middle" font-size="13" font-weight="400" fill="#ffffff">[B, L, 768]</text>
+<path d="M772 180C792 180 792 232 812 232" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="816" y="200" width="164" height="64" rx="8" fill="#6d28d9" stroke="none" stroke-width="1.5"/>
+<text x="898" y="228.05" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Pooler ([CLS])</text>
+<text x="898" y="245.05" text-anchor="middle" font-size="13" font-weight="400" fill="#ffffff">[B, 768]</text>
+<text x="898" y="166" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">untuk MLM, NER, tanya jawab</text>
+<text x="898" y="286" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">untuk NSP, klasifikasi</text>
+<text x="500" y="330" text-anchor="middle" font-size="14" font-weight="400" fill="#475569">B = jumlah kalimat dalam batch, L = jumlah token. Ukuran 768 tidak berubah dari awal sampai akhir.</text>
+</svg>

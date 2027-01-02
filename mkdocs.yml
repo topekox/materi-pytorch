@@ -411,6 +411,47 @@ nav:
       - Membandingkan Multi Run: pytorch-2/perbandingan-multi.md
       - Pengembangan Lanjut: pytorch-2/pengembangan.md
       - Rangkuman dan Latihan: pytorch-2/rangkuman-latihan.md
+  - "Extra: BERT":
+      - bert/index.md
+      - Rencana Bab: bert/rencana-bab.md
+      - Sebelum BERT: bert/sebelum-bert.md
+      - Encoder Transformer: bert/encoder-transformer.md
+      - Tokenisasi BERT: bert/tokenisasi-bert.md
+      - Embedding Input: bert/embedding-input.md
+      - Query, Key, dan Value: bert/query-key-value.md
+      - Menghitung Attention: bert/menghitung-attention.md
+      - Pembagi Akar d: bert/pembagi-akar-d.md
+      - Mask di Attention: bert/mask-di-attention.md
+      - Multi-Head Attention: bert/multi-head.md
+      - Feed-Forward dan GELU: bert/feed-forward.md
+      - Residual dan LayerNorm: bert/residual-layernorm.md
+      - Konfigurasi BERT: bert/konfigurasi.md
+      - Kode Embedding: bert/kode-embedding.md
+      - Kode Self-Attention: bert/kode-attention.md
+      - Kode Encoder: bert/kode-encoder.md
+      - Kode Model BERT: bert/kode-model.md
+      - Menghitung Parameter: bert/menghitung-parameter.md
+      - Memuat Bobot Asli: bert/bobot-asli.md
+      - Masked Language Modeling: bert/masked-language-modeling.md
+      - Kode Masking: bert/kode-masking.md
+      - Next Sentence Prediction: bert/next-sentence-prediction.md
+      - Loss Pre-Training: bert/loss-pretraining.md
+      - Resep Pre-Training: bert/resep-pretraining.md
+      - Melatih BERT Mini: bert/bert-mini.md
+      - Pola Fine-Tuning: bert/pola-fine-tuning.md
+      - Klasifikasi Kalimat: bert/klasifikasi-kalimat.md
+      - Pengenalan Nama: bert/pengenalan-nama.md
+      - Tanya Jawab: bert/tanya-jawab.md
+      - Feature Extraction: bert/feature-extraction.md
+      - Hasil di Paper: bert/hasil-paper.md
+      - BERT di Hugging Face: bert/bert-hugging-face.md
+      - Mengisi Kata Kosong: bert/mengisi-kata.md
+      - Vektor Kontekstual: bert/vektor-kontekstual.md
+      - Turunan BERT: bert/turunan-bert.md
+      - Batasan BERT: bert/batasan-bert.md
+      - Menuju IndoBERT: bert/menuju-indobert.md
+      - Latihan: bert/latihan.md
+      - Rangkuman: bert/rangkuman.md
   - "Extra: IndoBERT":
       - indobert/index.md
       - Rencana Bab: indobert/rencana-bab.md

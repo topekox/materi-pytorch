@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" width="1000" height="380" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="1000" height="380" fill="#ffffff"/>
+<text x="500" y="34" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">Dari skor ke bobot, lalu ke vektor baru</text>
+<text x="76" y="152" text-anchor="end" font-size="14" font-weight="700" fill="#0f172a">ular</text>
+<text x="76" y="210" text-anchor="end" font-size="14" font-weight="700" fill="#0f172a">punya</text>
+<text x="76" y="268" text-anchor="end" font-size="14" font-weight="700" fill="#0f172a">bisa</text>
+<text x="198" y="78" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Skor: Q × K transpos</text>
+<text x="126" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">ular</text>
+<text x="198" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">punya</text>
+<text x="270" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">bisa</text>
+<rect x="90" y="120" width="68" height="54" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="124" y="152" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">2</text>
+<rect x="162" y="120" width="68" height="54" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="196" y="152" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">0</text>
+<rect x="234" y="120" width="68" height="54" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="268" y="152" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">2</text>
+<rect x="90" y="178" width="68" height="54" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="124" y="210" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">2</text>
+<rect x="162" y="178" width="68" height="54" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="196" y="210" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">1</text>
+<rect x="234" y="178" width="68" height="54" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="268" y="210" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">3</text>
+<rect x="90" y="236" width="68" height="54" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="124" y="268" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">4</text>
+<rect x="162" y="236" width="68" height="54" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="196" y="268" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">1</text>
+<rect x="234" y="236" width="68" height="54" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="268" y="268" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">5</text>
+<path d="M316 205H400" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<text x="357" y="172" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">dibagi √2,</text>
+<text x="357" y="190" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">lalu softmax</text>
+<text x="522" y="78" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Bobot perhatian</text>
+<text x="450" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">ular</text>
+<text x="522" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">punya</text>
+<text x="594" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">bisa</text>
+<rect x="414" y="120" width="68" height="54" rx="4" fill="#9eb9f6" stroke="#94a3b8"/>
+<text x="448" y="152" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">0,45</text>
+<rect x="486" y="120" width="68" height="54" rx="4" fill="#e7eefd" stroke="#94a3b8"/>
+<text x="520" y="152" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">0,11</text>
+<rect x="558" y="120" width="68" height="54" rx="4" fill="#9eb9f6" stroke="#94a3b8"/>
+<text x="592" y="152" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">0,45</text>
+<rect x="414" y="178" width="68" height="54" rx="4" fill="#c1d3f9" stroke="#94a3b8"/>
+<text x="448" y="210" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">0,28</text>
+<rect x="486" y="178" width="68" height="54" rx="4" fill="#e0e9fc" stroke="#94a3b8"/>
+<text x="520" y="210" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">0,14</text>
+<rect x="558" y="178" width="68" height="54" rx="4" fill="#81a5f3" stroke="#94a3b8"/>
+<text x="592" y="210" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">0,58</text>
+<rect x="414" y="236" width="68" height="54" rx="4" fill="#bacdf9" stroke="#94a3b8"/>
+<text x="448" y="268" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">0,32</text>
+<rect x="486" y="236" width="68" height="54" rx="4" fill="#f7f9fe" stroke="#94a3b8"/>
+<text x="520" y="268" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">0,04</text>
+<rect x="558" y="236" width="68" height="54" rx="4" fill="#739af2" stroke="#94a3b8"/>
+<text x="592" y="268" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">0,64</text>
+<path d="M640 205H724" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<text x="681" y="190" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">dikali V</text>
+<text x="840" y="78" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Vektor baru</text>
+<text x="790" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">angka 1</text>
+<text x="890" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">angka 2</text>
+<rect x="740" y="120" width="96" height="54" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="788" y="152" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">2,55</text>
+<rect x="840" y="120" width="96" height="54" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="888" y="152" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">1,78</text>
+<rect x="740" y="178" width="96" height="54" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="788" y="210" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">3,01</text>
+<rect x="840" y="178" width="96" height="54" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="888" y="210" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">1,72</text>
+<rect x="740" y="236" width="96" height="54" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="788" y="268" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">3,01</text>
+<rect x="840" y="236" width="96" height="54" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="888" y="268" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">1,92</text>
+<text x="500" y="330" text-anchor="middle" font-size="14" font-weight="400" fill="#475569">Baris = token yang bertanya, kolom = token yang diperhatikan. Tiap baris bobot berjumlah 1.</text>
+<text x="500" y="354" text-anchor="middle" font-size="14" font-weight="400" fill="#475569">Baris &quot;bisa&quot;: bobot terbesar ke dirinya sendiri, lalu ke &quot;ular&quot;, dan sedikit ke &quot;punya&quot;.</text>
+</svg>
