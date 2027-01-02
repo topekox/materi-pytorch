@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 430" width="1100" height="430" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="1100" height="430" fill="#ffffff"/>
+<text x="550" y="34" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">Arsitektur TinyVGG di CNN Explainer</text>
+<rect x="118" y="62" width="418" height="290" rx="12" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="327" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Blok konvolusi 1</text>
+<rect x="548" y="62" width="362" height="290" rx="12" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="729" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Blok konvolusi 2</text>
+<rect x="922" y="62" width="162" height="290" rx="12" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1003" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Classifier</text>
+<rect x="60" y="138.2" width="12" height="121.6" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<rect x="55" y="141.2" width="12" height="121.6" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
+<rect x="50" y="144.2" width="12" height="121.6" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<text x="62" y="298" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Gambar</text>
+<text x="62" y="317" text-anchor="middle" font-size="11" font-weight="400" fill="#475569">3 × 64 × 64</text>
+<rect x="166" y="134.1" width="12" height="117.8" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<rect x="161" y="137.1" width="12" height="117.8" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<rect x="156" y="140.1" width="12" height="117.8" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<rect x="151" y="143.1" width="12" height="117.8" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<rect x="146" y="146.1" width="12" height="117.8" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<text x="162" y="298" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Conv</text>
+<text x="162" y="317" text-anchor="middle" font-size="11" font-weight="400" fill="#475569">10 × 62 × 62</text>
+<rect x="249" y="134.1" width="12" height="117.8" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<rect x="244" y="137.1" width="12" height="117.8" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<rect x="239" y="140.1" width="12" height="117.8" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<rect x="234" y="143.1" width="12" height="117.8" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<rect x="229" y="146.1" width="12" height="117.8" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<text x="245" y="298" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">ReLU</text>
+<text x="245" y="317" text-anchor="middle" font-size="11" font-weight="400" fill="#475569">10 × 62 × 62</text>
+<rect x="332" y="136" width="12" height="114" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<rect x="327" y="139" width="12" height="114" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<rect x="322" y="142" width="12" height="114" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<rect x="317" y="145" width="12" height="114" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<rect x="312" y="148" width="12" height="114" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<text x="328" y="298" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Conv</text>
+<text x="328" y="317" text-anchor="middle" font-size="11" font-weight="400" fill="#475569">10 × 60 × 60</text>
+<rect x="415" y="136" width="12" height="114" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<rect x="410" y="139" width="12" height="114" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<rect x="405" y="142" width="12" height="114" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<rect x="400" y="145" width="12" height="114" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<rect x="395" y="148" width="12" height="114" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<text x="411" y="298" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">ReLU</text>
+<text x="411" y="317" text-anchor="middle" font-size="11" font-weight="400" fill="#475569">10 × 60 × 60</text>
+<rect x="498" y="164.5" width="12" height="57" fill="#b45309" stroke="#ffffff" stroke-width="1"/>
+<rect x="493" y="167.5" width="12" height="57" fill="#b45309" stroke="#ffffff" stroke-width="1"/>
+<rect x="488" y="170.5" width="12" height="57" fill="#b45309" stroke="#ffffff" stroke-width="1"/>
+<rect x="483" y="173.5" width="12" height="57" fill="#b45309" stroke="#ffffff" stroke-width="1"/>
+<rect x="478" y="176.5" width="12" height="57" fill="#b45309" stroke="#ffffff" stroke-width="1"/>
+<text x="494" y="298" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Max pool</text>
+<text x="494" y="317" text-anchor="middle" font-size="11" font-weight="400" fill="#475569">10 × 30 × 30</text>
+<rect x="594" y="166.4" width="12" height="53.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<rect x="589" y="169.4" width="12" height="53.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<rect x="584" y="172.4" width="12" height="53.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<rect x="579" y="175.4" width="12" height="53.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<rect x="574" y="178.4" width="12" height="53.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<text x="590" y="298" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Conv</text>
+<text x="590" y="317" text-anchor="middle" font-size="11" font-weight="400" fill="#475569">10 × 28 × 28</text>
+<rect x="664" y="166.4" width="12" height="53.2" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<rect x="659" y="169.4" width="12" height="53.2" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<rect x="654" y="172.4" width="12" height="53.2" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<rect x="649" y="175.4" width="12" height="53.2" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<rect x="644" y="178.4" width="12" height="53.2" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<text x="660" y="298" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">ReLU</text>
+<text x="660" y="317" text-anchor="middle" font-size="11" font-weight="400" fill="#475569">10 × 28 × 28</text>
+<rect x="734" y="168.3" width="12" height="49.4" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<rect x="729" y="171.3" width="12" height="49.4" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<rect x="724" y="174.3" width="12" height="49.4" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<rect x="719" y="177.3" width="12" height="49.4" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<rect x="714" y="180.3" width="12" height="49.4" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<text x="730" y="298" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Conv</text>
+<text x="730" y="317" text-anchor="middle" font-size="11" font-weight="400" fill="#475569">10 × 26 × 26</text>
+<rect x="804" y="168.3" width="12" height="49.4" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<rect x="799" y="171.3" width="12" height="49.4" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<rect x="794" y="174.3" width="12" height="49.4" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<rect x="789" y="177.3" width="12" height="49.4" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<rect x="784" y="180.3" width="12" height="49.4" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<text x="800" y="298" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">ReLU</text>
+<text x="800" y="317" text-anchor="middle" font-size="11" font-weight="400" fill="#475569">10 × 26 × 26</text>
+<rect x="874" y="180.65" width="12" height="24.7" fill="#b45309" stroke="#ffffff" stroke-width="1"/>
+<rect x="869" y="183.65" width="12" height="24.7" fill="#b45309" stroke="#ffffff" stroke-width="1"/>
+<rect x="864" y="186.65" width="12" height="24.7" fill="#b45309" stroke="#ffffff" stroke-width="1"/>
+<rect x="859" y="189.65" width="12" height="24.7" fill="#b45309" stroke="#ffffff" stroke-width="1"/>
+<rect x="854" y="192.65" width="12" height="24.7" fill="#b45309" stroke="#ffffff" stroke-width="1"/>
+<text x="870" y="298" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Max pool</text>
+<text x="870" y="317" text-anchor="middle" font-size="11" font-weight="400" fill="#475569">10 × 13 × 13</text>
+<path d="M75 205H141" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M181 205H224" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M264 205H307" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M347 205H390" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M430 205H473" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M513 205H569" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M609 205H639" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M679 205H709" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M749 205H779" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M819 205H849" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M889 205H938" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="942" y="127" width="34" height="150" rx="6" fill="#6d28d9"/>
+<text x="959" y="298" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Flatten</text>
+<text x="959" y="317" text-anchor="middle" font-size="11" font-weight="400" fill="#475569">1.690</text>
+<circle cx="1046" cy="133" r="6" fill="#cbd5e1"/>
+<circle cx="1046" cy="148.5" r="6" fill="#cbd5e1"/>
+<circle cx="1046" cy="164" r="6" fill="#b45309"/>
+<circle cx="1046" cy="179.5" r="6" fill="#cbd5e1"/>
+<circle cx="1046" cy="195" r="6" fill="#cbd5e1"/>
+<circle cx="1046" cy="210.5" r="6" fill="#cbd5e1"/>
+<circle cx="1046" cy="226" r="6" fill="#cbd5e1"/>
+<circle cx="1046" cy="241.5" r="6" fill="#cbd5e1"/>
+<circle cx="1046" cy="257" r="6" fill="#cbd5e1"/>
+<circle cx="1046" cy="272.5" r="6" fill="#cbd5e1"/>
+<path d="M978 205H1032" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="1046" y="298" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Linear</text>
+<text x="1046" y="317" text-anchor="middle" font-size="11" font-weight="400" fill="#475569">10 kelas</text>
+<text x="550" y="384" text-anchor="middle" font-size="14" font-weight="400" fill="#475569">Angka di bawah layer = kanal × tinggi × lebar. Kernel 3 × 3 tanpa padding mengurangi 2 piksel, max pool 2 × 2 membagi dua.</text>
+<text x="550" y="408" text-anchor="middle" font-size="14" font-weight="400" fill="#475569">Ukuran gambar mengecil, sedangkan jumlah kanal (hidden unit) tetap 10. Titik oranye = kelas dengan nilai tertinggi.</text>
+</svg>
