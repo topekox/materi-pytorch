@@ -19,11 +19,18 @@ compare_results = pd.DataFrame([model_0_results,
 compare_results
 ```
 
+```text title="Output"
+            model_name  model_loss  model_acc
+0  FashionMNISTModelV0    0.476639  83.426518
+1  FashionMNISTModelV1    0.858227  67.681709
+2  FashionMNISTModelV2    0.323541  87.999201
+```
+
 Hasilnya tabel dengan kolom `model_name`, `model_loss`, dan `model_acc`:
 
-- **Model 0** (baseline, dua layer linear): akurasi sekitar 83,4% dan loss sekitar 0,47.
-- **Model 1** (dengan non-linearitas, di GPU): lebih buruk daripada baseline.
-- **Model 2** (CNN TinyVGG dari CNN Explainer): hasil terbaik sejauh ini.
+- **Model 0** (baseline, dua layer linear): akurasi sekitar 83,4% dan loss sekitar 0,48.
+- **Model 1** (dengan non-linearitas, di GPU): akurasi sekitar 67,7%, lebih buruk daripada baseline.
+- **Model 2** (CNN TinyVGG dari CNN Explainer): akurasi sekitar 88,0% dan loss terkecil, hasil terbaik sejauh ini.
 
 Masih banyak eksperimen yang bisa dilakukan:
 
@@ -43,6 +50,15 @@ compare_results["training_time"] = [total_train_time_model_0,
 compare_results
 ```
 
+```text title="Output"
+            model_name  model_loss  model_acc  training_time
+0  FashionMNISTModelV0    0.476639  83.426518      25.985994
+1  FashionMNISTModelV1    0.858227  67.681709      28.778599
+2  FashionMNISTModelV2    0.323541  87.999201      35.302125
+```
+
+Kolom `training_time` dalam satuan detik. CNN paling akurat, tetapi juga paling lama dilatih: sekitar 9 detik lebih lama daripada baseline.
+
 Waktu training ikut dilacak karena penting. Kalau sebuah model hanya selisih sekitar 5% akurasi dari CNN, tetapi bisa training dan inference
 sepuluh kali lebih cepat, selisih itu mungkin bisa diterima di bidang yang kamu kerjakan. Ini disebut ***performance-speed tradeoff***.
 
@@ -51,9 +67,12 @@ sepuluh kali lebih cepat, selisih itu mungkin bisa diterima di bidang yang kamu 
     seed CUDA). Waktu training sangat bergantung pada lingkungan komputasi: model 0 dilatih di CPU, dan CPU/GPU yang dialokasikan
     Google Colab bisa berbeda-beda.
 
+    Output di halaman ini berasal dari Google Colab dengan GPU T4. Model 0 dan Model 1 dilatih ulang, sehingga waktunya, serta loss dan
+    akurasi Model 1, sedikit berbeda dari sub-bab sebelumnya.
+
 ## Visualisasi
 
-Apakah tambahan waktu training sekitar 10 detik sepadan dengan peningkatan akurasi sekitar 5%? Untuk masalah "mainan" seperti ini, jawabannya
+Apakah tambahan waktu training sekitar 9 detik sepadan dengan peningkatan akurasi sekitar 5%? Untuk masalah "mainan" seperti ini, jawabannya
 mungkin tidak penting; pada praktiknya itu bergantung pada masalahnya. Kita buat grafik batang horizontal:
 
 ```python
@@ -61,6 +80,8 @@ compare_results.set_index("model_name")["model_acc"].plot(kind="barh")
 plt.xlabel("accuracy (%)")
 plt.ylabel("model");
 ```
+
+![Output: grafik batang akurasi, FashionMNISTModelV2 sekitar 88%, FashionMNISTModelV1 sekitar 68%, dan FashionMNISTModelV0 sekitar 83%](../assets/images/output-bandingkan-model.png)
 
 Grafik ini enak dibagikan: jika ada yang bertanya bagaimana eksperimen FashionMNIST-mu, tunjukkan ini. `FashionMNISTModelV2` adalah CNN yang
 mereplikasi arsitektur dari CNN Explainer, dilatih di GPU, dan waktu trainingnya ada di tabel.

@@ -75,7 +75,9 @@ plt.imshow(test_samples[0].squeeze(), cmap="gray")
 plt.title(class_names[test_labels[0]]);
 ```
 
-Hasilnya gambar sampel pertama (pada percobaan ini sepatu hak tinggi), dengan judul nama kelasnya dari `class_names`. Seed 42 membuat sampel
+![Output: sampel pertama berupa sandal berhak tinggi dengan judul Sandal](../assets/images/output-prediksi-acak-sampel.png)
+
+Hasilnya gambar sampel pertama (sandal berhak tinggi), dengan judul nama kelasnya dari `class_names`, yaitu `Sandal`. Seed 42 membuat sampel
 yang terambil sama denganmu. Hapus seed jika ingin benar-benar acak.
 
 ## Membuat prediksi
@@ -88,7 +90,22 @@ pred_probs = make_predictions(model=model_2,
 pred_probs[:2]
 ```
 
-Ini memberi sepuluh probabilitas (satu per kelas) untuk tiap sampel. Isi angkanya bergantung pada model yang dilatih.
+```text title="Output"
+tensor([[7.1264e-08, 2.5716e-08, 3.8122e-08, 2.8871e-07, 7.6286e-09, 9.9988e-01,
+         1.2438e-07, 1.5974e-05, 4.2069e-05, 6.4047e-05],
+        [8.4896e-02, 4.5825e-01, 4.0531e-03, 2.4495e-01, 9.0278e-02, 1.5111e-04,
+         1.1550e-01, 9.2999e-04, 8.7805e-04, 1.1510e-04]])
+```
+
+Ini memberi sepuluh probabilitas (satu per kelas) untuk tiap sampel. Isi angkanya bergantung pada model yang dilatih, jadi angkamu bisa
+berbeda. Output ini berasal dari Google Colab.
+
+Angka seperti `9.9988e-01` adalah notasi ilmiah: 9,9988 × 10⁻¹ = 0,99988. Cara membacanya:
+
+| Sampel | Probabilitas terbesar | Indeks | Kelas | Artinya |
+| --- | --- | --- | --- | --- |
+| Pertama | `9.9988e-01` = 99,99% | 5 | Sandal | model sangat yakin |
+| Kedua | `4.5825e-01` = 45,83% | 1 | Trouser | model ragu, karena Dress (indeks 3) juga mendapat 24,50% |
 
 Mengambil sampel acak dari data uji lalu memprediksinya berkali-kali adalah kebiasaan yang bagus untuk memahami apa yang dilakukan model. Bukan hanya
 di awal masalah kita harus "menyatu dengan data"; setelah training pun kita perlu menyatu dengan prediksi model pada data.
@@ -103,7 +120,12 @@ pred_classes = pred_probs.argmax(dim=1)
 pred_classes
 ```
 
-Hasilnya tensor berisi sembilan label kelas, dalam format yang sama dengan `test_labels`. Sub-bab berikutnya memplot prediksi dan label asli untuk dibandingkan.
+```text title="Output"
+tensor([5, 1, 7, 4, 3, 0, 4, 7, 1])
+```
+
+Hasilnya tensor berisi sembilan label kelas, dalam format yang sama dengan `test_labels`. Dua label pertama, 5 (Sandal) dan 1 (Trouser),
+adalah indeks probabilitas terbesar pada tabel di atas. Untuk sampel pertama, tebakannya benar: label aslinya memang `Sandal`. Sub-bab berikutnya memplot prediksi dan label asli untuk dibandingkan.
 
 ## Kode lengkap
 
