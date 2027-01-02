@@ -14475,6 +14475,14 @@ sebelumnya, bedanya pada <strong>jenis layer</strong> yang dipakai.</p>
 pooling, lalu keluar lewat output layer linear yang menghasilkan satu nilai per kelas. Jangan terlalu terpaku pada urutan layer,
 karena kombinasinya sangat beragam, dan riset tentang cara terbaik menyusunnya terus bermunculan. Yang lebih penting adalah
 prinsipnya: bagaimana mengubah input menjadi output ideal.</p>
+<p><img alt="Foto pizza dipecah menjadi kanal merah, hijau, biru, lewat konvolusi, ReLU, dan pooling, lalu output pizza, steak, atau sushi" src="../../assets/images/cnn-alur-pizza.svg" /></p>
+<p>Baca dari kiri ke kanan:</p>
+<ol>
+<li><strong>Gambar masukan</strong> diubah menjadi <strong>tensor</strong> dengan tiga kanal: merah, hijau, dan biru.</li>
+<li>Tensor melewati <strong>konvolusi</strong> (mencari pola), <strong>ReLU</strong> (aktivasi non-linear), dan <strong>pooling</strong> (memampatkan). Kotak putus-putus
+   menandai bagian yang bisa diulang dan disusun dengan banyak cara.</li>
+<li><strong>Output layer linear</strong> menghasilkan satu nilai per kelas. Nilai tertinggi menjadi prediksinya, di sini pizza.</li>
+</ol>
 <p>Untuk membuat CNN lebih <strong>dalam</strong> (inilah asal kata <em>deep</em> pada deep learning), tambahkan lebih banyak layer. Makin banyak layer,
 makin banyak kesempatan model menemukan pola. Setiap layer menjalankan kombinasi operasi matematika yang berbeda pada data, dan
 tiap layer menerima input dari layer sebelumnya. (Ada jaringan lanjutan yang memakai input dari layer yang lebih jauh, disebut

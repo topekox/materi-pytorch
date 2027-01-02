@@ -14435,6 +14435,34 @@ fitur terbaik untuk mewakili data. Kali ini kita tulis seluruh modelnya dulu, la
 <p>Kombinasi beberapa layer biasanya disebut <strong>blok konvolusi</strong> (<em>convolutional block</em>). CNN yang lebih dalam bisa terdiri dari beberapa blok,
 dan satu blok terdiri dari beberapa layer. Arsitektur secara keseluruhan terdiri dari banyak blok, seperti Lego.</p>
 <p>Pada TinyVGG, satu blok berisi: Conv2d, ReLU, Conv2d, ReLU, MaxPool2d. Ada dua blok yang identik, lalu satu output layer.</p>
+<p><img alt="Arsitektur FashionMNISTModelV2: gambar 1 × 28 × 28, dua blok konvolusi, lalu classifier dengan 10 keluaran" src="../../assets/images/model-v2-tinyvgg.svg" /></p>
+<p>Cara membacanya, dari kiri ke kanan:</p>
+<ul>
+<li><strong>Nama di atas kotak</strong> sama dengan nama di kode: <code>conv_block_1</code>, <code>conv_block_2</code>, dan <code>classifier</code>.</li>
+<li><strong>Angka di bawah layer</strong> adalah kanal × tinggi × lebar (dimensi batch tidak digambar). Kanal naik dari 1 menjadi 10 di <code>Conv2d</code> pertama,
+  lalu tetap 10 karena <code>hidden_units=10</code>.</li>
+<li><strong>Parameter <code>Conv2d</code></strong> = (kanal masuk × 3 × 3 + 1 bias) × kanal keluar. Layer pertama: (1 × 9 + 1) × 10 = 100. Layer berikutnya:
+  (10 × 9 + 1) × 10 = 910.</li>
+<li><strong>Parameter <code>Linear</code></strong> = (490 + 1 bias) × 10 = 4.910.</li>
+<li><strong>Titik oranye</strong> menandai contoh kelas dengan nilai tertinggi, yaitu kelas yang diprediksi model.</li>
+</ul>
+<p>Model yang sama bisa juga digambar sebagai jaringan neuron, seperti pada <a href="../model-v1/">Model V1</a>:</p>
+<p><img alt="Jaringan neuron Model V2: sepuluh neuron di tiap Conv2d, ReLU dan MaxPool2d per kanal, Flatten 490 angka, lalu 10 kelas" src="../../assets/images/model-v2-neuron.svg" /></p>
+<ul>
+<li><strong>Satu lingkaran di blok konvolusi</strong> menghasilkan satu <em>feature map</em>, yaitu satu gambar kecil, bukan satu angka. Inilah bedanya dengan
+  neuron di Model V1. Sepuluh lingkaran = <code>hidden_units=10</code>.</li>
+<li><strong>Garis menuju <code>Conv2d</code></strong> masing-masing adalah satu kernel 3 × 3 yang dilatih. Ikuti garis merah muda: satu neuron membaca kesepuluh kanal
+  sebelumnya, jadi punya 10 kernel dan 1 bias.</li>
+<li><strong>Garis lurus</strong> menuju <code>ReLU</code>, <code>MaxPool2d</code>, dan <code>Flatten</code> tidak punya bobot. Tiap kanal diolah sendiri-sendiri.</li>
+<li><strong>Kotak 49</strong> adalah satu kanal 7 × 7 yang diratakan. Sepuluh kotak memberi 490 angka, dan setiap neuron <code>Linear</code> membaca semuanya untuk
+  menghasilkan satu nilai bagi kelasnya.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Mengapa 7 × 7, bukan 13 × 13?</p>
+<p>CNN Explainer memakai gambar 64 × 64 tanpa padding, sehingga blok keduanya berakhir di 13 × 13. Gambar FashionMNIST berukuran 28 × 28
+dan model kita memakai <code>padding=1</code>, sehingga hasilnya 7 × 7. Angka 490 di gambar adalah nilai <code>in_features</code> yang benar. Di kode
+halaman ini nilainya masih sementara, dan kita mencarinya di sub-bab <a href="../forward-dummy/">Forward Pass dengan Data Dummy</a>.</p>
+</div>
 <h2 id="kodenya">Kodenya<a class="headerlink" href="#kodenya" title="Permanent link">&para;</a></h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">FashionMNISTModelV2</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Arsitektur model yang mereplikasi TinyVGG dari situs CNN Explainer.&quot;&quot;&quot;</span>
@@ -14499,7 +14527,7 @@ dan satu blok terdiri dari beberapa layer. Arsitektur secara keseluruhan terdiri
   nanti. Layer ini tidak punya parameter yang bisa dipelajari.</li>
 <li>Dua blok identik: blok kedua dibuat dengan kombinasi layer yang sama, dengan <code>in_channels</code> dan <code>out_channels</code> sama dengan <code>hidden_units</code>,
   supaya aliran data lurus melewati semua layer (keluaran suatu layer cocok dengan masukan layer berikutnya).</li>
-<li><strong>Classifier</strong>: setelah dua blok kita punya tensor multidimensi (kira-kira <code>[batch, 10, 13, 13]</code>), jadi kita ratakan dengan <code>nn.Flatten()</code>
+<li><strong>Classifier</strong>: setelah dua blok kita punya tensor multidimensi (<code>[batch, 10, 7, 7]</code>), jadi kita ratakan dengan <code>nn.Flatten()</code>
   menjadi satu vektor fitur, lalu diteruskan ke <code>nn.Linear</code> dengan <code>out_features=output_shape</code> (satu nilai per kelas). Layer terakhir pada
   model klasifikasi biasa disebut <em>classifier layer</em>.</li>
 <li>Dua blok sebelumnya bertindak sebagai <strong>feature extractor</strong>: mempelajari pola yang paling baik mewakili data. Classifier lalu
