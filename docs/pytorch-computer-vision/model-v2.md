@@ -337,6 +337,92 @@ Coba rumusnya untuk `padding=0`: (28 − 3 + 0) ÷ 1 + 1 = 26. Gambarnya mengeci
     Jadi, kita hanya menentukan **jumlah** bobotnya lewat `in_channels`, `out_channels`, dan `kernel_size`, sedangkan **nilainya**
     ditemukan oleh training.
 
+??? question "Apa itu nn.MaxPool2d(2)?"
+    `nn.MaxPool2d(2)` **mengecilkan gambar dengan hanya menyimpan angka terbesar** dari setiap kotak 2 × 2.
+
+    **Contoh.** Gambar 4 × 4 dibagi menjadi empat kotak 2 × 2, lalu diambil angka terbesar dari tiap kotak (angkanya hanya contoh):
+
+    ```text
+    1  3 | 2  0
+    5  2 | 1  4          5  4
+    -----+-----    →     7  9
+    0  7 | 9  6
+    1  2 | 3  8
+    ```
+
+    | Kotak | Isinya | Terbesar |
+    |---|---|---|
+    | Kiri atas | 1, 3, 5, 2 | **5** |
+    | Kanan atas | 2, 0, 1, 4 | **4** |
+    | Kiri bawah | 0, 7, 1, 2 | **7** |
+    | Kanan bawah | 9, 6, 3, 8 | **9** |
+
+    Dari 16 angka tersisa 4. Tinggi dan lebarnya menjadi separuh.
+
+    **Arti angka 2.** Angka itu adalah `kernel_size=2`, yaitu kotak 2 × 2. Stride-nya otomatis **ikut menjadi 2**, sehingga kotaknya
+    tidak tumpang tindih. Ini berbeda dari `Conv2d`, yang stride bawaannya 1.
+
+    **Dari mana angka yang dibandingkan?** Dari layer sebelumnya:
+
+    ```text
+    gambar → Conv2d → ReLU → MaxPool2d
+    ```
+
+    1. **Gambar** berisi angka terang-gelap tiap piksel.
+    2. **Conv2d** mengalikannya dengan bobot, menjumlahkannya, lalu menambahkan bias.
+    3. **ReLU** mengubah angka negatif menjadi 0.
+    4. **MaxPool2d** mengambil yang terbesar dari tiap kotak 2 × 2.
+
+    MaxPool tidak membuat angka baru. Ia hanya **memilih** dari angka yang sudah ada.
+
+    **Mengapa ambil yang terbesar?** Setelah `Conv2d`, angka besar berarti pola yang dicari **ada** di sana. Jadi MaxPool menyimpan
+    tanda terkuat dan membuang sisanya.
+
+    **Apa gunanya?** Meringkas: gambar dibuat lebih kecil, tetapi tanda-tanda pentingnya tetap disimpan. Seperti merangkum buku dengan
+    mencatat satu kalimat terpenting dari setiap halaman: catatannya jauh lebih tipis, tetapi inti ceritanya masih ada.
+
+    **Guna 1: hitungan jauh lebih sedikit.** Ini jumlah angka yang masuk ke `nn.Linear` di Model V2:
+
+    | | Ukuran akhir | Angka yang masuk |
+    |---|---|---|
+    | Tanpa MaxPool | 10 × 28 × 28 | 7.840 |
+    | Dengan 2 MaxPool | 10 × 7 × 7 | **490** |
+
+    Jumlahnya 16 kali lebih sedikit, jadi bobot di layer terakhir pun jauh lebih sedikit.
+
+    **Guna 2: tidak mudah terganggu pergeseran kecil.** Misalkan angka 9 berarti "ada tepi lengan baju":
+
+    ```text
+    9  0              0  9
+    0  0  → 9         0  0  → 9
+    ```
+
+    Tepinya bergeser satu piksel, tetapi hasilnya sama. Ini berlaku selama pergeserannya masih di dalam kotak yang sama.
+
+    **Guna 3: layer berikutnya melihat area lebih luas.** Setelah dikecilkan, satu angka mewakili area 2 × 2. Kernel 3 × 3 berikutnya
+    jadi mencakup bagian gambar asli yang lebih besar. Blok pertama cenderung menangkap garis dan tepi, lalu blok kedua menggabungkannya
+    menjadi bentuk yang lebih besar, misalnya lengan atau kerah.
+
+    Risikonya, sebagian detail posisi ikut hilang. MaxPool juga **tidak wajib**: ada CNN yang mengecilkan gambar dengan `Conv2d`
+    ber-`stride=2`. MaxPool populer karena sederhana dan tidak punya bobot yang perlu dilatih.
+
+    **Bedanya dengan Conv2d:**
+
+    | | `Conv2d` | `MaxPool2d` |
+    |---|---|---|
+    | Tugas | Mencari pola | Meringkas hasilnya |
+    | Cara | Kali bobot, lalu jumlahkan | Ambil yang terbesar |
+    | Punya bobot? | Ya, dipelajari | **Tidak ada** |
+
+    **Di Model V2**, ukurannya berubah seperti ini:
+
+    ```text
+    [1, 10, 28, 28]  → MaxPool2d(2) →  [1, 10, 14, 14]
+    [1, 10, 14, 14]  → MaxPool2d(2) →  [1, 10, 7, 7]
+    ```
+
+    Jumlah channel **tetap 10**, karena tiap channel dikecilkan sendiri-sendiri. Dari sinilah `in_features` = 10 × 7 × 7 = 490.
+
 Mereplikasi arsitektur yang sudah dikenal lalu mencobanya pada masalah sendiri adalah praktik yang sangat umum.
 
 ## Instance model
