@@ -14400,6 +14400,8 @@ dengan target.</p>
 </span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span>
 </span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="p">)</span>
 </span></code></pre></div>
+<p><img alt="Output: confusion matrix 10 × 10 dengan diagonal gelap; kesalahan terbanyak adalah Shirt yang ditebak T-shirt/top, 148 gambar" src="../../assets/images/output-confusion-matrix.png" /></p>
+<p>Output ini berasal dari Google Colab. Angkamu bisa sedikit berbeda, tetapi polanya seharusnya mirip.</p>
 <ul>
 <li><code>ConfusionMatrix</code> menerima jumlah kelas (kita punya sepuluh, tercantum di <code>class_names</code>). Versi <code>torchmetrics</code> yang lebih baru
   juga meminta <code>task="multiclass"</code>.</li>
@@ -14412,12 +14414,61 @@ dengan target.</p>
 <h2 id="membaca-confusion-matrix">Membaca confusion matrix<a class="headerlink" href="#membaca-confusion-matrix" title="Permanent link">&para;</a></h2>
 <p>Sumbu horizontal adalah <strong>label prediksi</strong>, sumbu vertikal adalah <strong>label sebenarnya</strong>. Confusion matrix yang ideal punya diagonal yang gelap
 (semua nilai ada di diagonal) dan tidak ada nilai di luarnya, karena itu berarti label prediksi selalu sama dengan label sebenarnya.</p>
-<p>Pada hasil di sini diagonalnya jelas gelap. Nilai di luar diagonal yang tertinggi menunjukkan kebingungan model:</p>
+<p>Cara membaca satu baris, misalnya baris <strong>Shirt</strong>: dari 1.000 gambar kemeja, 648 ditebak benar sebagai Shirt, 148 ditebak T-shirt/top,
+80 ditebak Coat, 67 ditebak Pullover, dan sisanya kelas lain. Setiap baris berjumlah 1.000, karena data uji punya 1.000 gambar per kelas.</p>
+<p>Pada hasil di sini diagonalnya jelas gelap. Jika semua angka di diagonal dijumlahkan, ada 8.798 tebakan benar dari 10.000, atau sekitar 88%,
+sesuai dengan akurasi <code>model_2</code>. Nilai terbesar di luar diagonal menunjukkan kebingungan model:</p>
+<table>
+<thead>
+<tr>
+<th>Label sebenarnya</th>
+<th>Ditebak sebagai</th>
+<th>Jumlah</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shirt</td>
+<td>T-shirt/top</td>
+<td>148</td>
+</tr>
+<tr>
+<td>Pullover</td>
+<td>Coat</td>
+<td>138</td>
+</tr>
+<tr>
+<td>T-shirt/top</td>
+<td>Shirt</td>
+<td>90</td>
+</tr>
+<tr>
+<td>Coat</td>
+<td>Shirt</td>
+<td>84</td>
+</tr>
+<tr>
+<td>Pullover</td>
+<td>Shirt</td>
+<td>83</td>
+</tr>
+<tr>
+<td>Shirt</td>
+<td>Coat</td>
+<td>80</td>
+</tr>
+<tr>
+<td>Shirt</td>
+<td>Pullover</td>
+<td>67</td>
+</tr>
+</tbody>
+</table>
 <ul>
-<li>Memprediksi <strong>shirt</strong> padahal sebenarnya <strong>T-shirt/top</strong>. Ini sesuai dengan yang kita lihat pada plot prediksi (dan sebaliknya).</li>
-<li>Memprediksi <strong>shirt</strong> padahal sebenarnya <strong>coat</strong>.</li>
-<li>Memprediksi <strong>pullover</strong> padahal sebenarnya <strong>coat</strong>, atau <strong>shirt</strong>.</li>
-<li>Memprediksi <strong>sneaker</strong> padahal sebenarnya <strong>ankle boot</strong>: dua jenis sepatu yang tertukar.</li>
+<li><strong>Kelas tersulit adalah Shirt</strong>: hanya 648 dari 1.000 yang benar. Kelas ini tertukar dengan hampir semua pakaian atasan.</li>
+<li><strong>Kelas termudah adalah Sandal</strong> (977 benar) dan <strong>Trouser</strong> (968 benar), karena bentuknya khas.</li>
+<li><strong>Sepatu tertukar dengan sesama sepatu</strong>: 35 <em>ankle boot</em> ditebak <em>sneaker</em>, dan 29 <em>sneaker</em> ditebak <em>sandal</em>. Tidak ada <em>sneaker</em> yang
+  ditebak sebagai pakaian.</li>
 </ul>
 <p>Pakaian seperti ini memang bisa tampak mirip, dan itu membuat kita bertanya: apakah labelnya membingungkan? Bisakah dikembangkan? Confusion matrix
 membantu memeriksa secara visual apakah kesalahan model masuk akal.</p>
