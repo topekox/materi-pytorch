@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="1000" height="400" fill="#ffffff"/>
+<text x="500" y="34" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">Makin dalam layer, makin rumit pola yang bisa dikenali</text>
+<rect x="20" y="60" width="210" height="250" rx="12" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="125" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#2563eb">Layer awal</text>
+<text x="125" y="110" text-anchor="middle" font-size="14" font-weight="400" fill="#475569">garis dan tepi</text>
+<path d="M234 200H264" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="270" y="60" width="210" height="250" rx="12" fill="none" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="375" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">Layer tengah</text>
+<text x="375" y="110" text-anchor="middle" font-size="14" font-weight="400" fill="#475569">lengkung dan sudut</text>
+<path d="M484 200H514" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="520" y="60" width="210" height="250" rx="12" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="625" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#b45309">Layer dalam</text>
+<text x="625" y="110" text-anchor="middle" font-size="14" font-weight="400" fill="#475569">bagian objek</text>
+<path d="M734 200H764" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="770" y="60" width="210" height="250" rx="12" fill="none" stroke="#6d28d9" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="875" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#6d28d9">Output</text>
+<text x="875" y="110" text-anchor="middle" font-size="14" font-weight="400" fill="#475569">prediksi kelas</text>
+<rect x="42" y="126" width="76" height="76" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="132" y="126" width="76" height="76" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="42" y="216" width="76" height="76" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="132" y="216" width="76" height="76" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<path transform="translate(42 126)" d="M38 14V62" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(132 126)" d="M14 38H62" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(42 216)" d="M16 60L60 16" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(132 216)" d="M16 16L60 60" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="292" y="126" width="76" height="76" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="382" y="126" width="76" height="76" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="292" y="216" width="76" height="76" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="382" y="216" width="76" height="76" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<path transform="translate(292 126)" d="M12 56A28 28 0 0 1 64 56" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(382 126)" d="M18 14V58H62" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(292 216)" d="M14 60L38 16L62 60" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(382 216)" d="M38 16A22 22 0 1 1 37.9 16" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="542" y="126" width="76" height="76" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="632" y="126" width="76" height="76" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="542" y="216" width="76" height="76" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="632" y="216" width="76" height="76" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<g transform="translate(542 126)"><circle cx="38" cy="38" r="24" fill="#dc2626"/><circle cx="31" cy="31" r="4" fill="#fca5a5"/><circle cx="46" cy="42" r="4" fill="#fca5a5"/></g>
+<g transform="translate(632 126)"><path d="M8 58A34 34 0 0 1 68 58" fill="none" stroke="#b45309" stroke-width="13"/></g>
+<g transform="translate(542 216)"><path d="M14 18H62L38 66Z" fill="#fcd34d" stroke="#b45309" stroke-width="4" stroke-linejoin="round"/></g>
+<g transform="translate(632 216)"><path d="M16 60C14 26 34 12 62 14C64 44 46 62 16 60ZM16 60L50 26" fill="#4ade80" stroke="#15803d" stroke-width="3"/></g>
+<g transform="translate(875 190)"><circle r="58" fill="#b45309"/><circle r="48" fill="#fcd34d"/><circle cx="26.7" cy="8.3" r="9" fill="#dc2626"/><circle cx="-0.8" cy="28.0" r="9" fill="#dc2626"/><circle cx="-27.2" cy="6.7" r="9" fill="#dc2626"/><circle cx="-16.1" cy="-22.9" r="9" fill="#dc2626"/><circle cx="15.5" cy="-23.3" r="9" fill="#dc2626"/><path d="M-8 4C-10 -8 0 -12 9 -10C9 2 2 8 -8 4Z" fill="#22c55e"/></g>
+<rect x="825" y="262" width="100" height="34" rx="8" fill="#6d28d9" stroke="none" stroke-width="1.5"/>
+<text x="875" y="284.25" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">pizza</text>
+<text x="500" y="344" text-anchor="middle" font-size="14" font-weight="400" fill="#475569">Setiap layer menyusun pola dari hasil layer sebelumnya.</text>
+<text x="500" y="368" text-anchor="middle" font-size="14" font-weight="400" fill="#475569">Gambar ini penyederhanaan: kita tidak menentukan pola apa yang dipelajari, model menemukannya sendiri.</text>
+</svg>

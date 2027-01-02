@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="1000" height="500" fill="#ffffff"/>
+<text x="500" y="34" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">Satu hidden unit membaca tiga kanal warna sekaligus</text>
+<text x="201" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Bagian gambar 3 × 3</text>
+<text x="401" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Kernel 3 × 3</text>
+<text x="560" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Kali lalu jumlah</text>
+<text x="130" y="152" text-anchor="end" font-size="15" font-weight="700" fill="#dc2626">Merah</text>
+<rect x="150" y="96" width="34" height="34" fill="#fee2e2" stroke="#dc2626"/>
+<text x="167" y="118" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">3</text>
+<rect x="184" y="96" width="34" height="34" fill="#fee2e2" stroke="#dc2626"/>
+<text x="201" y="118" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">1</text>
+<rect x="218" y="96" width="34" height="34" fill="#fee2e2" stroke="#dc2626"/>
+<text x="235" y="118" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">0</text>
+<rect x="150" y="130" width="34" height="34" fill="#fee2e2" stroke="#dc2626"/>
+<text x="167" y="152" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">2</text>
+<rect x="184" y="130" width="34" height="34" fill="#fee2e2" stroke="#dc2626"/>
+<text x="201" y="152" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">1</text>
+<rect x="218" y="130" width="34" height="34" fill="#fee2e2" stroke="#dc2626"/>
+<text x="235" y="152" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">0</text>
+<rect x="150" y="164" width="34" height="34" fill="#fee2e2" stroke="#dc2626"/>
+<text x="167" y="186" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">2</text>
+<rect x="184" y="164" width="34" height="34" fill="#fee2e2" stroke="#dc2626"/>
+<text x="201" y="186" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">0</text>
+<rect x="218" y="164" width="34" height="34" fill="#fee2e2" stroke="#dc2626"/>
+<text x="235" y="186" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">1</text>
+<text x="301" y="154" text-anchor="middle" font-size="22" font-weight="700" fill="#475569">×</text>
+<rect x="350" y="96" width="34" height="34" fill="#ffffff" stroke="#dc2626"/>
+<text x="367" y="118" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">1</text>
+<rect x="384" y="96" width="34" height="34" fill="#ffffff" stroke="#dc2626"/>
+<text x="401" y="118" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">0</text>
+<rect x="418" y="96" width="34" height="34" fill="#ffffff" stroke="#dc2626"/>
+<text x="435" y="118" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">−1</text>
+<rect x="350" y="130" width="34" height="34" fill="#ffffff" stroke="#dc2626"/>
+<text x="367" y="152" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">1</text>
+<rect x="384" y="130" width="34" height="34" fill="#ffffff" stroke="#dc2626"/>
+<text x="401" y="152" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">0</text>
+<rect x="418" y="130" width="34" height="34" fill="#ffffff" stroke="#dc2626"/>
+<text x="435" y="152" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">−1</text>
+<rect x="350" y="164" width="34" height="34" fill="#ffffff" stroke="#dc2626"/>
+<text x="367" y="186" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">1</text>
+<rect x="384" y="164" width="34" height="34" fill="#ffffff" stroke="#dc2626"/>
+<text x="401" y="186" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">0</text>
+<rect x="418" y="164" width="34" height="34" fill="#ffffff" stroke="#dc2626"/>
+<text x="435" y="186" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">−1</text>
+<path d="M460 147H526" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="530" y="125" width="60" height="44" rx="8" fill="#dc2626" stroke="none" stroke-width="1.5"/>
+<text x="560" y="152.95" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">6</text>
+<path d="M592 147C640 147 640 263 676 263" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<text x="130" y="268" text-anchor="end" font-size="15" font-weight="700" fill="#16a34a">Hijau</text>
+<rect x="150" y="212" width="34" height="34" fill="#dcfce7" stroke="#16a34a"/>
+<text x="167" y="234" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">2</text>
+<rect x="184" y="212" width="34" height="34" fill="#dcfce7" stroke="#16a34a"/>
+<text x="201" y="234" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">1</text>
+<rect x="218" y="212" width="34" height="34" fill="#dcfce7" stroke="#16a34a"/>
+<text x="235" y="234" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">0</text>
+<rect x="150" y="246" width="34" height="34" fill="#dcfce7" stroke="#16a34a"/>
+<text x="167" y="268" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">1</text>
+<rect x="184" y="246" width="34" height="34" fill="#dcfce7" stroke="#16a34a"/>
+<text x="201" y="268" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">3</text>
+<rect x="218" y="246" width="34" height="34" fill="#dcfce7" stroke="#16a34a"/>
+<text x="235" y="268" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">1</text>
+<rect x="150" y="280" width="34" height="34" fill="#dcfce7" stroke="#16a34a"/>
+<text x="167" y="302" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">0</text>
+<rect x="184" y="280" width="34" height="34" fill="#dcfce7" stroke="#16a34a"/>
+<text x="201" y="302" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">2</text>
+<rect x="218" y="280" width="34" height="34" fill="#dcfce7" stroke="#16a34a"/>
+<text x="235" y="302" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">1</text>
+<text x="301" y="270" text-anchor="middle" font-size="22" font-weight="700" fill="#475569">×</text>
+<rect x="350" y="212" width="34" height="34" fill="#ffffff" stroke="#16a34a"/>
+<text x="367" y="234" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">0</text>
+<rect x="384" y="212" width="34" height="34" fill="#ffffff" stroke="#16a34a"/>
+<text x="401" y="234" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">1</text>
+<rect x="418" y="212" width="34" height="34" fill="#ffffff" stroke="#16a34a"/>
+<text x="435" y="234" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">0</text>
+<rect x="350" y="246" width="34" height="34" fill="#ffffff" stroke="#16a34a"/>
+<text x="367" y="268" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">0</text>
+<rect x="384" y="246" width="34" height="34" fill="#ffffff" stroke="#16a34a"/>
+<text x="401" y="268" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">1</text>
+<rect x="418" y="246" width="34" height="34" fill="#ffffff" stroke="#16a34a"/>
+<text x="435" y="268" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">0</text>
+<rect x="350" y="280" width="34" height="34" fill="#ffffff" stroke="#16a34a"/>
+<text x="367" y="302" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">0</text>
+<rect x="384" y="280" width="34" height="34" fill="#ffffff" stroke="#16a34a"/>
+<text x="401" y="302" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">1</text>
+<rect x="418" y="280" width="34" height="34" fill="#ffffff" stroke="#16a34a"/>
+<text x="435" y="302" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">0</text>
+<path d="M460 263H526" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="530" y="241" width="60" height="44" rx="8" fill="#16a34a" stroke="none" stroke-width="1.5"/>
+<text x="560" y="268.95" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">6</text>
+<path d="M592 263C640 263 640 263 676 263" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<text x="130" y="384" text-anchor="end" font-size="15" font-weight="700" fill="#2563eb">Biru</text>
+<rect x="150" y="328" width="34" height="34" fill="#dbeafe" stroke="#2563eb"/>
+<text x="167" y="350" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">0</text>
+<rect x="184" y="328" width="34" height="34" fill="#dbeafe" stroke="#2563eb"/>
+<text x="201" y="350" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">1</text>
+<rect x="218" y="328" width="34" height="34" fill="#dbeafe" stroke="#2563eb"/>
+<text x="235" y="350" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">1</text>
+<rect x="150" y="362" width="34" height="34" fill="#dbeafe" stroke="#2563eb"/>
+<text x="167" y="384" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">2</text>
+<rect x="184" y="362" width="34" height="34" fill="#dbeafe" stroke="#2563eb"/>
+<text x="201" y="384" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">0</text>
+<rect x="218" y="362" width="34" height="34" fill="#dbeafe" stroke="#2563eb"/>
+<text x="235" y="384" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">1</text>
+<rect x="150" y="396" width="34" height="34" fill="#dbeafe" stroke="#2563eb"/>
+<text x="167" y="418" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">1</text>
+<rect x="184" y="396" width="34" height="34" fill="#dbeafe" stroke="#2563eb"/>
+<text x="201" y="418" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">2</text>
+<rect x="218" y="396" width="34" height="34" fill="#dbeafe" stroke="#2563eb"/>
+<text x="235" y="418" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">1</text>
+<text x="301" y="386" text-anchor="middle" font-size="22" font-weight="700" fill="#475569">×</text>
+<rect x="350" y="328" width="34" height="34" fill="#ffffff" stroke="#2563eb"/>
+<text x="367" y="350" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">1</text>
+<rect x="384" y="328" width="34" height="34" fill="#ffffff" stroke="#2563eb"/>
+<text x="401" y="350" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">1</text>
+<rect x="418" y="328" width="34" height="34" fill="#ffffff" stroke="#2563eb"/>
+<text x="435" y="350" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">1</text>
+<rect x="350" y="362" width="34" height="34" fill="#ffffff" stroke="#2563eb"/>
+<text x="367" y="384" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">0</text>
+<rect x="384" y="362" width="34" height="34" fill="#ffffff" stroke="#2563eb"/>
+<text x="401" y="384" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">0</text>
+<rect x="418" y="362" width="34" height="34" fill="#ffffff" stroke="#2563eb"/>
+<text x="435" y="384" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">0</text>
+<rect x="350" y="396" width="34" height="34" fill="#ffffff" stroke="#2563eb"/>
+<text x="367" y="418" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">−1</text>
+<rect x="384" y="396" width="34" height="34" fill="#ffffff" stroke="#2563eb"/>
+<text x="401" y="418" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">−1</text>
+<rect x="418" y="396" width="34" height="34" fill="#ffffff" stroke="#2563eb"/>
+<text x="435" y="418" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">−1</text>
+<path d="M460 379H526" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="530" y="357" width="60" height="44" rx="8" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<text x="560" y="384.95" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">−2</text>
+<path d="M592 379C640 379 640 263 676 263" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="680" y="236" width="110" height="54" rx="8" fill="#6d28d9" stroke="none" stroke-width="1.5"/>
+<text x="735" y="258.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Jumlah</text>
+<text x="735" y="276.9" text-anchor="middle" font-size="14" font-weight="400" fill="#ffffff">+ bias 1</text>
+<path d="M792 263H836" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<text x="905" y="166" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Feature map</text>
+<rect x="841" y="199" width="32" height="32" fill="#f8fafc" stroke="#94a3b8"/>
+<rect x="873" y="199" width="32" height="32" fill="#f8fafc" stroke="#94a3b8"/>
+<rect x="905" y="199" width="32" height="32" fill="#f8fafc" stroke="#94a3b8"/>
+<rect x="937" y="199" width="32" height="32" fill="#f8fafc" stroke="#94a3b8"/>
+<rect x="841" y="231" width="32" height="32" fill="#f8fafc" stroke="#94a3b8"/>
+<rect x="873" y="231" width="32" height="32" fill="#fde68a" stroke="#94a3b8"/>
+<text x="889" y="252" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">11</text>
+<rect x="905" y="231" width="32" height="32" fill="#f8fafc" stroke="#94a3b8"/>
+<rect x="937" y="231" width="32" height="32" fill="#f8fafc" stroke="#94a3b8"/>
+<rect x="841" y="263" width="32" height="32" fill="#f8fafc" stroke="#94a3b8"/>
+<rect x="873" y="263" width="32" height="32" fill="#f8fafc" stroke="#94a3b8"/>
+<rect x="905" y="263" width="32" height="32" fill="#f8fafc" stroke="#94a3b8"/>
+<rect x="937" y="263" width="32" height="32" fill="#f8fafc" stroke="#94a3b8"/>
+<rect x="841" y="295" width="32" height="32" fill="#f8fafc" stroke="#94a3b8"/>
+<rect x="873" y="295" width="32" height="32" fill="#f8fafc" stroke="#94a3b8"/>
+<rect x="905" y="295" width="32" height="32" fill="#f8fafc" stroke="#94a3b8"/>
+<rect x="937" y="295" width="32" height="32" fill="#f8fafc" stroke="#94a3b8"/>
+<text x="905" y="350" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">satu angka untuk</text>
+<text x="905" y="368" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">posisi ini</text>
+<text x="500" y="466" text-anchor="middle" font-size="14" font-weight="400" fill="#475569">Kernel lalu bergeser ke posisi berikutnya. Dengan 10 hidden unit, proses ini berlangsung dengan 10 set kernel berbeda.</text>
+<text x="500" y="488" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">Angka hanya contoh. Pada model sungguhan, isi kernel dan bias dipelajari saat training.</text>
+</svg>

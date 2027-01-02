@@ -30,11 +30,33 @@ makin banyak kesempatan model menemukan pola. Setiap layer menjalankan kombinasi
 tiap layer menerima input dari layer sebelumnya. (Ada jaringan lanjutan yang memakai input dari layer yang lebih jauh, disebut
 *residual connection*, tetapi itu di luar cakupan sekarang.)
 
+![Layer awal mengenali garis, layer tengah lengkung dan sudut, layer dalam bagian objek, lalu output pizza](../assets/images/cnn-makin-dalam.svg)
+
+Bayangkan menyusun gambar dari potongan: garis menjadi lengkung dan sudut, lengkung dan sudut menjadi bagian objek, lalu bagian
+objek menjadi petunjuk untuk memilih kelas. Pembagian ini hanya gambaran umum. Pola yang benar-benar dipelajari tiap layer
+ditentukan oleh model saat training.
+
 ## CNN Explainer
 
 Situs favorit untuk mempelajari CNN adalah **CNN Explainer**. Bagian dari bacaan tambahan: luangkan sekitar 20 menit untuk
 mengklik dan menjelajahi seluruh situs itu sendiri. Di sana ada gambar masukan (misalnya pizza), lalu rangkaian layer: konvolusi,
 ReLU, konvolusi, ReLU, max pool, dan seterusnya. Arsitektur ini berjalan langsung di browser.
+
+![Arsitektur TinyVGG: gambar, dua blok konvolusi, lalu classifier, beserta bentuk tensor tiap layer](../assets/images/cnn-tinyvgg.svg)
+
+Cara membaca gambarnya:
+
+- **Gambar** masuk sebagai 3 kanal berukuran 64 × 64.
+- **Conv** menghasilkan 10 kanal, satu untuk tiap hidden unit. Pada gambar hanya digambar lima lembar agar tidak penuh.
+- **ReLU** tidak mengubah ukuran, hanya mengubah nilai negatif menjadi 0.
+- **Max pool** membagi dua tinggi dan lebarnya.
+- **Flatten** menyambung semua angka menjadi satu vektor: 10 × 13 × 13 = 1.690 nilai, lalu **Linear** mengubahnya menjadi 10 nilai,
+  satu per kelas.
+
+!!! note "Ukurannya berbeda dengan kode kita"
+    CNN Explainer memakai gambar 64 × 64 tanpa padding. Kode di bawah memakai FashionMNIST 28 × 28 dengan `padding=1`, sehingga
+    konvolusi tidak mengubah ukuran dan hanya max pool yang mengecilkannya: 28 → 14 → 7. Itulah asal angka
+    `hidden_units * 7 * 7`. Susunan layernya sama.
 
 Beberapa hal yang bisa kamu lihat:
 
@@ -46,6 +68,95 @@ Beberapa hal yang bisa kamu lihat:
   yang berubah-ubah adalah operasi matematika saat kernel bergeser.
 - Ada sepuluh hidden unit, masing-masing mempelajari fitur yang berbeda. Keindahan sekaligus "kutukan" deep learning: kita
   **tidak** mengendalikan apa yang dipelajari masing-masing unit. Keajaibannya, model menemukan sendiri apa yang terbaik.
+
+### Masih bingung apa itu konvolusi?
+
+Buka dua penjelasan berikut. Mulailah dari yang pertama.
+
+??? question "Apa itu konvolusi? Contoh paling sederhana"
+    Lupakan dulu warna dan istilahnya. Pakai gambar hitam-putih yang sangat kecil.
+
+    **1. Bagi komputer, gambar adalah angka.** Misalkan 0 = hitam dan 9 = putih. Gambar ini kirinya hitam dan kanannya putih:
+
+    ```text
+    0 0 9 9
+    0 0 9 9
+    0 0 9 9
+    ```
+
+    **2. Di mana batas hitam dan putihnya?** Di tiap posisi, hitung **angka kanan dikurangi angka kiri**:
+
+    ```text
+    0 ke 0  ->  0 - 0 = 0   tidak ada batas
+    0 ke 9  ->  9 - 0 = 9   ADA BATAS
+    9 ke 9  ->  9 - 9 = 0   tidak ada batas
+    ```
+
+    **3. Lakukan di semua baris:**
+
+    ```text
+    0 9 0
+    0 9 0
+    0 9 0
+    ```
+
+    Angka 9 muncul tepat di tempat batasnya. **Itulah konvolusi**: satu hitungan kecil yang sama, digeser ke seluruh gambar,
+    untuk menemukan sesuatu.
+
+    | Yang kita lakukan | Namanya |
+    | --- | --- |
+    | Hitungan "kanan dikurangi kiri" | **kernel** atau filter |
+    | Menggesernya ke seluruh gambar | **konvolusi** |
+    | Hasilnya, yaitu peta letak batas | **feature map** |
+
+    Jika hitungannya diganti, yang ditemukan juga berbeda. Misalnya, "bawah dikurangi atas" menemukan batas mendatar. Sepuluh
+    hitungan berbeda menghasilkan sepuluh peta. Pada CNN, hitungan itu tidak kita tulis sendiri: model mempelajarinya saat training.
+
+    **Coba jawab:** jika satu baris gambar berisi `5 5 5 5` (abu-abu semua), apa hasil "kanan dikurangi kiri", dan apa artinya?
+
+    ??? success "Jawaban"
+        Hasilnya `0 0 0`. Artinya tidak ada batas di baris itu, karena warnanya sama semua.
+
+??? question "Apakah konvolusi mengubah gambar menjadi beberapa warna?"
+    Tidak. Konvolusi **tidak mengubah warna gambar**. Konvolusi menggeser filter kecil (kernel) di atas gambar untuk **mencari
+    pola**, misalnya garis, tepi, atau sudut.
+
+    Dua hal ini mudah tertukar:
+
+    | | Kanal warna (merah, hijau, biru) | Hasil konvolusi (*feature map*) |
+    | --- | --- | --- |
+    | Asalnya | sudah ada di gambar sejak awal | dihitung oleh layer konvolusi |
+    | Isinya | seberapa merah, hijau, atau biru tiap piksel | seberapa kuat sebuah pola muncul di tiap posisi |
+    | Jumlahnya | 3 untuk gambar berwarna, 1 untuk grayscale | sesuai `out_channels`, misalnya 10 |
+
+    Contohnya pada foto pizza:
+
+    1. Foto masuk sebagai 3 kanal: merah, hijau, biru. Ini belum konvolusi, memang begitu cara komputer menyimpan gambar.
+    2. Filter pertama mungkin peka terhadap **garis tegak**. Filter itu membaca ketiga kanal sekaligus, lalu menghasilkan satu
+       peta: angka besar di tempat yang ada garis tegaknya, angka kecil di tempat lain.
+    3. Filter kedua mungkin peka terhadap **garis miring**, dan menghasilkan peta lain.
+    4. Dengan 10 filter, hasilnya 10 peta pola, **bukan** 10 versi warna.
+
+    Jadi, `3 × 64 × 64` menjadi `10 × 62 × 62` berarti dari **3 kanal warna** menjadi **10 peta pola**.
+
+    Kebingungan ini wajar, karena PyTorch menyebut keduanya *channel*, dan feature map sering ditampilkan berwarna-warni. Warna
+    itu hanya pewarnaan dari Matplotlib atau situsnya supaya angkanya mudah dilihat.
+
+    Ibaratnya, konvolusi seperti memeriksa foto dengan 10 kaca pembesar: yang satu khusus mencari garis tegak, yang lain mencari
+    lengkungan, dan seterusnya. Bedanya, model menentukan sendiri apa yang dicari tiap kaca pembesar saat training.
+
+### Satu hidden unit, tiga kanal
+
+Kernel yang bergeser di atas gambar berwarna sebenarnya terdiri dari tiga lembar, satu untuk tiap kanal:
+
+![Tiga kanal warna dikalikan tiga kernel, dijumlahkan bersama bias, menjadi satu angka di feature map](../assets/images/cnn-tiga-kanal.svg)
+
+1. Tiap kanal dikalikan dengan kernelnya sendiri, lalu dijumlahkan: merah 6, hijau 6, biru −2.
+2. Ketiganya dijumlahkan dan ditambah bias: 6 + 6 − 2 + 1 = **11**.
+3. Angka 11 mengisi **satu** posisi pada *feature map*. Kernel lalu bergeser untuk mengisi posisi berikutnya.
+
+Hasil satu hidden unit adalah satu feature map. Dengan sepuluh hidden unit, keluarannya sepuluh feature map, sehingga bentuknya
+berubah dari 3 kanal menjadi 10 kanal.
 
 Kita akan mereplikasi arsitektur ini dengan kode PyTorch. Jika ingin intuisi dan matematika di baliknya, situs itu dan
 sumber-sumber lain adalah bacaan tambahan yang baik.
