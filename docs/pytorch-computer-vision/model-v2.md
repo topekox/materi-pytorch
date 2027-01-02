@@ -151,6 +151,192 @@ Ketiga pengaturan `nn.Conv2d` itu bekerja bersama seperti ini:
 Coba rumusnya untuk `padding=0`: (28 − 3 + 0) ÷ 1 + 1 = 26. Gambarnya mengecil menjadi 26 × 26. Dengan `padding=1`, ukurannya tetap
 28 × 28. Karena itu semua `Conv2d` di model ini memakai `padding=1`, dan hanya `MaxPool2d` yang memperkecil gambar.
 
+??? question "Kernel size, stride, dan padding: bayangkan kaca pembesar"
+    Bayangkan kamu memeriksa foto besar lewat **kaca pembesar kotak**. Kamu menggesernya dari kiri ke kanan, lalu turun, sampai
+    seluruh foto terperiksa.
+
+    - **Kernel size**: seberapa besar kacanya.
+    - **Stride**: seberapa jauh kaca digeser setiap kali.
+    - **Padding**: bingkai kosong yang ditambahkan di sekeliling foto.
+
+    **1. Kernel size: ukuran kaca.** `kernel_size=3` berarti model melihat 3 × 3 = 9 piksel sekaligus, lalu meringkasnya menjadi
+    **satu angka**:
+
+    ```text
+    [# # #] .  .
+    [# # #] .  .     → 1 angka
+    [# # #] .  .
+     .  .  .  .  .
+     .  .  .  .  .
+    ```
+
+    Kernel kecil menangkap detail halus, sedangkan kernel besar melihat area yang lebih luas. Ukuran 3 paling umum dipakai.
+
+    **2. Stride: jarak geser.** Contoh pada satu baris berisi 5 piksel, dengan kernel 3:
+
+    ```text
+    stride=1                   stride=2
+    [# # #] .  .    → 1        [# # #] .  .    → 1
+     . [# # #] .    → 2         .  . [# # #]   → 2
+     .  . [# # #]   → 3
+
+    hasil: 3 angka             hasil: 2 angka
+    ```
+
+    Semakin besar stride, semakin **kecil** hasilnya.
+
+    **3. Padding: bingkai tambahan.** Tanpa padding, gambar 5 × 5 menyusut menjadi 3 × 3. Piksel di pinggir juga lebih jarang
+    terperiksa daripada piksel di tengah. Dengan `padding=1`, satu lapis angka nol ditambahkan di sekelilingnya:
+
+    ```text
+    0 0 0 0 0 0 0
+    0 # # # # # 0
+    0 # # # # # 0
+    0 # # # # # 0     5 × 5 menjadi 7 × 7
+    0 # # # # # 0
+    0 # # # # # 0
+    0 0 0 0 0 0 0
+    ```
+
+    Setelah kernel 3 × 3 digeser dengan stride 1, hasilnya **tetap 5 × 5**.
+
+    **Menghitung ukuran hasil.** Rumusnya (ukuran gambar − kernel + 2 × padding) ÷ stride + 1, dengan hasil bagi dibulatkan ke bawah.
+    Untuk gambar 28 × 28 dengan kernel 3:
+
+    | Padding | Stride | Hitungan | Hasil |
+    |---|---|---|---|
+    | 0 | 1 | (28 − 3 + 0) ÷ 1 + 1 | 26 × 26, menyusut |
+    | 1 | 1 | (28 − 3 + 2) ÷ 1 + 1 | **28 × 28, tetap** |
+    | 1 | 2 | (28 − 3 + 2) ÷ 2 + 1 | 14 × 14, separuhnya |
+
+    Baris kedua adalah pengaturan `Conv2d` di Model V2. Jadi yang mengecilkan gambar hanya `MaxPool2d`: 28 → 14 → 7.
+
+??? question "Masih bingung kernel size, stride, dan padding? Contoh dengan 5 angka"
+    Lupakan gambar dulu, pakai satu baris berisi 5 angka: `1 2 3 4 5`. Tugasnya hanya menjumlahkan angka yang berdekatan.
+
+    **Kernel size = berapa angka yang diambil sekali hitung.** Dengan kernel size 3, ambil 3 angka, jumlahkan, lalu geser 1 langkah:
+
+    ```text
+    [1  2  3] 4  5     → 1 + 2 + 3 = 6
+     1 [2  3  4] 5     → 2 + 3 + 4 = 9
+     1  2 [3  4  5]    → 3 + 4 + 5 = 12
+    ```
+
+    Hasilnya `6 9 12`. Dari 5 angka menjadi 3 angka.
+
+    **Stride = berapa langkah gesernya.** Tadi bergeser 1 langkah. Dengan stride 2, geser 2 langkah:
+
+    ```text
+    [1  2  3] 4  5     → 6
+     1  2 [3  4  5]    → 12
+    ```
+
+    Hasilnya `6 12`. Langkahnya lebih besar, jadi hasilnya lebih sedikit.
+
+    **Padding = menambah angka 0 di pinggir.** Dengan padding 1, tambahkan satu angka 0 di kiri dan kanan, lalu geser 1 langkah:
+
+    ```text
+    [0  1  2] 3  4  5  0     → 3
+     0 [1  2  3] 4  5  0     → 6
+     0  1 [2  3  4] 5  0     → 9
+     0  1  2 [3  4  5] 0     → 12
+     0  1  2  3 [4  5  0]    → 9
+    ```
+
+    Hasilnya `3 6 9 12 9`. Awalnya 5 angka, hasilnya tetap 5 angka. Itulah gunanya padding: supaya ukurannya tidak menyusut.
+
+    **Kembali ke gambar.** Gambar juga berisi angka, yaitu terang-gelapnya tiap piksel. Caranya sama, hanya saja kotaknya 3 × 3 dan
+    bergeser ke kanan **dan** ke bawah. Bedanya, `Conv2d` mengalikan tiap angka dengan bobot dulu, baru menjumlahkannya (ditambah bias).
+
+    **Coba sendiri.** Dengan angka `2 4 6 8`, kernel size 2, stride 2, tanpa padding, berapa hasilnya?
+
+    ??? success "Jawaban"
+        `6 14`, karena 2 + 4 = 6, lalu geser 2 langkah, 6 + 8 = 14.
+
+??? question "Apa itu bobot di Conv2d?"
+    Tiap angka dikalikan dengan bobotnya dulu, baru semua hasil kalinya dijumlahkan.
+
+    **Bobot = seberapa penting tiap angka.** Contoh 5 angka tadi hanya menjumlahkan:
+
+    ```text
+    angka:   1   2   3
+    hasil:   1 + 2 + 3 = 6
+    ```
+
+    `Conv2d` punya satu bobot untuk tiap posisi di kernel. Misalkan bobotnya `2 0 1`:
+
+    ```text
+    angka:   1     2     3
+    bobot:   2     0     1
+    kali:    2  +  0  +  3  =  5
+    ```
+
+    - Bobot 2: angka pertama dianggap penting, pengaruhnya digandakan.
+    - Bobot 0: angka kedua diabaikan.
+    - Bobot 1: angka ketiga dipakai apa adanya.
+
+    Contoh yang hanya menjumlahkan sebenarnya sama dengan memakai bobot `1 1 1`.
+
+    Setelah itu, `Conv2d` **menambahkan** satu angka lagi bernama **bias**. Kalau biasnya 1, hasilnya 5 + 1 = 6. Jadi bobot dikalikan,
+    sedangkan bias ditambahkan.
+
+    **Untuk apa bobot?** Supaya kernel bisa mencari pola tertentu. Bobot `-1 0 1`, misalnya, mencari perubahan dari gelap ke terang:
+
+    ```text
+    angka 5 5 5   →  -5 + 0 + 5 = 0    rata, tidak ada tepi
+    angka 0 5 9   →   0 + 0 + 9 = 9    ada tepi
+    ```
+
+    Saat kernel digeser, bobotnya **tetap sama** di semua posisi. Karena itu, satu kernel mencari satu pola yang sama di seluruh gambar.
+    Kernel 3 × 3 untuk gambar grayscale hanya punya 9 bobot dan 1 bias.
+
+??? question "Dari mana nilai bobot?"
+    Dari dua tahap: **awalnya acak, lalu diperbaiki oleh training**.
+
+    **1. Awalnya acak.** Saat layer dibuat, PyTorch langsung mengisi bobotnya dengan angka acak yang kecil:
+
+    ```python
+    nn.Conv2d(in_channels=1, out_channels=10, kernel_size=3)
+    ```
+
+    Karena masih acak, tebakan modelnya pun masih ngawur. `torch.manual_seed(42)` membuat angka acaknya sama setiap kali kode
+    dijalankan ulang dari awal.
+
+    **2. Diperbaiki oleh training.** Contoh dengan satu bobot: inputnya 2, jawaban yang benar 6, dan model menghitung
+    `input × bobot`. Misalkan bobot awalnya 1, lalu digeser perlahan:
+
+    | Langkah | Bobot | Tebakan (2 × bobot) | Selisih dari 6 |
+    |---|---|---|---|
+    | 1 | 1 | 2 | 4 |
+    | 2 | 2 | 4 | 2 |
+    | 3 | 2,5 | 5 | 1 |
+    | 4 | 2,75 | 5,5 | 0,5 |
+
+    Bobotnya makin dekat ke 3, yaitu nilai yang benar karena 2 × 3 = 6. Tidak ada yang memberi tahu model angka 3 itu. Model
+    menemukannya dari **kesalahannya sendiri**.
+
+    **Di kode training**, tugasnya terbagi seperti ini:
+
+    | Kode | Tugasnya |
+    |---|---|
+    | `y_pred = model(X)` | Menebak dengan bobot sekarang |
+    | `loss = loss_fn(y_pred, y)` | Mengukur seberapa salah tebakannya |
+    | `optimizer.zero_grad()` | Menghapus petunjuk dari putaran sebelumnya |
+    | `loss.backward()` | Mencari petunjuk: tiap bobot perlu dinaikkan atau diturunkan |
+    | `optimizer.step()` | **Mengubah bobotnya** sedikit |
+
+    Langkah ini diulang untuk setiap batch gambar. Di Model V2, 7.740 angka (bobot dan bias) diperbaiki bersamaan dengan cara ini.
+
+    **Melihat bobotnya sendiri.** Setelah `model_2` dibuat di bagian berikutnya, jalankan kode ini sebelum dan sesudah training.
+    Angkanya akan berbeda:
+
+    ```python
+    print(model_2.conv_block_1[0].weight)
+    ```
+
+    Jadi, kita hanya menentukan **jumlah** bobotnya lewat `in_channels`, `out_channels`, dan `kernel_size`, sedangkan **nilainya**
+    ditemukan oleh training.
+
 Mereplikasi arsitektur yang sudah dikenal lalu mencobanya pada masalah sendiri adalah praktik yang sangat umum.
 
 ## Instance model
