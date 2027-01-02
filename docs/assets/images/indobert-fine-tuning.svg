@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 660" width="1160" height="660" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="1160" height="660" fill="#ffffff"/>
+<text x="580" y="34" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">Fine-tuning: model yang sudah terlatih disetel sedikit untuk tugas kita</text>
+<rect x="20" y="54" width="360" height="372" rx="12" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="200" y="392" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">1. Pre-training</text>
+<text x="200" y="412" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">sudah dikerjakan orang lain</text>
+<rect x="400" y="54" width="360" height="372" rx="12" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="580" y="392" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">2. Fine-tuning</text>
+<text x="580" y="412" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">bagian yang kita kerjakan</text>
+<rect x="780" y="54" width="360" height="372" rx="12" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="960" y="392" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">3. Siap dipakai</text>
+<text x="960" y="412" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">menebak kalimat baru</text>
+<rect x="110" y="214" width="180" height="32" rx="8" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<text x="200" y="234.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">IndoBERT</text>
+<rect x="110" y="176" width="180" height="32" rx="8" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<text x="200" y="196.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff"> </text>
+<rect x="110" y="138" width="180" height="32" rx="8" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<text x="200" y="158.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff"> </text>
+<path d="M200 292V252" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="84" y="296" width="216" height="52" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+<rect x="92" y="304" width="216" height="52" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+<rect x="100" y="312" width="216" height="52" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+<text x="208" y="334" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">teks bahasa Indonesia</text>
+<text x="208" y="352" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">sangat banyak, tanpa label</text>
+<text x="200" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="#2563eb">paham bahasa,</text>
+<text x="200" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#2563eb">belum tahu tugas kita</text>
+<rect x="490" y="214" width="180" height="32" rx="8" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<text x="580" y="234.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">IndoBERT</text>
+<rect x="490" y="176" width="180" height="32" rx="8" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<text x="580" y="196.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff"> </text>
+<rect x="490" y="138" width="180" height="32" rx="8" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<text x="580" y="158.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff"> </text>
+<rect x="520" y="96" width="120" height="34" rx="8" fill="#b45309" stroke="none" stroke-width="1.5"/>
+<text x="580" y="117.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Classifier baru</text>
+<path d="M580 288V252" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="430" y="292" width="300" height="32" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+<text x="442" y="313" text-anchor="start" font-size="13" font-weight="400" fill="#0f172a">pelayanannya ramah</text>
+<rect x="652" y="297" width="72" height="22" rx="8" fill="#15803d" stroke="none" stroke-width="1.5"/>
+<text x="688" y="312.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">positif</text>
+<rect x="430" y="330" width="300" height="32" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+<text x="442" y="351" text-anchor="start" font-size="13" font-weight="400" fill="#0f172a">barangnya rusak</text>
+<rect x="652" y="335" width="72" height="22" rx="8" fill="#b91c1c" stroke="none" stroke-width="1.5"/>
+<text x="688" y="350.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">negatif</text>
+<rect x="870" y="214" width="180" height="32" rx="8" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<text x="960" y="234.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">IndoBERT</text>
+<rect x="870" y="176" width="180" height="32" rx="8" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<text x="960" y="196.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff"> </text>
+<rect x="870" y="138" width="180" height="32" rx="8" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<text x="960" y="158.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff"> </text>
+<rect x="900" y="96" width="120" height="34" rx="8" fill="#b45309" stroke="none" stroke-width="1.5"/>
+<text x="960" y="117.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Classifier</text>
+<path d="M960 302V252" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="850" y="306" width="220" height="32" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+<text x="960" y="327" text-anchor="middle" font-size="13" font-weight="400" fill="#0f172a">makanannya enak sekali</text>
+<rect x="1040" y="97" width="84" height="32" rx="8" fill="#15803d" stroke="none" stroke-width="1.5"/>
+<text x="1082" y="117.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">positif</text>
+<path d="M1022 113H1036" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<path d="M382 200H396" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<path d="M762 200H776" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<text x="580" y="462" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Bobot ibarat tombol setelan. Garis putus-putus = posisi sebelum fine-tuning, garis tebal = sesudahnya.</text>
+<circle cx="130" cy="526" r="30" fill="#f8fafc" stroke="#2563eb" stroke-width="3"/>
+<path d="M130 526L110.1 509.3" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4 3"/>
+<path d="M130 526L115.5 504.4" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/><circle cx="130" cy="526" r="4" fill="#2563eb"/>
+<circle cx="226" cy="526" r="30" fill="#f8fafc" stroke="#2563eb" stroke-width="3"/>
+<path d="M226 526L234.9 501.6" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4 3"/>
+<path d="M226 526L228.7 500.1" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/><circle cx="226" cy="526" r="4" fill="#2563eb"/>
+<circle cx="322" cy="526" r="30" fill="#f8fafc" stroke="#2563eb" stroke-width="3"/>
+<path d="M322 526L346.4 517.1" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4 3"/>
+<path d="M322 526L347.9 524.2" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/><circle cx="322" cy="526" r="4" fill="#2563eb"/>
+<circle cx="418" cy="526" r="30" fill="#f8fafc" stroke="#2563eb" stroke-width="3"/>
+<path d="M418 526L392.4 530.5" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4 3"/>
+<path d="M418 526L392.1 523.3" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/><circle cx="418" cy="526" r="4" fill="#2563eb"/>
+<circle cx="514" cy="526" r="30" fill="#f8fafc" stroke="#2563eb" stroke-width="3"/>
+<path d="M514 526L533.9 542.7" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4 3"/>
+<path d="M514 526L537.4 537.4" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/><circle cx="514" cy="526" r="4" fill="#2563eb"/>
+<circle cx="790" cy="526" r="30" fill="#f8fafc" stroke="#b45309" stroke-width="3"/>
+<path d="M790 526L767.5 539.0" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4 3"/>
+<path d="M790 526L806.7 506.1" stroke="#b45309" stroke-width="5" stroke-linecap="round"/><circle cx="790" cy="526" r="4" fill="#b45309"/>
+<circle cx="886" cy="526" r="30" fill="#f8fafc" stroke="#b45309" stroke-width="3"/>
+<path d="M886 526L899.0 548.5" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4 3"/>
+<path d="M886 526L873.0 503.5" stroke="#b45309" stroke-width="5" stroke-linecap="round"/><circle cx="886" cy="526" r="4" fill="#b45309"/>
+<circle cx="982" cy="526" r="30" fill="#f8fafc" stroke="#b45309" stroke-width="3"/>
+<path d="M982 526L986.5 500.4" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4 3"/>
+<path d="M982 526L1003.3 540.9" stroke="#b45309" stroke-width="5" stroke-linecap="round"/><circle cx="982" cy="526" r="4" fill="#b45309"/>
+<text x="322" y="586" text-anchor="middle" font-size="15" font-weight="700" fill="#2563eb">Bobot IndoBERT: bergeser sedikit</text>
+<text x="886" y="586" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309">Bobot classifier: belajar dari awal</text>
+<text x="322" y="606" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">pengetahuan lama tetap terjaga</text>
+<text x="886" y="606" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">posisi awalnya masih acak</text>
+<text x="580" y="642" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">Gambar ini penyederhanaan. Besar pergeseran tiap tombol hanya contoh, bukan hasil pengukuran.</text>
+</svg>

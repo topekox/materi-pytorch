@@ -2,11 +2,56 @@
 
 ## Learning objectives
 
+- Menjelaskan apa itu `nn.Conv2d` dan bedanya dengan `nn.Linear`.
 - Memahami cara kerja `nn.Conv2d` dan hyperparameter `kernel_size`, `stride`, `padding`.
 - Menjalankan data dummy melalui satu layer konvolusi.
 - Memperbaiki error bentuk karena dimensi batch.
 
+## Apa itu nn.Conv2d?
+
+`nn.Conv2d` adalah **layer konvolusi** di PyTorch. Tugasnya mencari pola di gambar, misalnya garis, tepi, atau lengkungan.
+
+Bayangkan kamu memeriksa foto memakai kaca pembesar kecil berukuran 3 × 3 piksel. Kaca itu digeser dari kiri ke kanan, lalu dari atas
+ke bawah. Di setiap posisi, kamu mencatat satu angka: seberapa cocok bagian itu dengan pola yang dicari.
+
+- Kaca pembesarnya disebut **kernel** atau filter. Isinya adalah bobot yang **dipelajari model saat training**.
+- Kumpulan angka yang dicatat disebut **feature map**, yaitu peta letak pola tersebut.
+
 ![Kernel, stride, dan padding](../assets/images/conv-kernel.svg)
+
+Arti namanya:
+
+- **`nn`**: modul *neural network* di PyTorch.
+- **`Conv`**: *convolution* (konvolusi).
+- **`2d`**: kernel bergeser ke dua arah, yaitu tinggi dan lebar. Karena itu cocok untuk gambar.
+
+Arti isinya, dengan contoh layer pertama [Model V2](model-v2.md):
+
+| Argumen | Artinya |
+| --- | --- |
+| `in_channels=1` | jumlah channel yang masuk: grayscale = 1, gambar berwarna (RGB) = 3 |
+| `out_channels=10` | jumlah pola yang dicari, jadi keluarannya 10 feature map |
+| `kernel_size=3` | ukuran kaca pembesarnya 3 × 3 piksel |
+| `stride=1` | bergeser 1 piksel setiap kali |
+| `padding=1` | menambah 1 piksel di sekeliling gambar supaya ukurannya tidak mengecil |
+
+Dengan pengaturan ini, gambar `[1, 28, 28]` keluar sebagai `[10, 28, 28]`: dari satu gambar menjadi 10 peta pola.
+
+### Bedanya dengan nn.Linear
+
+| | `nn.Linear` | `nn.Conv2d` |
+| --- | --- | --- |
+| Masukan | gambar yang sudah diratakan | gambar utuh |
+| Yang dibaca satu neuron | semua piksel sekaligus | piksel yang bertetangga, misalnya 3 × 3 |
+| Susunan piksel | tidak lagi terlihat | tetap terjaga |
+
+Karena membaca piksel yang bertetangga, `nn.Conv2d` lebih mudah mengenali bentuk seperti garis dan sudut. Itu sebabnya CNN biasanya lebih
+baik untuk gambar.
+
+Jika konvolusinya sendiri masih membingungkan, buka contoh angka sederhana di
+[Masih bingung apa itu konvolusi?](cnn-explainer.md#masih-bingung-apa-itu-konvolusi)
+
+## Cara kerjanya
 
 `nn.Conv2d` dan `nn.MaxPool2d` punya premis yang sama dengan semua layer sebelumnya: mencoba mempelajari fitur terbaik untuk mewakili
 data. Kita bedah `nn.Conv2d` dengan kode.
@@ -137,6 +182,7 @@ conv_output.shape
 
 ## Ringkasan
 
+- `nn.Conv2d` adalah layer konvolusi: mencari pola di gambar dengan kernel yang isinya dipelajari saat training.
 - `nn.Conv2d` menggeser kernel (filter) di atas gambar dengan `stride` tertentu, dan `padding` menambahkan piksel di tepi.
 - `in_channels` harus sama dengan color channel input; `out_channels` adalah jumlah hidden unit.
 - Input konvolusi berbentuk empat dimensi `[batch, channel, tinggi, lebar]`; gunakan `unsqueeze(0)` untuk gambar tunggal.

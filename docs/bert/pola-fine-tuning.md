@@ -8,6 +8,9 @@
 
 ## Badan tetap, kepala diganti
 
+*Fine-tuning* adalah melatih lagi model yang sudah terlatih agar cocok untuk satu tugas khusus. Penjelasan dasarnya ada di
+[Apa itu Fine-Tuning](../indobert/apa-itu-fine-tuning.md).
+
 Setelah pre-training, kepala MLM dan NSP dilepas. Badan BERT dipertahankan, lalu diberi kepala baru yang kecil sesuai tugas.
 Setelah itu **seluruh** model dilatih lagi dengan data berlabel.
 

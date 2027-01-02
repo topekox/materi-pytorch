@@ -115,8 +115,9 @@ Penulisan `Conv2d` di gambar disingkat (`3` berarti `kernel_size=3`). Pada `nn.L
 ## Penjelasan
 
 - **Parameter konstruktor** sama seperti biasanya: `input_shape`, `hidden_units`, `output_shape`.
-- **`nn.Conv2d`**: layer konvolusi. `2d` karena data kita punya tinggi dan lebar (ada juga 1D untuk data satu dimensi dan 3D
-  untuk tiga dimensi).
+- **`nn.Conv2d`**: layer konvolusi, yaitu layer yang mencari pola di gambar (garis, tepi, lengkungan) dengan menggeser kernel kecil.
+  `2d` karena data kita punya tinggi dan lebar (ada juga 1D untuk data satu dimensi dan 3D untuk tiga dimensi). Penjelasan dari dasar
+  ada di [Memahami nn.Conv2d](conv2d.md).
     - `in_channels`: jumlah color channel data visual. Untuk layer pertama itu `input_shape`; untuk layer berikutnya itu `hidden_units`,
       karena keluaran layer sebelumnya menjadi masukan layer ini.
     - `out_channels`: jumlah hidden unit (`hidden_units`).
@@ -135,6 +136,20 @@ Penulisan `Conv2d` di gambar disingkat (`3` berarti `kernel_size=3`). Pada `nn.L
   kadang rumit, dan ada trik untuk menentukannya yang dibahas nanti.
 - Pada `forward`, data melewati `conv_block_1`, lalu `conv_block_2`, lalu `classifier`. Kita mencetak bentuk di setiap tahap untuk
   memantau perubahannya.
+
+### Kernel, padding, dan stride
+
+Ketiga pengaturan `nn.Conv2d` itu bekerja bersama seperti ini:
+
+![Padding menambah bingkai nol, kernel 3 × 3 bergeser 1 piksel, dan keluarannya tetap 5 × 5, beserta rumus ukuran keluaran](../assets/images/model-v2-kernel-padding-stride.svg)
+
+1. **`padding=1`** menambah bingkai angka 0 di sekeliling gambar, sehingga kernel juga bisa membaca bagian tepi.
+2. **`kernel_size=3`** menentukan ukuran jendelanya, yaitu 3 × 3.
+3. **`stride=1`** menggeser jendela itu 1 piksel setiap kali.
+4. Setiap posisi menghasilkan satu angka di *feature map*.
+
+Coba rumusnya untuk `padding=0`: (28 − 3 + 0) ÷ 1 + 1 = 26. Gambarnya mengecil menjadi 26 × 26. Dengan `padding=1`, ukurannya tetap
+28 × 28. Karena itu semua `Conv2d` di model ini memakai `padding=1`, dan hanya `MaxPool2d` yang memperkecil gambar.
 
 Mereplikasi arsitektur yang sudah dikenal lalu mencobanya pada masalah sendiri adalah praktik yang sangat umum.
 
