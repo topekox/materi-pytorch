@@ -40,6 +40,11 @@ for i, sample in enumerate(test_samples):
     plt.axis(False);
 ```
 
+![Output: sembilan gambar dalam kisi 3 × 3, semuanya berjudul hijau karena prediksi sama dengan label asli](../assets/images/output-plot-prediksi.png)
+
+Di setiap judul, `Pred` adalah tebakan model dan `Truth` adalah label asli. Urutan gambarnya dari kiri ke kanan, lalu ke bawah, sama
+dengan urutan di `pred_classes`. Output ini berasal dari Google Colab.
+
 - Grafik 3 × 3 cocok untuk sembilan sampel. Jumlahnya bebas diubah.
 - `i + 1` dipakai sebagai indeks subplot karena indeks tidak boleh dimulai dari nol.
 - `squeeze()` menghapus dimensi channel agar bisa diplot.
@@ -50,7 +55,13 @@ for i, sample in enumerate(test_samples):
 
 ## Mengamati hasil
 
-Pada sampel acak bawaan seed 42, semua prediksi benar (misalnya sandal dan celana panjang), yang cukup bagus. Ulangi dengan sampel acak lain
+Pada sampel acak bawaan seed 42, semua prediksi benar (9 dari 9, semua judulnya hijau), yang cukup bagus. Sembilan gambar terlalu sedikit
+untuk menilai model: akurasinya pada seluruh data uji sekitar 88%, jadi kira-kira 1 dari 8 tebakan masih salah.
+
+Perhatikan juga gambar kedua. Tebakannya benar (*Trouser*), padahal di sub-bab [Prediksi Acak](prediksi-acak.md) modelnya hanya yakin
+45,83%. Judul hijau berarti tebakannya benar, bukan berarti modelnya yakin.
+
+Ulangi dengan sampel acak lain
 (hapus seed lalu ambil sembilan sampel baru) dan jalankan sel prediksi dan plotnya lagi. Terkadang semua benar; terkadang ada yang salah.
 
 Contoh kesalahan yang ditemukan:

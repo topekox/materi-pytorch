@@ -43,6 +43,10 @@ torch.save(obj=model_2.state_dict(),
            f=MODEL_SAVE_PATH)
 ```
 
+```text title="Output"
+Saving model to: models/03_pytorch_computer_vision_model_2.pth
+```
+
 `state_dict` berisi parameter yang dipelajari model (bobot dan bias). Saat `model_2` pertama dibuat, nilainya acak. Setelah dilatih, nilainya
 sudah diperbarui sehingga mewakili data latih. Folder `models` kini berisi file model.
 
@@ -84,7 +88,20 @@ loaded_model_2_results = eval_model(model=loaded_model_2,
 loaded_model_2_results
 ```
 
-Hasilnya harus sangat dekat dengan `model_2_results`: pada percobaan ini loss dan akurasinya sama. Selisih pada desimal kecil mungkin terjadi karena
+```text title="Output"
+{'model_name': 'FashionMNISTModelV2',
+ 'model_loss': 0.32354098558425903,
+ 'model_acc': 87.99920127795527}
+```
+
+Hasilnya harus sangat dekat dengan `model_2_results`. Pada percobaan ini (di Google Colab) keduanya **sama persis**:
+
+| | `model_2_results` (asli) | `loaded_model_2_results` (dimuat) |
+| --- | --- | --- |
+| `model_loss` | 0.32354098558425903 | 0.32354098558425903 |
+| `model_acc` | 87.99920127795527 | 87.99920127795527 |
+
+Artinya bobot hasil training tersimpan dan dimuat dengan benar. Model yang dimuat tidak perlu dilatih lagi. Selisih pada desimal kecil mungkin terjadi karena
 presisi penyimpanan, tidak masalah selama beberapa angka pertamanya mirip.
 
 Untuk mengeceknya secara terprogram, pakai `torch.isclose`:

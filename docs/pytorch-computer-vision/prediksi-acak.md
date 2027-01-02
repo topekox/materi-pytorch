@@ -193,7 +193,74 @@ tensor([5, 1, 7, 4, 3, 0, 4, 7, 1])
 ```
 
 Hasilnya tensor berisi sembilan label kelas, dalam format yang sama dengan `test_labels`. Dua label pertama, 5 (Sandal) dan 1 (Trouser),
-adalah indeks probabilitas terbesar pada tabel di atas. Untuk sampel pertama, tebakannya benar: label aslinya memang `Sandal`. Sub-bab berikutnya memplot prediksi dan label asli untuk dibandingkan.
+adalah indeks probabilitas terbesar pada tabel di atas. Untuk sampel pertama, tebakannya benar: label aslinya memang `Sandal`.
+
+??? question "Bagaimana probabilitas menjadi label? Bayangkan memilih juara"
+    Bayangkan lomba dengan 10 peserta, dan setiap peserta punya nilai. Kita tidak perlu mengingat semua nilainya, cukup tahu **nomor
+    peserta yang nilainya tertinggi**. Itulah tugas `argmax`.
+
+    **1. `argmax` memberi posisi, bukan nilainya.** Contoh dengan 3 kelas (angka contoh):
+
+    ```text
+    posisi:         0    1    2
+    probabilitas:  0.1  0.7  0.2
+
+    max    → 0.7    nilai terbesar
+    argmax → 1      posisi nilai terbesar
+    ```
+
+    Kita memakai posisinya karena posisi itu adalah **indeks label**.
+
+    **2. Mengapa `dim=1`?** `pred_probs` berbentuk `[9, 10]`: 9 baris (gambar) dan 10 kolom (kelas). `dim=1` berarti mencari yang
+    terbesar **di antara kelas**, untuk setiap gambar. Contoh kecil dengan 2 gambar dan 3 kelas:
+
+    ```text
+                kelas 0  kelas 1  kelas 2
+    gambar 1      0.1      0.7      0.2     → terbesar di kelas 1
+    gambar 2      0.6      0.3      0.1     → terbesar di kelas 0
+
+    argmax(dim=1) → [1, 0]      satu label untuk tiap gambar
+    argmax(dim=0) → [1, 0, 0]   satu angka untuk tiap kelas, bukan ini yang kita cari
+    ```
+
+    Jadi bentuknya berubah dari `[9, 10]` menjadi `[9]`: dari 10 angka per gambar menjadi 1 label per gambar.
+
+    **3. Membaca hasilnya.** Cocokkan setiap angka di `pred_classes` dengan `class_names`:
+
+    | Gambar | `pred_classes` | Tebakan model |
+    |---|---|---|
+    | 1 | 5 | Sandal |
+    | 2 | 1 | Trouser |
+    | 3 | 7 | Sneaker |
+    | 4 | 4 | Coat |
+    | 5 | 3 | Dress |
+    | 6 | 0 | T-shirt/top |
+    | 7 | 4 | Coat |
+    | 8 | 7 | Sneaker |
+    | 9 | 1 | Trouser |
+
+    Python juga bisa menerjemahkannya sekaligus:
+
+    ```python
+    [class_names[i] for i in pred_classes]
+    ```
+
+    **4. Yang hilang setelah `argmax`.** Tingkat keyakinannya tidak ikut tersimpan. Gambar 1 (yakin 99,99%) dan gambar 2 (hanya 45,83%)
+    sama-sama menjadi satu angka. Jika ingin tahu seberapa yakin modelnya, lihat kembali `pred_probs`. Tabel di atas juga baru berisi
+    **tebakan**, jadi belum tentu benar sebelum dibandingkan dengan `test_labels`.
+
+    **Coba sendiri.** Apa hasil `argmax(dim=1)` untuk 3 gambar dan 3 kelas ini?
+
+    ```text
+    [[0.2, 0.1, 0.7],
+     [0.1, 0.8, 0.1],
+     [0.5, 0.3, 0.2]]
+    ```
+
+    ??? success "Jawaban"
+        `[2, 1, 0]`. Di baris pertama yang terbesar 0.7 (posisi 2), di baris kedua 0.8 (posisi 1), dan di baris ketiga 0.5 (posisi 0).
+
+Sub-bab berikutnya memplot prediksi dan label asli untuk dibandingkan.
 
 ## Kode lengkap
 

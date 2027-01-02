@@ -28,6 +28,10 @@ fig, ax = plot_confusion_matrix(
 )
 ```
 
+![Output: confusion matrix 10 × 10 dengan diagonal gelap; kesalahan terbanyak adalah Shirt yang ditebak T-shirt/top, 148 gambar](../assets/images/output-confusion-matrix.png)
+
+Output ini berasal dari Google Colab. Angkamu bisa sedikit berbeda, tetapi polanya seharusnya mirip.
+
 - `ConfusionMatrix` menerima jumlah kelas (kita punya sepuluh, tercantum di `class_names`). Versi `torchmetrics` yang lebih baru
   juga meminta `task="multiclass"`.
 - Instance dipanggil seperti loss function: `preds` berisi prediksi (`y_pred_tensor`) dan `target` berisi label sebenarnya dari `test_data.targets`
@@ -41,12 +45,26 @@ fig, ax = plot_confusion_matrix(
 Sumbu horizontal adalah **label prediksi**, sumbu vertikal adalah **label sebenarnya**. Confusion matrix yang ideal punya diagonal yang gelap
 (semua nilai ada di diagonal) dan tidak ada nilai di luarnya, karena itu berarti label prediksi selalu sama dengan label sebenarnya.
 
-Pada hasil di sini diagonalnya jelas gelap. Nilai di luar diagonal yang tertinggi menunjukkan kebingungan model:
+Cara membaca satu baris, misalnya baris **Shirt**: dari 1.000 gambar kemeja, 648 ditebak benar sebagai Shirt, 148 ditebak T-shirt/top,
+80 ditebak Coat, 67 ditebak Pullover, dan sisanya kelas lain. Setiap baris berjumlah 1.000, karena data uji punya 1.000 gambar per kelas.
 
-- Memprediksi **shirt** padahal sebenarnya **T-shirt/top**. Ini sesuai dengan yang kita lihat pada plot prediksi (dan sebaliknya).
-- Memprediksi **shirt** padahal sebenarnya **coat**.
-- Memprediksi **pullover** padahal sebenarnya **coat**, atau **shirt**.
-- Memprediksi **sneaker** padahal sebenarnya **ankle boot**: dua jenis sepatu yang tertukar.
+Pada hasil di sini diagonalnya jelas gelap. Jika semua angka di diagonal dijumlahkan, ada 8.798 tebakan benar dari 10.000, atau sekitar 88%,
+sesuai dengan akurasi `model_2`. Nilai terbesar di luar diagonal menunjukkan kebingungan model:
+
+| Label sebenarnya | Ditebak sebagai | Jumlah |
+| --- | --- | --- |
+| Shirt | T-shirt/top | 148 |
+| Pullover | Coat | 138 |
+| T-shirt/top | Shirt | 90 |
+| Coat | Shirt | 84 |
+| Pullover | Shirt | 83 |
+| Shirt | Coat | 80 |
+| Shirt | Pullover | 67 |
+
+- **Kelas tersulit adalah Shirt**: hanya 648 dari 1.000 yang benar. Kelas ini tertukar dengan hampir semua pakaian atasan.
+- **Kelas termudah adalah Sandal** (977 benar) dan **Trouser** (968 benar), karena bentuknya khas.
+- **Sepatu tertukar dengan sesama sepatu**: 35 *ankle boot* ditebak *sneaker*, dan 29 *sneaker* ditebak *sandal*. Tidak ada *sneaker* yang
+  ditebak sebagai pakaian.
 
 Pakaian seperti ini memang bisa tampak mirip, dan itu membuat kita bertanya: apakah labelnya membingungkan? Bisakah dikembangkan? Confusion matrix
 membantu memeriksa secara visual apakah kesalahan model masuk akal.
