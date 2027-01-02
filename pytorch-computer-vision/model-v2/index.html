@@ -4054,6 +4054,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Penjelasan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kernel-padding-dan-stride" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kernel, padding, dan stride
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -14319,6 +14336,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Penjelasan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kernel-padding-dan-stride" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kernel, padding, dan stride
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -14524,8 +14558,9 @@ halaman ini nilainya masih sementara, dan kita mencarinya di sub-bab <a href="..
 <h2 id="penjelasan">Penjelasan<a class="headerlink" href="#penjelasan" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Parameter konstruktor</strong> sama seperti biasanya: <code>input_shape</code>, <code>hidden_units</code>, <code>output_shape</code>.</li>
-<li><strong><code>nn.Conv2d</code></strong>: layer konvolusi. <code>2d</code> karena data kita punya tinggi dan lebar (ada juga 1D untuk data satu dimensi dan 3D
-  untuk tiga dimensi).<ul>
+<li><strong><code>nn.Conv2d</code></strong>: layer konvolusi, yaitu layer yang mencari pola di gambar (garis, tepi, lengkungan) dengan menggeser kernel kecil.
+  <code>2d</code> karena data kita punya tinggi dan lebar (ada juga 1D untuk data satu dimensi dan 3D untuk tiga dimensi). Penjelasan dari dasar
+  ada di <a href="../conv2d/">Memahami nn.Conv2d</a>.<ul>
 <li><code>in_channels</code>: jumlah color channel data visual. Untuk layer pertama itu <code>input_shape</code>; untuk layer berikutnya itu <code>hidden_units</code>,
   karena keluaran layer sebelumnya menjadi masukan layer ini.</li>
 <li><code>out_channels</code>: jumlah hidden unit (<code>hidden_units</code>).</li>
@@ -14547,6 +14582,17 @@ halaman ini nilainya masih sementara, dan kita mencarinya di sub-bab <a href="..
 <li>Pada <code>forward</code>, data melewati <code>conv_block_1</code>, lalu <code>conv_block_2</code>, lalu <code>classifier</code>. Kita mencetak bentuk di setiap tahap untuk
   memantau perubahannya.</li>
 </ul>
+<h3 id="kernel-padding-dan-stride">Kernel, padding, dan stride<a class="headerlink" href="#kernel-padding-dan-stride" title="Permanent link">&para;</a></h3>
+<p>Ketiga pengaturan <code>nn.Conv2d</code> itu bekerja bersama seperti ini:</p>
+<p><img alt="Padding menambah bingkai nol, kernel 3 × 3 bergeser 1 piksel, dan keluarannya tetap 5 × 5, beserta rumus ukuran keluaran" src="../../assets/images/model-v2-kernel-padding-stride.svg" /></p>
+<ol>
+<li><strong><code>padding=1</code></strong> menambah bingkai angka 0 di sekeliling gambar, sehingga kernel juga bisa membaca bagian tepi.</li>
+<li><strong><code>kernel_size=3</code></strong> menentukan ukuran jendelanya, yaitu 3 × 3.</li>
+<li><strong><code>stride=1</code></strong> menggeser jendela itu 1 piksel setiap kali.</li>
+<li>Setiap posisi menghasilkan satu angka di <em>feature map</em>.</li>
+</ol>
+<p>Coba rumusnya untuk <code>padding=0</code>: (28 − 3 + 0) ÷ 1 + 1 = 26. Gambarnya mengecil menjadi 26 × 26. Dengan <code>padding=1</code>, ukurannya tetap
+28 × 28. Karena itu semua <code>Conv2d</code> di model ini memakai <code>padding=1</code>, dan hanya <code>MaxPool2d</code> yang memperkecil gambar.</p>
 <p>Mereplikasi arsitektur yang sudah dikenal lalu mencobanya pada masalah sendiri adalah praktik yang sangat umum.</p>
 <h2 id="instance-model">Instance model<a class="headerlink" href="#instance-model" title="Permanent link">&para;</a></h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>

@@ -13112,6 +13112,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#apa-yang-terjadi-pada-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apa yang terjadi pada model?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mengapa-titik-awal-penting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengapa titik awal penting?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#dua-cara-memakai-model-pre-trained" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -14278,6 +14300,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#apa-yang-terjadi-pada-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apa yang terjadi pada model?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mengapa-titik-awal-penting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengapa titik awal penting?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#dua-cara-memakai-model-pre-trained" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -14378,15 +14422,77 @@
 <h1 id="apa-itu-fine-tuning">Apa itu Fine-Tuning<a class="headerlink" href="#apa-itu-fine-tuning" title="Permanent link">&para;</a></h1>
 <h2 id="learning-objectives">Learning objectives<a class="headerlink" href="#learning-objectives" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Memahami <em>fine-tuning</em> dan bedanya dengan <em>feature extraction</em>.</li>
+<li>Menjelaskan apa itu <em>fine-tuning</em> dan apa yang berubah pada model.</li>
+<li>Membedakan <em>fine-tuning</em> dengan <em>feature extraction</em>.</li>
 <li>Mengetahui risiko <em>catastrophic forgetting</em>.</li>
 <li>Mengenal empat pengaturan yang akan dibahas.</li>
 </ul>
 <h2 id="gagasannya">Gagasannya<a class="headerlink" href="#gagasannya" title="Permanent link">&para;</a></h2>
-<p>IndoBERT sudah memahami bahasa Indonesia, tetapi belum tahu tugas kita. <strong>Fine-tuning</strong> melanjutkan pelatihannya dengan data
-berlabel milik kita, sehingga bobotnya sedikit menyesuaikan diri.</p>
+<p><strong>Fine-tuning adalah melatih lagi model yang sudah terlatih, dengan data milik kita, agar cocok untuk satu tugas khusus.</strong></p>
+<p><em>Fine-tuning</em> secara harfiah berarti "penyetelan halus". Modelnya tidak dibuat dari awal. Bobot yang sudah ada hanya disetel
+sedikit.</p>
 <p>Bayangkan seorang juru masak berpengalaman yang pindah ke restoran baru. Ia tidak belajar memasak dari awal, cukup belajar
 menu restoran itu.</p>
+<table>
+<thead>
+<tr>
+<th>Juru masak</th>
+<th>IndoBERT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bertahun-tahun belajar memasak</td>
+<td>pre-training dengan teks bahasa Indonesia yang sangat banyak</td>
+</tr>
+<tr>
+<td>Belajar menu restoran baru</td>
+<td><em>fine-tuning</em> dengan data berlabel milik kita</td>
+</tr>
+<tr>
+<td>Siap melayani pesanan</td>
+<td>siap menebak sentimen: negatif, netral, positif</td>
+</tr>
+</tbody>
+</table>
+<h2 id="apa-yang-terjadi-pada-model">Apa yang terjadi pada model?<a class="headerlink" href="#apa-yang-terjadi-pada-model" title="Permanent link">&para;</a></h2>
+<p><img alt="Tiga tahap: pre-training, fine-tuning dengan data berlabel, lalu siap dipakai. Di bawahnya, bobot digambarkan sebagai tombol yang disetel" src="../../assets/images/indobert-fine-tuning.svg" /></p>
+<ol>
+<li><strong>Ambil model pre-trained.</strong> Bobotnya sudah menyimpan pengetahuan tentang bahasa Indonesia.</li>
+<li><strong>Pasang classifier baru</strong> untuk tugas kita, misalnya 3 kelas sentimen. Bagian ini belum tahu apa-apa.</li>
+<li><strong>Latih dengan data berlabel</strong>, misalnya "pelayanannya ramah" → positif. Langkahnya sama dengan training biasa: <em>forward pass</em>,
+   hitung <em>loss</em>, <em>backpropagation</em>, lalu perbarui bobot.</li>
+<li><strong>Hasilnya</strong>: classifier belajar tugasnya, sedangkan bobot IndoBERT bergeser sedikit. Pada gambar, tombol biru hanya
+   diputar sedikit dari posisi semula, sedangkan tombol oranye dicari posisinya dari awal.</li>
+</ol>
+<p>Jadi, <em>fine-tuning</em> bukan jenis training yang berbeda. Yang berbeda adalah <strong>titik awalnya</strong>.</p>
+<h2 id="mengapa-titik-awal-penting">Mengapa titik awal penting?<a class="headerlink" href="#mengapa-titik-awal-penting" title="Permanent link">&para;</a></h2>
+<p>Contoh kecil ini hanya punya satu bobot, dan nilai yang benar adalah 2,3. Model pertama mulai dari 0. Model kedua mulai dari 2,0
+karena sudah pernah dilatih untuk tugas yang mirip.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">latih</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">langkah</span><span class="p">,</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.05</span><span class="p">):</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">data</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">1</span><span class="p">,</span> <span class="mf">2.3</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mf">4.6</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mf">6.9</span><span class="p">)]</span>      <span class="c1"># data tugas baru: y = 2.3 * x</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">langkah</span><span class="p">):</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        <span class="n">grad</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">w</span> <span class="o">*</span> <span class="n">x</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span> <span class="o">*</span> <span class="n">x</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">data</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        <span class="n">w</span> <span class="o">=</span> <span class="n">w</span> <span class="o">-</span> <span class="n">lr</span> <span class="o">*</span> <span class="n">grad</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="k">return</span> <span class="n">w</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">for</span> <span class="n">nama</span><span class="p">,</span> <span class="n">awal</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">&quot;dari nol&quot;</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;fine-tuning&quot;</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">)]:</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">nama</span><span class="si">:</span><span class="s2">12</span><span class="si">}</span><span class="s2"> awal </span><span class="si">{</span><span class="n">awal</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> -&gt; setelah 3 langkah </span><span class="si">{</span><span class="n">latih</span><span class="p">(</span><span class="n">awal</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>dari nol     awal 0.00 -&gt; setelah 3 langkah 1.95
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>fine-tuning  awal 2.00 -&gt; setelah 3 langkah 2.25
+</span></code></pre></div>
+<p>Dengan data dan jumlah langkah yang sama, model kedua sudah jauh lebih dekat ke 2,3. IndoBERT punya lebih dari seratus juta bobot,
+tetapi gagasannya sama: karena awalnya sudah baik, data dan waktu yang dibutuhkan jauh lebih sedikit.</p>
+<details class="question">
+<summary>Apakah memakai model untuk menebak juga disebut fine-tuning?</summary>
+<p>Tidak. Saat menebak (<em>inference</em>), bobot model tidak berubah. Disebut <em>fine-tuning</em> hanya jika bobotnya dilatih lagi.</p>
+</details>
+<details class="question">
+<summary>Mengapa tidak langsung memakai IndoBERT tanpa fine-tuning?</summary>
+<p>Classifier-nya masih acak, sehingga tebakan sentimennya juga asal. IndoBERT paham bahasa, tetapi belum pernah diberi tahu
+kalimat mana yang kita anggap positif atau negatif.</p>
+</details>
 <h2 id="dua-cara-memakai-model-pre-trained">Dua cara memakai model pre-trained<a class="headerlink" href="#dua-cara-memakai-model-pre-trained" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -14422,8 +14528,8 @@ menu restoran itu.</p>
 <p>Pada BERT, <em>fine-tuning</em> seluruh model adalah cara yang umum dan dipakai di paper aslinya. Dasarnya ada di
 <a href="../../pytorch-transfer-learning/jenis-transfer-learning/">Jenis Transfer Learning</a>.</p>
 <p>Jika ingin mencoba membekukan badannya:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">base_model</span><span class="o">.</span><span class="n">parameters</span><span class="p">():</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">p</span><span class="o">.</span><span class="n">requires_grad</span> <span class="o">=</span> <span class="kc">False</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">base_model</span><span class="o">.</span><span class="n">parameters</span><span class="p">():</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">p</span><span class="o">.</span><span class="n">requires_grad</span> <span class="o">=</span> <span class="kc">False</span>
 </span></code></pre></div>
 <h2 id="risiko-lupa-pengetahuan-lama">Risiko: lupa pengetahuan lama<a class="headerlink" href="#risiko-lupa-pengetahuan-lama" title="Permanent link">&para;</a></h2>
 <p>Jika bobot diubah terlalu besar, pengetahuan dari pre-training rusak. Ini disebut <strong>catastrophic forgetting</strong>. Risikonya
@@ -14457,7 +14563,8 @@ besar di awal training, karena classifier masih acak dan kesalahannya besar.</p>
 </table>
 <h2 id="ringkasan">Ringkasan<a class="headerlink" href="#ringkasan" title="Permanent link">&para;</a></h2>
 <ul>
-<li><em>Fine-tuning</em> melatih seluruh model dengan data berlabel milik kita.</li>
+<li><em>Fine-tuning</em> = melatih lagi model yang sudah terlatih dengan data berlabel milik kita, untuk satu tugas khusus.</li>
+<li>Langkah training-nya sama. Bedanya ada di titik awal: bobotnya sudah baik, jadi cukup disetel sedikit.</li>
 <li>Perubahan terlalu besar bisa merusak pengetahuan lama.</li>
 <li><em>Learning rate</em> kecil dan <em>warmup</em> membantu mencegahnya.</li>
 </ul>

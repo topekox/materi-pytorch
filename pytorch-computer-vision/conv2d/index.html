@@ -4052,6 +4052,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#apa-itu-nnconv2d" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apa itu nn.Conv2d?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Apa itu nn.Conv2d?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bedanya-dengan-nnlinear" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bedanya dengan nn.Linear
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cara-kerjanya" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cara kerjanya
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#data-dummy" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -14289,6 +14328,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#apa-itu-nnconv2d" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apa itu nn.Conv2d?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Apa itu nn.Conv2d?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bedanya-dengan-nnlinear" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bedanya dengan nn.Linear
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cara-kerjanya" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cara kerjanya
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#data-dummy" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -14422,11 +14500,90 @@
 <h1 id="memahami-nnconv2d">Memahami nn.Conv2d<a class="headerlink" href="#memahami-nnconv2d" title="Permanent link">&para;</a></h1>
 <h2 id="learning-objectives">Learning objectives<a class="headerlink" href="#learning-objectives" title="Permanent link">&para;</a></h2>
 <ul>
+<li>Menjelaskan apa itu <code>nn.Conv2d</code> dan bedanya dengan <code>nn.Linear</code>.</li>
 <li>Memahami cara kerja <code>nn.Conv2d</code> dan hyperparameter <code>kernel_size</code>, <code>stride</code>, <code>padding</code>.</li>
 <li>Menjalankan data dummy melalui satu layer konvolusi.</li>
 <li>Memperbaiki error bentuk karena dimensi batch.</li>
 </ul>
+<h2 id="apa-itu-nnconv2d">Apa itu nn.Conv2d?<a class="headerlink" href="#apa-itu-nnconv2d" title="Permanent link">&para;</a></h2>
+<p><code>nn.Conv2d</code> adalah <strong>layer konvolusi</strong> di PyTorch. Tugasnya mencari pola di gambar, misalnya garis, tepi, atau lengkungan.</p>
+<p>Bayangkan kamu memeriksa foto memakai kaca pembesar kecil berukuran 3 × 3 piksel. Kaca itu digeser dari kiri ke kanan, lalu dari atas
+ke bawah. Di setiap posisi, kamu mencatat satu angka: seberapa cocok bagian itu dengan pola yang dicari.</p>
+<ul>
+<li>Kaca pembesarnya disebut <strong>kernel</strong> atau filter. Isinya adalah bobot yang <strong>dipelajari model saat training</strong>.</li>
+<li>Kumpulan angka yang dicatat disebut <strong>feature map</strong>, yaitu peta letak pola tersebut.</li>
+</ul>
 <p><img alt="Kernel, stride, dan padding" src="../../assets/images/conv-kernel.svg" /></p>
+<p>Arti namanya:</p>
+<ul>
+<li><strong><code>nn</code></strong>: modul <em>neural network</em> di PyTorch.</li>
+<li><strong><code>Conv</code></strong>: <em>convolution</em> (konvolusi).</li>
+<li><strong><code>2d</code></strong>: kernel bergeser ke dua arah, yaitu tinggi dan lebar. Karena itu cocok untuk gambar.</li>
+</ul>
+<p>Arti isinya, dengan contoh layer pertama <a href="../model-v2/">Model V2</a>:</p>
+<table>
+<thead>
+<tr>
+<th>Argumen</th>
+<th>Artinya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>in_channels=1</code></td>
+<td>jumlah channel yang masuk: grayscale = 1, gambar berwarna (RGB) = 3</td>
+</tr>
+<tr>
+<td><code>out_channels=10</code></td>
+<td>jumlah pola yang dicari, jadi keluarannya 10 feature map</td>
+</tr>
+<tr>
+<td><code>kernel_size=3</code></td>
+<td>ukuran kaca pembesarnya 3 × 3 piksel</td>
+</tr>
+<tr>
+<td><code>stride=1</code></td>
+<td>bergeser 1 piksel setiap kali</td>
+</tr>
+<tr>
+<td><code>padding=1</code></td>
+<td>menambah 1 piksel di sekeliling gambar supaya ukurannya tidak mengecil</td>
+</tr>
+</tbody>
+</table>
+<p>Dengan pengaturan ini, gambar <code>[1, 28, 28]</code> keluar sebagai <code>[10, 28, 28]</code>: dari satu gambar menjadi 10 peta pola.</p>
+<h3 id="bedanya-dengan-nnlinear">Bedanya dengan nn.Linear<a class="headerlink" href="#bedanya-dengan-nnlinear" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>nn.Linear</code></th>
+<th><code>nn.Conv2d</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Masukan</td>
+<td>gambar yang sudah diratakan</td>
+<td>gambar utuh</td>
+</tr>
+<tr>
+<td>Yang dibaca satu neuron</td>
+<td>semua piksel sekaligus</td>
+<td>piksel yang bertetangga, misalnya 3 × 3</td>
+</tr>
+<tr>
+<td>Susunan piksel</td>
+<td>tidak lagi terlihat</td>
+<td>tetap terjaga</td>
+</tr>
+</tbody>
+</table>
+<p>Karena membaca piksel yang bertetangga, <code>nn.Conv2d</code> lebih mudah mengenali bentuk seperti garis dan sudut. Itu sebabnya CNN biasanya lebih
+baik untuk gambar.</p>
+<p>Jika konvolusinya sendiri masih membingungkan, buka contoh angka sederhana di
+<a href="../cnn-explainer/#masih-bingung-apa-itu-konvolusi">Masih bingung apa itu konvolusi?</a></p>
+<h2 id="cara-kerjanya">Cara kerjanya<a class="headerlink" href="#cara-kerjanya" title="Permanent link">&para;</a></h2>
 <p><code>nn.Conv2d</code> dan <code>nn.MaxPool2d</code> punya premis yang sama dengan semua layer sebelumnya: mencoba mempelajari fitur terbaik untuk mewakili
 data. Kita bedah <code>nn.Conv2d</code> dengan kode.</p>
 <p>Menurut dokumentasi, operasinya secara matematis: output sama dengan suku <strong>bias</strong> ditambah jumlah dari <strong>bobot</strong> yang dikalikan input.
@@ -14528,6 +14685,7 @@ layer PyTorch jauh lebih mudah.</p>
 </span></code></pre></div>
 <h2 id="ringkasan">Ringkasan<a class="headerlink" href="#ringkasan" title="Permanent link">&para;</a></h2>
 <ul>
+<li><code>nn.Conv2d</code> adalah layer konvolusi: mencari pola di gambar dengan kernel yang isinya dipelajari saat training.</li>
 <li><code>nn.Conv2d</code> menggeser kernel (filter) di atas gambar dengan <code>stride</code> tertentu, dan <code>padding</code> menambahkan piksel di tepi.</li>
 <li><code>in_channels</code> harus sama dengan color channel input; <code>out_channels</code> adalah jumlah hidden unit.</li>
 <li>Input konvolusi berbentuk empat dimensi <code>[batch, channel, tinggi, lebar]</code>; gunakan <code>unsqueeze(0)</code> untuk gambar tunggal.</li>
