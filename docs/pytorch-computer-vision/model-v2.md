@@ -25,23 +25,23 @@ Pada TinyVGG, satu blok berisi: Conv2d, ReLU, Conv2d, ReLU, MaxPool2d. Ada dua b
 Cara membacanya, dari kiri ke kanan:
 
 - **Nama di atas kotak** sama dengan nama di kode: `conv_block_1`, `conv_block_2`, dan `classifier`.
-- **Angka di bawah layer** adalah kanal × tinggi × lebar (dimensi batch tidak digambar). Kanal naik dari 1 menjadi 10 di `Conv2d` pertama,
+- **Angka di bawah layer** adalah channel × tinggi × lebar (dimensi batch tidak digambar). Channel naik dari 1 menjadi 10 di `Conv2d` pertama,
   lalu tetap 10 karena `hidden_units=10`.
-- **Parameter `Conv2d`** = (kanal masuk × 3 × 3 + 1 bias) × kanal keluar. Layer pertama: (1 × 9 + 1) × 10 = 100. Layer berikutnya:
+- **Parameter `Conv2d`** = (channel masuk × 3 × 3 + 1 bias) × channel keluar. Layer pertama: (1 × 9 + 1) × 10 = 100. Layer berikutnya:
   (10 × 9 + 1) × 10 = 910.
 - **Parameter `Linear`** = (490 + 1 bias) × 10 = 4.910.
 - **Titik oranye** menandai contoh kelas dengan nilai tertinggi, yaitu kelas yang diprediksi model.
 
 Model yang sama bisa juga digambar sebagai jaringan neuron, seperti pada [Model V1](model-v1.md):
 
-![Jaringan neuron Model V2: sepuluh neuron di tiap Conv2d, ReLU dan MaxPool2d per kanal, Flatten 490 angka, lalu 10 kelas](../assets/images/model-v2-neuron.svg)
+![Jaringan neuron Model V2: sepuluh neuron di tiap Conv2d, ReLU dan MaxPool2d per channel, Flatten 490 angka, lalu 10 kelas](../assets/images/model-v2-neuron.svg)
 
 - **Satu lingkaran di blok konvolusi** menghasilkan satu *feature map*, yaitu satu gambar kecil, bukan satu angka. Inilah bedanya dengan
   neuron di Model V1. Sepuluh lingkaran = `hidden_units=10`.
-- **Garis menuju `Conv2d`** masing-masing adalah satu kernel 3 × 3 yang dilatih. Ikuti garis merah muda: satu neuron membaca kesepuluh kanal
+- **Garis menuju `Conv2d`** masing-masing adalah satu kernel 3 × 3 yang dilatih. Ikuti garis merah muda: satu neuron membaca kesepuluh channel
   sebelumnya, jadi punya 10 kernel dan 1 bias.
-- **Garis lurus** menuju `ReLU`, `MaxPool2d`, dan `Flatten` tidak punya bobot. Tiap kanal diolah sendiri-sendiri.
-- **Kotak 49** adalah satu kanal 7 × 7 yang diratakan. Sepuluh kotak memberi 490 angka, dan setiap neuron `Linear` membaca semuanya untuk
+- **Garis lurus** menuju `ReLU`, `MaxPool2d`, dan `Flatten` tidak punya bobot. Tiap channel diolah sendiri-sendiri.
+- **Kotak 49** adalah satu channel 7 × 7 yang diratakan. Sepuluh kotak memberi 490 angka, dan setiap neuron `Linear` membaca semuanya untuk
   menghasilkan satu nilai bagi kelasnya.
 
 !!! note "Mengapa 7 × 7, bukan 13 × 13?"
@@ -100,12 +100,24 @@ class FashionMNISTModelV2(nn.Module):
         return x
 ```
 
+Berikut kode yang sama, dengan setiap baris layer dipasangkan dengan neuronnya. Baca dari atas ke bawah, sesuai urutan data di `forward`:
+
+![Setiap baris kode Model V2 dipasangkan dengan baris neuron dan bentuk keluarannya, dari gambar sampai 10 kelas](../assets/images/model-v2-kode-neuron.svg)
+
+- **`hidden_units`** menentukan jumlah lingkaran per baris. Jika diganti menjadi 20, tiap baris di kedua blok punya 20 lingkaran.
+- **`input_shape`** menentukan jumlah masukan untuk `Conv2d` pertama. Gambar kita grayscale, jadi hanya satu.
+- **`output_shape`** menentukan jumlah neuron di baris terakhir: satu untuk setiap kelas.
+- **Keluaran satu baris menjadi masukan baris berikutnya.** Karena itu `in_channels` harus sama dengan `out_channels` dari `Conv2d` sebelumnya.
+
+Penulisan `Conv2d` di gambar disingkat (`3` berarti `kernel_size=3`). Pada `nn.Linear`, gambar memakai nilai yang benar,
+`hidden_units * 7 * 7`, sedangkan kode di atas masih memakai nilai sementara.
+
 ## Penjelasan
 
 - **Parameter konstruktor** sama seperti biasanya: `input_shape`, `hidden_units`, `output_shape`.
 - **`nn.Conv2d`**: layer konvolusi. `2d` karena data kita punya tinggi dan lebar (ada juga 1D untuk data satu dimensi dan 3D
   untuk tiga dimensi).
-    - `in_channels`: jumlah kanal warna data visual. Untuk layer pertama itu `input_shape`; untuk layer berikutnya itu `hidden_units`,
+    - `in_channels`: jumlah color channel data visual. Untuk layer pertama itu `input_shape`; untuk layer berikutnya itu `hidden_units`,
       karena keluaran layer sebelumnya menjadi masukan layer ini.
     - `out_channels`: jumlah hidden unit (`hidden_units`).
     - `kernel_size`, `stride`, dan `padding`: nilai-nilai yang bisa kita atur sendiri, jadi disebut **hyperparameter**. Bisa berupa
@@ -130,12 +142,12 @@ Mereplikasi arsitektur yang sudah dikenal lalu mencobanya pada masalah sendiri a
 
 ```python
 torch.manual_seed(42)
-model_2 = FashionMNISTModelV2(input_shape=1,     # jumlah kanal warna gambar kita (grayscale = 1)
+model_2 = FashionMNISTModelV2(input_shape=1,     # jumlah color channel gambar kita (grayscale = 1)
                               hidden_units=10,   # sama seperti TinyVGG
                               output_shape=len(class_names)).to(device)
 ```
 
-- `input_shape=1` karena gambar kita **grayscale** (satu kanal). TinyVGG pada CNN Explainer memakai gambar berwarna, jadi inputnya 3.
+- `input_shape=1` karena gambar kita **grayscale** (satu channel). TinyVGG pada CNN Explainer memakai gambar berwarna, jadi inputnya 3.
 - `hidden_units=10`, sama seperti TinyVGG.
 - `output_shape=len(class_names)`: satu nilai per kelas.
 
@@ -228,7 +240,7 @@ class FashionMNISTModelV2(nn.Module):
         return x
 
 torch.manual_seed(42)
-model_2 = FashionMNISTModelV2(input_shape=1,     # jumlah kanal warna gambar kita (grayscale = 1)
+model_2 = FashionMNISTModelV2(input_shape=1,     # jumlah color channel gambar kita (grayscale = 1)
                               hidden_units=10,   # sama seperti TinyVGG
                               output_shape=len(class_names)).to(device)
 ```

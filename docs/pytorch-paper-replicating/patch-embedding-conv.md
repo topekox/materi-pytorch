@@ -32,7 +32,7 @@ conv2d = nn.Conv2d(in_channels=3,        # gambar berwarna
 
 | Argumen | Nilai | Alasan |
 |---|---|---|
-| `in_channels` | 3 | Gambar RGB punya 3 kanal |
+| `in_channels` | 3 | Gambar RGB punya 3 channel |
 | `out_channels` | 768 | Tiap patch ingin diwakili 768 angka |
 | `kernel_size` | 16 | Seukuran satu patch |
 | `stride` | 16 | Melompat tepat satu patch |

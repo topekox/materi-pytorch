@@ -442,7 +442,7 @@ class FashionMNISTModelV2(nn.Module):
         return x
 
 torch.manual_seed(42)
-model_2 = FashionMNISTModelV2(input_shape=1,     # jumlah kanal warna gambar kita (grayscale = 1)
+model_2 = FashionMNISTModelV2(input_shape=1,     # jumlah color channel gambar kita (grayscale = 1)
                               hidden_units=10,   # sama seperti TinyVGG
                               output_shape=len(class_names)).to(device)
 
@@ -626,7 +626,7 @@ torch.save(obj=model_2.state_dict(),
 
 # Instance baru dengan parameter yang sama seperti model yang disimpan
 torch.manual_seed(42)
-loaded_model_2 = FashionMNISTModelV2(input_shape=1,                    # jumlah kanal warna
+loaded_model_2 = FashionMNISTModelV2(input_shape=1,                    # jumlah color channel
                                      hidden_units=10,                  # harus sama dengan model yang disimpan
                                      output_shape=len(class_names))
 

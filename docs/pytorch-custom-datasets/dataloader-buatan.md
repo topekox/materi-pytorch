@@ -45,7 +45,7 @@ img_custom.shape, label_custom.shape
 (torch.Size([32, 3, 64, 64]), torch.Size([32]))
 ```
 
-Batch berisi 32 gambar dengan tiga kanal warna berukuran 64 × 64 (sesuai transformasi yang kita atur), dan 32 label. Ukuran gambar bisa kamu ubah sesuai model dan
+Batch berisi 32 gambar dengan tiga color channel berukuran 64 × 64 (sesuai transformasi yang kita atur), dan 32 label. Ukuran gambar bisa kamu ubah sesuai model dan
 seberapa banyak informasi yang ingin dimuat dalam gambar (umumnya gambar yang lebih besar menyimpan lebih banyak informasi).
 
 Jika `BATCH_SIZE` diganti 64, bentuk batch berubah menjadi `[64, 3, 64, 64]`. Ukuran batch yang baik adalah kelipatan 8 karena membantu komputasi. Jika diganti 1, bentuknya

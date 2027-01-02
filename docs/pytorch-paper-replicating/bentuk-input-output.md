@@ -51,7 +51,7 @@ Angka **768** ini sama dengan hidden size D untuk ViT-Base di Table 1, padahal k
 Perhatikan bahwa jumlah nilai tidak berubah: \(224 \times 224 \times 3 = 196 \times 768\). Kita hanya **menyusun ulang** gambar, dari bentuk kotak menjadi urutan.
 
 !!! note
-    Di rumus paper kanal warna ditulis paling belakang. PyTorch secara bawaan menaruhnya di depan: `[C, H, W]`.
+    Di rumus paper color channel ditulis paling belakang. PyTorch secara bawaan menaruhnya di depan: `[C, H, W]`.
 
 ## Ringkasan
 

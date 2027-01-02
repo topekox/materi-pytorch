@@ -237,7 +237,7 @@ Hasilnya `image` berupa tensor yang berisi banyak angka (itu pekerjaan `ToTensor
 !!! note "Apa yang dilakukan `ToTensor`"
     `ToTensor` mengubah gambar PIL atau array NumPy dengan nilai piksel 0 sampai 255 menjadi `torch.FloatTensor` dengan nilai
     **0 sampai 1**. Jaringan saraf lebih menyukai nilai antara 0 dan 1. Bentuknya menjadi **`[color channels, height, width]`**
-    (color channels first). Beberapa pustaka machine learning lain lebih suka tinggi, lebar, lalu kanal warna.
+    (color channels first). Beberapa pustaka machine learning lain lebih suka tinggi, lebar, lalu color channel.
 
 ## Kelas
 
@@ -297,9 +297,9 @@ Image label: Ankle boot
 Label hanyalah bilangan bulat sehingga tidak punya `shape`. Bentuk gambar adalah **`[1, 28, 28]`**:
 color channels, tinggi, lalu lebar. Mengetahui bentuk input dan output data bagian dari "menjadi satu dengan data".
 
-Mengapa hanya **satu** kanal warna? Karena gambarnya hitam-putih (*grayscale*). Nilai piksel 0 berarti hitam, dan makin
+Mengapa hanya **satu** color channel? Karena gambarnya hitam-putih (*grayscale*). Nilai piksel 0 berarti hitam, dan makin
 besar nilainya makin putih (nilai 1 putih murni, nilai kecil seperti 0,001 putih yang sangat samar). Gambar berwarna punya
-**tiga** kanal (merah, hijau, biru), sedangkan grayscale hanya satu.
+**tiga** channel (merah, hijau, biru), sedangkan grayscale hanya satu.
 
 Kita sudah cukup melihat gambar sebagai angka. Sub-bab berikutnya memvisualisasikannya sebagai gambar.
 

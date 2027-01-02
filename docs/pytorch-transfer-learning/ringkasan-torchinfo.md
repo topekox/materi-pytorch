@@ -12,13 +12,13 @@ Sebelum menyiapkan model untuk feature extraction, kita lihat ringkasannya denga
 from torchinfo import summary
 
 summary(model=model,
-        input_size=(32, 3, 224, 224),   # contoh: batch 32, 3 kanal, tinggi dan lebar 224
+        input_size=(32, 3, 224, 224),   # contoh: batch 32, 3 channel, tinggi dan lebar 224
         col_names=["input_size", "output_size", "num_params", "trainable"],
         col_width=20,
         row_settings=["var_names"])
 ```
 
-- `input_size` adalah contoh ukuran data yang masuk ke model: batch, kanal warna, tinggi, lebar. Kita memakai 224 × 224 sesuai transformasi sebelumnya (ukurannya bisa lain jika transformasimu lain).
+- `input_size` adalah contoh ukuran data yang masuk ke model: batch, color channel, tinggi, lebar. Kita memakai 224 × 224 sesuai transformasi sebelumnya (ukurannya bisa lain jika transformasimu lain).
   (Ukuran batch bebas, misalnya 1 atau 32.)
 - `col_names` menentukan kolom: ukuran input, ukuran output, jumlah parameter, dan apakah layer *trainable* (bisa dilatih).
 - `col_width` dan `row_settings` hanya mengatur tampilan (`var_names` menampilkan nama variabel layer).

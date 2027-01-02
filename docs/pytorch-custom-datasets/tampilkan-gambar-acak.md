@@ -16,7 +16,7 @@ Kita ikuti motto *visualize, visualize, visualize*. Kita punya kelas dan panjang
 4. Ambil sampel indeks acak dari dataset.
 5. Siapkan plot matplotlib.
 6. Lakukan loop pada indeks acak dan plot tiap gambar.
-7. Pastikan dimensi gambar sesuai dengan matplotlib: tinggi, lebar, kanal warna.
+7. Pastikan dimensi gambar sesuai dengan matplotlib: tinggi, lebar, color channel.
 
 ## Kodenya
 
@@ -69,7 +69,7 @@ Penjelasan:
 - `random.sample(range(len(dataset)), k=n)` mengambil `n` indeks acak dari rentang jumlah sampel dataset.
 - Semua sampel dataset berupa tuple, jadi `dataset[i][0]` adalah gambar dan `dataset[i][1]` adalah label.
 - Plot dibuat **di luar loop**, agar tiap iterasi menambahkan subplot ke figur yang sama.
-- `permute(1, 2, 0)` mengubah urutan dari kanal pertama (bawaan PyTorch) menjadi kanal terakhir (disukai matplotlib).
+- `permute(1, 2, 0)` mengubah urutan dari channel pertama (bawaan PyTorch) menjadi channel terakhir (disukai matplotlib).
 - Jika `classes` diberikan, judul memuat nama kelas, ditambah bentuk gambar bila `display_shape` aktif.
 
 ## Dataset bawaan
@@ -82,7 +82,7 @@ display_random_images(train_data,
                       seed=None)
 ```
 
-Hasilnya lima gambar acak dari dataset `ImageFolder`, masing-masing berukuran 64 × 64 dengan tiga kanal warna. Beri `seed` untuk gambar yang sama setiap kali, atau
+Hasilnya lima gambar acak dari dataset `ImageFolder`, masing-masing berukuran 64 × 64 dengan tiga color channel. Beri `seed` untuk gambar yang sama setiap kali, atau
 `None` agar acak.
 
 ## Dataset buatan sendiri

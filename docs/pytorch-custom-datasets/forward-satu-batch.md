@@ -69,7 +69,7 @@ nn.Linear(in_features=hidden_units * 13 * 13,
           out_features=output_shape)
 ```
 
-Bentuk keluaran blok 1 sekarang `30 × 30 × 10` (dalam urutan PyTorch kanal pertama, `[10, 30, 30]`), sama dengan CNN Explainer, begitu juga blok 2. Kita sudah
+Bentuk keluaran blok 1 sekarang `30 × 30 × 10` (dalam urutan PyTorch channel pertama, `[10, 30, 30]`), sama dengan CNN Explainer, begitu juga blok 2. Kita sudah
 mereplikasi modelnya dengan benar.
 
 !!! tip "Biarkan error memberi petunjuk"

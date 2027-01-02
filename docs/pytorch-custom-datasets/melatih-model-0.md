@@ -29,7 +29,7 @@ Kita latih lima epoch. Saat pertama melatih model, buat eksperimen tetap singkat
 
 ```python
 # Buat instance TinyVGG (model_0)
-model_0 = TinyVGG(input_shape=3,                     # jumlah kanal warna (RGB)
+model_0 = TinyVGG(input_shape=3,                     # jumlah color channel (RGB)
                   hidden_units=10,                   # sama seperti CNN Explainer
                   output_shape=len(train_data.classes)).to(device)
 

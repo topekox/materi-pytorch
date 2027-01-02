@@ -40,7 +40,7 @@ TypeError: Invalid shape (1, 28, 28) for image data
 ```
 
 Ini salah satu error paling umum di machine learning: **bentuk tensor tidak sesuai harapan**. Matplotlib mengharapkan
-gambar tanpa dimensi kanal (khusus grayscale, hanya tinggi dan lebar), atau dengan kanal warna di **akhir**. Sedangkan
+gambar tanpa dimensi channel (khusus grayscale, hanya tinggi dan lebar), atau dengan color channel di **akhir**. Sedangkan
 data kita color channels first. Untuk grayscale, kita buang dimensi tunggal itu dengan `squeeze()`:
 
 ```python
@@ -157,6 +157,6 @@ plt.show()
 
 ## Ringkasan
 
-- Gambar `[1, 28, 28]` perlu `squeeze()` agar bisa ditampilkan Matplotlib, karena Matplotlib mengharapkan tanpa kanal atau kanal di akhir.
+- Gambar `[1, 28, 28]` perlu `squeeze()` agar bisa ditampilkan Matplotlib, karena Matplotlib mengharapkan tanpa channel atau channel di akhir.
 - `cmap="gray"` menampilkan grayscale.
 - Melihat sampel acak membantu memahami data, termasuk kelas yang mirip dan membingungkan.

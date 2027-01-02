@@ -45,7 +45,7 @@ Shape after going through conv_layer(): torch.Size([1, 10, 64, 64])
 Shape after going through conv_layer() and max_pool_layer(): torch.Size([1, 10, 32, 32])
 ```
 
-- Layer konvolusi mengubah 3 kanal menjadi 10 (`out_channels=10`). Karena `padding=1`, tinggi dan lebar tetap 64 × 64.
+- Layer konvolusi mengubah 3 channel menjadi 10 (`out_channels=10`). Karena `padding=1`, tinggi dan lebar tetap 64 × 64.
   (Tanpa padding, hasilnya 62 × 62.) Isi angkanya acak, tetapi bentuknya yang penting.
 - `nn.MaxPool2d` **tidak punya parameter** yang dipelajari. Ia hanya mengambil nilai maksimum dari tiap jendela 2 × 2, sehingga tinggi dan
   lebar menjadi setengahnya: 64 → 32.
@@ -59,7 +59,7 @@ Agar lebih terlihat, kita coba dengan tensor yang sangat kecil.
 ```python
 torch.manual_seed(42)
 
-# Tensor acak empat dimensi: [batch, kanal, tinggi, lebar]
+# Tensor acak empat dimensi: [batch, channel, tinggi, lebar]
 random_tensor = torch.randn(size=(1, 1, 2, 2))
 
 max_pool_layer = nn.MaxPool2d(kernel_size=2)
@@ -107,7 +107,7 @@ from torch import nn
 
 torch.manual_seed(42)
 
-# Satu batch gambar acak: [batch, kanal warna, tinggi, lebar] (color channels first)
+# Satu batch gambar acak: [batch, color channel, tinggi, lebar] (color channels first)
 images = torch.randn(size=(32, 3, 64, 64))
 test_image = images[0]
 
@@ -137,7 +137,7 @@ print(f"Shape after going through conv_layer() and max_pool_layer(): {test_image
 
 torch.manual_seed(42)
 
-# Tensor acak empat dimensi: [batch, kanal, tinggi, lebar]
+# Tensor acak empat dimensi: [batch, channel, tinggi, lebar]
 random_tensor = torch.randn(size=(1, 1, 2, 2))
 
 max_pool_layer = nn.MaxPool2d(kernel_size=2)

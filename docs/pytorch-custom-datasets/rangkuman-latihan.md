@@ -15,7 +15,7 @@ Apa pun datanya (gambar, teks, audio), pastikan:
 
 1. **Tipe data** benar. Pada kasus kita `torch.float32`.
 2. **Device** sama dengan model. Gambar kustom dipindah ke GPU tempat model berada.
-3. **Bentuk** benar. Kita menambah dimensi batch dan menyusun ulang jika perlu. Untuk gambar kita memakai urutan batch, kanal, tinggi, lebar. Bentuk yang tepat bergantung pada masalahmu,
+3. **Bentuk** benar. Kita menambah dimensi batch dan menyusun ulang jika perlu. Untuk gambar kita memakai urutan batch, channel, tinggi, lebar. Bentuk yang tepat bergantung pada masalahmu,
    device bergantung pada perangkat yang kamu pakai, dan tipe data bergantung pada yang kamu pakai (`float32` atau lainnya).
 
 Tiga kesalahan ini (tipe data, bentuk, device) akan menyertaimu terus.

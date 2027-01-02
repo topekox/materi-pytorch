@@ -59,7 +59,7 @@ torch.Size([3, 224, 224])
 6
 ```
 
-Bentuknya `[kanal warna, tinggi, lebar]`. Label `6` berarti **frog** (hitungan kelas mulai dari 0).
+Bentuknya `[color channel, tinggi, lebar]`. Label `6` berarti **frog** (hitungan kelas mulai dari 0).
 
 ## Latihan
 

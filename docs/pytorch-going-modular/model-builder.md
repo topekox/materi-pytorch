@@ -30,7 +30,7 @@ class TinyVGG(nn.Module):
     Mereplikasi arsitektur TinyVGG dari situs CNN Explainer di PyTorch.
 
     Args:
-      input_shape: Jumlah kanal input.
+      input_shape: Jumlah channel input.
       hidden_units: Jumlah hidden unit di antara layer.
       output_shape: Jumlah unit output.
     """

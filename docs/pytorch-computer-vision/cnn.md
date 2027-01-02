@@ -23,7 +23,7 @@ nanti kita sesuaikan dengan masalah kita.
 
 | Layer | Fungsi |
 | --- | --- |
-| **Input layer** | Menerima input. Perlu ditentukan jumlah kanal (`in_channels`) dan bentuk inputnya, karena bentuk input dan output harus selaras dengan masalah dan model |
+| **Input layer** | Menerima input. Perlu ditentukan jumlah channel (`in_channels`) dan bentuk inputnya, karena bentuk input dan output harus selaras dengan masalah dan model |
 | **Convolutional layer** | Menjalankan operasi matematika berupa *jendela yang bergeser* (konvolusi) di atas gambar atau tensor untuk menemukan pola |
 | **Aktivasi non-linear** | Diperlukan karena data biasanya tidak hanya berupa garis lurus. Kita butuh garis lurus dan tidak lurus untuk menggambar pola |
 | **Pooling layer** | Meringkas hasil dari layer sebelumnya |
@@ -47,7 +47,7 @@ Jumlah feature map, pola di dalamnya, dan panjang batang output pada gambar hany
 ## Apa yang terjadi di convolutional layer?
 
 Seperti layer lain di jaringan saraf, layer ini melakukan operasi pada data masukan. Menurut dokumentasi `nn.Conv2d`,
-output layer sama dengan **bias** ditambah jumlah dari **bobot** (*weight*) yang dikalikan input di setiap kanal.
+output layer sama dengan **bias** ditambah jumlah dari **bobot** (*weight*) yang dikalikan input di setiap channel.
 Jadi, di sini kita juga bertemu dengan bias (vektor) dan bobot (matriks), seperti pada layer linear. Detail
 matematisnya bisa kamu dalami sendiri. Yang perlu diketahui sekarang: kita akan memakai kode dari `torch.nn` dan
 menyesuaikan hyperparameter-nya dengan masalah kita. Operasinya akan terlihat jelas saat kita menulis kodenya.
@@ -407,7 +407,7 @@ from torch import nn
 
 torch.manual_seed(42)
 
-# Satu gambar acak: [batch, kanal warna, tinggi, lebar]
+# Satu gambar acak: [batch, color channel, tinggi, lebar]
 image = torch.rand(size=(1, 3, 32, 32))
 
 conv_layer = nn.Conv2d(in_channels=3, out_channels=10, kernel_size=3)  # 10 filter

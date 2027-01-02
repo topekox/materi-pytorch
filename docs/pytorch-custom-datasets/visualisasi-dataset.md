@@ -41,7 +41,7 @@ class_names[label]   # 'pizza'
 
 ## Memplot
 
-Matplotlib menginginkan kanal warna di akhir, jadi kita susun ulang dimensinya dengan `permute`:
+Matplotlib menginginkan color channel di akhir, jadi kita susun ulang dimensinya dengan `permute`:
 
 ```python
 # Ubah urutan dimensi: [C, H, W] -> [H, W, C]
@@ -63,7 +63,7 @@ Original shape: torch.Size([3, 64, 64]) -> [color_channels, height, width]
 Image permute shape: torch.Size([64, 64, 3]) -> [height, width, color_channels]
 ```
 
-`permute(1, 2, 0)` memindahkan dimensi kanal (dimensi 0) ke akhir dan menggeser dua dimensi lainnya ke depan. Mencetak perubahan bentuk membantu kita memahami
+`permute(1, 2, 0)` memindahkan dimensi channel (dimensi 0) ke akhir dan menggeser dua dimensi lainnya ke depan. Mencetak perubahan bentuk membantu kita memahami
 apa yang terjadi, dan mengetahui bentuk data tetap penting walau datamu bukan gambar (misalnya teks).
 
 Gambar pizza itu tampak sangat berpiksel karena ukurannya diturunkan dari sekitar 512 × 512 menjadi 64 × 64.

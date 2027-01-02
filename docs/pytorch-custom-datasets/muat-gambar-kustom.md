@@ -12,7 +12,7 @@ Gambar kustom harus berformat sama dengan data yang dipakai melatih model:
 
 - berbentuk tensor,
 - bertipe data `torch.float32`,
-- berukuran 64 × 64 (dengan 3 kanal warna),
+- berukuran 64 × 64 (dengan 3 color channel),
 - berada di device yang sama dengan model.
 
 ## Pustaka pemuat bergantung domain
@@ -34,7 +34,7 @@ custom_image_uint8
 
 Jika `custom_image_path` dikirim sebagai `PosixPath`, muncul error karena fungsi mengharapkan string. Ubah dengan `str(...)`.
 
-Kita bisa menampilkannya dengan Matplotlib. Karena format PyTorch adalah kanal pertama, gunakan `permute`:
+Kita bisa menampilkannya dengan Matplotlib. Karena format PyTorch adalah channel pertama, gunakan `permute`:
 
 ```python
 plt.imshow(custom_image_uint8.permute(1, 2, 0));
@@ -61,6 +61,6 @@ Cobalah mengubah ukuran tensor ke 64 × 64 dengan transform `torchvision`, dan m
 
 ## Ringkasan
 
-- `torchvision.io.read_image(str(path))` membaca gambar menjadi tensor `uint8` berformat `[kanal, tinggi, lebar]`.
+- `torchvision.io.read_image(str(path))` membaca gambar menjadi tensor `uint8` berformat `[channel, tinggi, lebar]`.
 - Gambar kustom harus sama dengan data latih: `float32`, ukuran 64 × 64, dan device yang sama.
 - Periksa selalu `shape`, `dtype`, dan device sebelum memprediksi.

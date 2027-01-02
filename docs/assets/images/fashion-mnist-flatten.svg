@@ -12,7 +12,7 @@
 <text x="318" y="300" text-anchor="start" font-size="13" font-weight="700" fill="#ea580c">baris 20</text>
 <rect x="30" y="360" width="280" height="10" fill="none" stroke="#9333ea" stroke-width="2.5"/>
 <text x="318" y="370" text-anchor="start" font-size="13" font-weight="700" fill="#9333ea">baris 27</text>
-<text x="170" y="394" text-anchor="middle" font-size="13" font-weight="400" fill="#334155">28 baris × 28 kolom, 1 kanal warna</text>
+<text x="170" y="394" text-anchor="middle" font-size="13" font-weight="400" fill="#334155">28 baris × 28 kolom, 1 color channel</text>
 <line x1="384" y1="230" x2="452" y2="230" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
 <text x="780" y="74" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">2. Ambil baris satu per satu, dari atas ke bawah</text>
 <text x="470" y="112" text-anchor="start" font-size="14" font-weight="700" fill="#2563eb">baris 0</text>

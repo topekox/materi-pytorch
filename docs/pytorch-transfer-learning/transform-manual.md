@@ -22,11 +22,11 @@ Ada dua cara (di `torchvision` 0.13 ke atas):
 
 Dokumentasi `torchvision.models` menyatakan bahwa semua model pre-trained mengharapkan gambar input yang dinormalisasi dengan cara yang sama:
 
-- mini-batch gambar RGB tiga kanal dengan bentuk `(3, H, W)`, dengan `H` dan `W` minimal 224;
+- mini-batch gambar RGB tiga channel dengan bentuk `(3, H, W)`, dengan `H` dan `W` minimal 224;
 - nilai piksel berada pada rentang 0 sampai 1 (dengan `ToTensor`);
 - dinormalisasi dengan `mean = [0.485, 0.456, 0.406]` dan `std = [0.229, 0.224, 0.225]`.
 
-Nilai `mean` dan `std` itu dihitung dari dataset ImageNet (satu nilai per kanal merah, hijau, biru). Dengan menormalisasi gambar kita seperti itu, distribusi datanya sama dengan data
+Nilai `mean` dan `std` itu dihitung dari dataset ImageNet (satu nilai per channel merah, hijau, biru). Dengan menormalisasi gambar kita seperti itu, distribusi datanya sama dengan data
 tempat model dilatih. Prinsip ini berlaku untuk masalah apa pun (gambar, teks, atau audio): data masukan harus diformat sama dengan data latih model pre-trained.
 
 (Dokumentasi versi lama menuliskan ketentuan ini secara eksplisit; dokumentasi versi baru mengarahkan ke cara otomatis. Kamu akan menemui kedua versi pada kode di internet.)

@@ -42,7 +42,7 @@ for i, sample in enumerate(test_samples):
 
 - Grafik 3 × 3 cocok untuk sembilan sampel. Jumlahnya bebas diubah.
 - `i + 1` dipakai sebagai indeks subplot karena indeks tidak boleh dimulai dari nol.
-- `squeeze()` menghapus dimensi kanal agar bisa diplot.
+- `squeeze()` menghapus dimensi channel agar bisa diplot.
 - Label teks didapat dengan mengindeks `class_names` memakai label angka, supaya mudah dibaca manusia.
 - Judul berwarna **hijau** untuk prediksi benar dan **merah** untuk yang salah. Sebagai tambahan, kamu juga bisa menampilkan probabilitas prediksi
   di judul.
@@ -180,7 +180,7 @@ class FashionMNISTModelV2(nn.Module):
         return x
 
 torch.manual_seed(42)
-model_2 = FashionMNISTModelV2(input_shape=1,     # jumlah kanal warna gambar kita (grayscale = 1)
+model_2 = FashionMNISTModelV2(input_shape=1,     # jumlah color channel gambar kita (grayscale = 1)
                               hidden_units=10,   # sama seperti TinyVGG
                               output_shape=len(class_names)).to(device)
 

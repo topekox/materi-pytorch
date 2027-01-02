@@ -61,7 +61,7 @@ sumbu:
 transformed_image = transform(f).permute(1, 2, 0)
 ```
 
-Dimensi 1 (tinggi) pindah ke posisi 0, dimensi 2 (lebar) ke posisi 1, dan dimensi 0 (kanal) ke posisi terakhir: dari `C, H, W` menjadi `H, W, C`.
+Dimensi 1 (tinggi) pindah ke posisi 0, dimensi 2 (lebar) ke posisi 1, dan dimensi 0 (channel) ke posisi terakhir: dari `C, H, W` menjadi `H, W, C`.
 Datanya persis sama, hanya urutan dimensinya yang berubah.
 
 ## Hasilnya

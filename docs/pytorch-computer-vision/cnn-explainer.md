@@ -25,11 +25,11 @@ pooling, lalu keluar lewat output layer linear yang menghasilkan satu nilai per 
 karena kombinasinya sangat beragam, dan riset tentang cara terbaik menyusunnya terus bermunculan. Yang lebih penting adalah
 prinsipnya: bagaimana mengubah input menjadi output ideal.
 
-![Foto pizza dipecah menjadi kanal merah, hijau, biru, lewat konvolusi, ReLU, dan pooling, lalu output pizza, steak, atau sushi](../assets/images/cnn-alur-pizza.svg)
+![Foto pizza dipecah menjadi channel merah, hijau, biru, lewat konvolusi, ReLU, dan pooling, lalu output pizza, steak, atau sushi](../assets/images/cnn-alur-pizza.svg)
 
 Baca dari kiri ke kanan:
 
-1. **Gambar masukan** diubah menjadi **tensor** dengan tiga kanal: merah, hijau, dan biru.
+1. **Gambar masukan** diubah menjadi **tensor** dengan tiga channel: merah, hijau, dan biru.
 2. Tensor melewati **konvolusi** (mencari pola), **ReLU** (aktivasi non-linear), dan **pooling** (memampatkan). Kotak putus-putus
    menandai bagian yang bisa diulang dan disusun dengan banyak cara.
 3. **Output layer linear** menghasilkan satu nilai per kelas. Nilai tertinggi menjadi prediksinya, di sini pizza.
@@ -55,8 +55,8 @@ ReLU, konvolusi, ReLU, max pool, dan seterusnya. Arsitektur ini berjalan langsun
 
 Cara membaca gambarnya:
 
-- **Gambar** masuk sebagai 3 kanal berukuran 64 × 64.
-- **Conv** menghasilkan 10 kanal, satu untuk tiap hidden unit. Pada gambar hanya digambar lima lembar agar tidak penuh.
+- **Gambar** masuk sebagai 3 channel berukuran 64 × 64.
+- **Conv** menghasilkan 10 channel, satu untuk tiap hidden unit. Pada gambar hanya digambar lima lembar agar tidak penuh.
 - **ReLU** tidak mengubah ukuran, hanya mengubah nilai negatif menjadi 0.
 - **Max pool** membagi dua tinggi dan lebarnya.
 - **Flatten** menyambung semua angka menjadi satu vektor: 10 × 13 × 13 = 1.690 nilai, lalu **Linear** mengubahnya menjadi 10 nilai,
@@ -69,7 +69,7 @@ Cara membaca gambarnya:
 
 Beberapa hal yang bisa kamu lihat:
 
-- Gambar dipecah menjadi tiga kanal warna (merah, hijau, biru), lalu melewati tiap layer.
+- Gambar dipecah menjadi tiga color channel (merah, hijau, biru), lalu melewati tiap layer.
 - Output punya **sepuluh kelas**. Jika kelasnya 100, angka itu diubah menjadi 100, sedangkan bagian lainnya relatif sama. Kelas
   dengan nilai output tertinggi adalah prediksi (untuk gambar pizza, kelas pizza; untuk espresso, kelas espresso).
 - Klik pada layer konvolusi: ada input gambar berukuran 64 × 64 × 3 (di situs itu **color channels last**), serta sebuah
@@ -132,7 +132,7 @@ Buka dua penjelasan berikut. Mulailah dari yang pertama.
 
     Dua hal ini mudah tertukar:
 
-    | | Kanal warna (merah, hijau, biru) | Hasil konvolusi (*feature map*) |
+    | | Color channel (merah, hijau, biru) | Hasil konvolusi (*feature map*) |
     | --- | --- | --- |
     | Asalnya | sudah ada di gambar sejak awal | dihitung oleh layer konvolusi |
     | Isinya | seberapa merah, hijau, atau biru tiap piksel | seberapa kuat sebuah pola muncul di tiap posisi |
@@ -140,13 +140,13 @@ Buka dua penjelasan berikut. Mulailah dari yang pertama.
 
     Contohnya pada foto pizza:
 
-    1. Foto masuk sebagai 3 kanal: merah, hijau, biru. Ini belum konvolusi, memang begitu cara komputer menyimpan gambar.
-    2. Filter pertama mungkin peka terhadap **garis tegak**. Filter itu membaca ketiga kanal sekaligus, lalu menghasilkan satu
+    1. Foto masuk sebagai 3 channel: merah, hijau, biru. Ini belum konvolusi, memang begitu cara komputer menyimpan gambar.
+    2. Filter pertama mungkin peka terhadap **garis tegak**. Filter itu membaca ketiga channel sekaligus, lalu menghasilkan satu
        peta: angka besar di tempat yang ada garis tegaknya, angka kecil di tempat lain.
     3. Filter kedua mungkin peka terhadap **garis miring**, dan menghasilkan peta lain.
     4. Dengan 10 filter, hasilnya 10 peta pola, **bukan** 10 versi warna.
 
-    Jadi, `3 × 64 × 64` menjadi `10 × 62 × 62` berarti dari **3 kanal warna** menjadi **10 peta pola**.
+    Jadi, `3 × 64 × 64` menjadi `10 × 62 × 62` berarti dari **3 color channel** menjadi **10 peta pola**.
 
     Kebingungan ini wajar, karena PyTorch menyebut keduanya *channel*, dan feature map sering ditampilkan berwarna-warni. Warna
     itu hanya pewarnaan dari Matplotlib atau situsnya supaya angkanya mudah dilihat.
@@ -154,18 +154,18 @@ Buka dua penjelasan berikut. Mulailah dari yang pertama.
     Ibaratnya, konvolusi seperti memeriksa foto dengan 10 kaca pembesar: yang satu khusus mencari garis tegak, yang lain mencari
     lengkungan, dan seterusnya. Bedanya, model menentukan sendiri apa yang dicari tiap kaca pembesar saat training.
 
-### Satu hidden unit, tiga kanal
+### Satu hidden unit, tiga channel
 
-Kernel yang bergeser di atas gambar berwarna sebenarnya terdiri dari tiga lembar, satu untuk tiap kanal:
+Kernel yang bergeser di atas gambar berwarna sebenarnya terdiri dari tiga lembar, satu untuk tiap channel:
 
-![Tiga kanal warna dikalikan tiga kernel, dijumlahkan bersama bias, menjadi satu angka di feature map](../assets/images/cnn-tiga-kanal.svg)
+![Tiga color channel dikalikan tiga kernel, dijumlahkan bersama bias, menjadi satu angka di feature map](../assets/images/cnn-tiga-kanal.svg)
 
-1. Tiap kanal dikalikan dengan kernelnya sendiri, lalu dijumlahkan: merah 6, hijau 6, biru −2.
+1. Tiap channel dikalikan dengan kernelnya sendiri, lalu dijumlahkan: merah 6, hijau 6, biru −2.
 2. Ketiganya dijumlahkan dan ditambah bias: 6 + 6 − 2 + 1 = **11**.
 3. Angka 11 mengisi **satu** posisi pada *feature map*. Kernel lalu bergeser untuk mengisi posisi berikutnya.
 
 Hasil satu hidden unit adalah satu feature map. Dengan sepuluh hidden unit, keluarannya sepuluh feature map, sehingga bentuknya
-berubah dari 3 kanal menjadi 10 kanal.
+berubah dari 3 channel menjadi 10 channel.
 
 Kita akan mereplikasi arsitektur ini dengan kode PyTorch. Jika ingin intuisi dan matematika di baliknya, situs itu dan
 sumber-sumber lain adalah bacaan tambahan yang baik.
@@ -255,7 +255,7 @@ class FashionMNISTModelV2(nn.Module):
         return x
 
 torch.manual_seed(42)
-model_2 = FashionMNISTModelV2(input_shape=1,     # jumlah kanal warna gambar kita (grayscale = 1)
+model_2 = FashionMNISTModelV2(input_shape=1,     # jumlah color channel gambar kita (grayscale = 1)
                               hidden_units=10,   # sama seperti TinyVGG
                               output_shape=len(class_names)).to(device)
 

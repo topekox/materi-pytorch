@@ -12,11 +12,11 @@
 ## Contoh multiclass: foto makanan
 
 Bayangkan kita ingin mengenali foto makanan. Kita mulai dengan banyak gambar yang punya tinggi dan lebar tertentu,
-misalnya 24 × 24, dan **tiga kanal warna**. Tiga karena setiap piksel punya nilai untuk **merah, hijau, dan biru**
+misalnya 24 × 24, dan **tiga color channel**. Tiga karena setiap piksel punya nilai untuk **merah, hijau, dan biru**
 (RGB). Piksel yang agak oranye, misalnya, punya nilai merah lebih tinggi dan biru serta hijau lebih rendah.
 
 Seperti semua data di machine learning, gambar harus **diwakili dengan angka**. Format yang lazim adalah tensor dengan
-nilai untuk tinggi, lebar, dan kanal warna. Tensor ini menjadi input algoritma machine learning. Untuk banyak masalah
+nilai untuk tinggi, lebar, dan color channel. Tensor ini menjadi input algoritma machine learning. Untuk banyak masalah
 computer vision populer, algoritmanya sudah tersedia; kalau belum, kita bisa membangunnya.
 
 Outputnya dibentuk sesuai masalah. Pada contoh ini ada **tiga output**, satu per kelas: probabilitas prediksi untuk sushi,
@@ -40,7 +40,7 @@ untuk gambar, tetapi di sini kita fokus pada CNN.
 ## Bentuk input dan output
 
 Salah satu masalah utama di machine learning adalah memastikan bentuk tensor input dan output saling cocok. Untuk gambar
-steak tadi, dimensinya bisa berupa **batch size, tinggi, lebar, kanal warna**.
+steak tadi, dimensinya bisa berupa **batch size, tinggi, lebar, color channel**.
 
 **Batch** adalah sekelompok sampel (di sini gambar) yang diproses model sekaligus, dan **batch size** adalah jumlah
 gambar dalam satu kelompok itu. Data dipecah menjadi batch karena memuat seluruh dataset sekaligus bisa tidak muat di
@@ -51,10 +51,10 @@ memori, dan model juga lebih sering diperbarui selama training. Contohnya, 60.00
   tergantung perangkat keras dan model. Sering juga ditulis `None` karena nilainya fleksibel.
 - **Tinggi dan lebar**: bisa diubah juga, misalnya 512 × 512. Makin besar, makin banyak angka yang mewakili gambar,
   sehingga komputasinya makin berat. **224 × 224** adalah titik awal yang umum.
-- **Kanal warna**: 3 untuk gambar berwarna.
+- **Color channel**: 3 untuk gambar berwarna.
 - **Output**: sesuai jumlah kelas (3 pada contoh ini).
 
-Contoh lain adalah gambar **grayscale** (hitam-putih, 1 kanal) berukuran kecil, 28 × 28, untuk barang busana. Polanya
+Contoh lain adalah gambar **grayscale** (hitam-putih, 1 channel) berukuran kecil, 28 × 28, untuk barang busana. Polanya
 sama: representasikan dengan angka, lewatkan ke model, lalu model mengeluarkan jenis pakaian, misalnya kaus. Pada bab ini
 kita akan memakai dataset dengan **sepuluh jenis pakaian**, gambarnya berupa grayscale sehingga detailnya sedikit, dan
 modelnya diharapkan mengenali apakah itu sepatu bot, kemeja, celana, gaun, dan seterusnya.
@@ -65,20 +65,20 @@ Dua cara menyusun dimensi:
 
 | Urutan | Bentuk | Nama |
 | --- | --- | --- |
-| Color channels **last** | `[batch, tinggi, lebar, kanal]` | NHWC |
-| Color channels **first** | `[batch, kanal, tinggi, lebar]` | NCHW |
+| Color channels **last** | `[batch, tinggi, lebar, channel]` | NHWC |
+| Color channels **first** | `[batch, channel, tinggi, lebar]` | NCHW |
 
 **NCHW** dan **NHWC** adalah singkatan yang menyatakan urutan dimensi tensor gambar. Setiap huruf mewakili satu dimensi:
 
 | Huruf | Kepanjangan | Arti | Contoh |
 | --- | --- | --- | --- |
 | N | *number of samples* | jumlah gambar dalam satu batch (batch size) | 32 |
-| C | *channels* | jumlah kanal warna: 3 untuk RGB, 1 untuk grayscale | 3 |
+| C | *channels* | jumlah color channel: 3 untuk RGB, 1 untuk grayscale | 3 |
 | H | *height* | tinggi gambar dalam piksel | 224 |
 | W | *width* | lebar gambar dalam piksel | 224 |
 
 Jadi, 32 gambar berwarna berukuran 224 × 224 berbentuk `[32, 3, 224, 224]` dalam format NCHW, dan
-`[32, 224, 224, 3]` dalam format NHWC. Yang berbeda hanya posisi dimensi kanal (C): sebelum tinggi dan lebar, atau
+`[32, 224, 224, 3]` dalam format NHWC. Yang berbeda hanya posisi dimensi channel (C): sebelum tinggi dan lebar, atau
 sesudahnya.
 
 Mengapa dua bentuk? Karena kamu akan bertemu banyak representasi data, terutama gambar. Banyak pustaka memakai
@@ -116,7 +116,7 @@ import torch
 images_nchw = torch.rand(size=(32, 1, 28, 28))
 print(f"NCHW: {images_nchw.shape}")
 
-# Pindahkan kanal warna ke akhir (NHWC): datanya sama, hanya urutannya berbeda
+# Pindahkan color channel ke akhir (NHWC): datanya sama, hanya urutannya berbeda
 images_nhwc = images_nchw.permute(0, 2, 3, 1)
 print(f"NHWC: {images_nhwc.shape}")
 
@@ -133,7 +133,7 @@ Kembali ke NCHW: torch.Size([32, 1, 28, 28])
 
 ## Ringkasan
 
-- Gambar diwakili tensor: batch, kanal warna, tinggi, dan lebar. Bawaan PyTorch: color channels first (NCHW).
+- Gambar diwakili tensor: batch, color channel, tinggi, dan lebar. Bawaan PyTorch: color channels first (NCHW).
 - Bentuk output sama dengan jumlah kelas.
 - Pola umum: representasikan data dengan angka, pilih model (biasanya CNN), bentuk output sesuai masalah.
 - Urutan dimensi yang salah menyebabkan error; datanya sama, hanya urutannya berbeda.

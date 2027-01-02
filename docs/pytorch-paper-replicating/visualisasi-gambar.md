@@ -28,7 +28,7 @@ Dibaca dari dalam ke luar:
 - `next(...)` mengambil isi berikutnya, yaitu **satu batch** berisi gambar dan label.
 - `[0]` mengambil item pertama dari batch.
 
-Bentuk gambar `[3, 224, 224]` berarti **3 kanal warna** (merah, hijau, biru), tinggi 224, lebar 224. Bentuk label `torch.Size([])` artinya **skalar**: hanya satu angka penanda kelas.
+Bentuk gambar `[3, 224, 224]` berarti **3 color channel** (merah, hijau, biru), tinggi 224, lebar 224. Bentuk label `torch.Size([])` artinya **skalar**: hanya satu angka penanda kelas.
 
 ## Menampilkan gambar
 
@@ -38,8 +38,8 @@ plt.title(class_names[label])
 plt.axis(False);
 ```
 
-- PyTorch menaruh kanal warna di **depan**: `[C, H, W]`.
-- Matplotlib meminta kanal warna di **belakang**: `[H, W, C]`.
+- PyTorch menaruh color channel di **depan**: `[C, H, W]`.
+- Matplotlib meminta color channel di **belakang**: `[H, W, C]`.
 - `permute(1, 2, 0)` menyusun ulang: dimensi ke-1 (tinggi) jadi yang pertama, lalu ke-2 (lebar), lalu ke-0 (warna). Isi datanya tidak berubah, hanya urutan dimensinya.
 - `class_names[label]` menerjemahkan angka label menjadi nama kelas.
 - `plt.axis(False)` menyembunyikan sumbu agar tampilan bersih.

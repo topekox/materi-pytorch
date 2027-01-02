@@ -53,7 +53,7 @@ def pred_and_plot_image(model: torch.nn.Module,
     target_image_pred_label = torch.argmax(target_image_pred_probs, dim=1)
 
     # 7. Plot gambar dengan prediksi dan probabilitasnya
-    plt.imshow(target_image.squeeze().permute(1, 2, 0))   # buang dimensi batch, kanal ke belakang
+    plt.imshow(target_image.squeeze().permute(1, 2, 0))   # buang dimensi batch, channel ke belakang
     if class_names:
         title = f"Pred: {class_names[target_image_pred_label.cpu()]} | Prob: {target_image_pred_probs.max().cpu():.3f}"
     else:

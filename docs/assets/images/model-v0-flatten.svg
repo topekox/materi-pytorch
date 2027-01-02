@@ -3,7 +3,7 @@
 <text x="550" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Peran nn.Flatten() di dalam FashionMNISTModelV0</text>
 <rect x="272" y="54" width="272" height="536" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
 <text x="140" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">Gambar</text>
-<text x="140" y="102" text-anchor="middle" font-size="13" font-weight="400" fill="#334155">1 kanal, 28 × 28 piksel</text>
+<text x="140" y="102" text-anchor="middle" font-size="13" font-weight="400" fill="#334155">1 channel, 28 × 28 piksel</text>
 <text x="408" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="#9a3412">nn.Flatten()</text>
 <text x="408" y="102" text-anchor="middle" font-size="13" font-weight="400" fill="#334155">28 baris disambung jadi 784 nilai</text>
 <text x="690" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">nn.Linear(784, 10)</text>

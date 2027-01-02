@@ -513,7 +513,7 @@
 <circle cx="278" cy="418" r="11" fill="#0f766e" stroke="#ffffff" stroke-width="2"/>
 <circle cx="278" cy="454" r="11" fill="#0f766e" stroke="#ffffff" stroke-width="2"/>
 <text x="278" y="500" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">ReLU</text>
-<text x="278" y="520" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">per kanal</text>
+<text x="278" y="520" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">per channel</text>
 <text x="278" y="538" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">28 × 28</text>
 <circle cx="360" cy="130" r="11" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
 <circle cx="360" cy="166" r="11" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
@@ -539,7 +539,7 @@
 <circle cx="442" cy="418" r="11" fill="#0f766e" stroke="#ffffff" stroke-width="2"/>
 <circle cx="442" cy="454" r="11" fill="#0f766e" stroke="#ffffff" stroke-width="2"/>
 <text x="442" y="500" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">ReLU</text>
-<text x="442" y="520" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">per kanal</text>
+<text x="442" y="520" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">per channel</text>
 <text x="442" y="538" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">28 × 28</text>
 <circle cx="524" cy="130" r="11" fill="#b45309" stroke="#ffffff" stroke-width="2"/>
 <circle cx="524" cy="166" r="11" fill="#b45309" stroke="#ffffff" stroke-width="2"/>
@@ -552,7 +552,7 @@
 <circle cx="524" cy="418" r="11" fill="#b45309" stroke="#ffffff" stroke-width="2"/>
 <circle cx="524" cy="454" r="11" fill="#b45309" stroke="#ffffff" stroke-width="2"/>
 <text x="524" y="500" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">MaxPool2d</text>
-<text x="524" y="520" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">per kanal</text>
+<text x="524" y="520" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">per channel</text>
 <text x="524" y="538" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">14 × 14</text>
 <circle cx="620" cy="130" r="11" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
 <circle cx="620" cy="166" r="11" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
@@ -578,7 +578,7 @@
 <circle cx="702" cy="418" r="11" fill="#0f766e" stroke="#ffffff" stroke-width="2"/>
 <circle cx="702" cy="454" r="11" fill="#0f766e" stroke="#ffffff" stroke-width="2"/>
 <text x="702" y="500" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">ReLU</text>
-<text x="702" y="520" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">per kanal</text>
+<text x="702" y="520" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">per channel</text>
 <text x="702" y="538" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">14 × 14</text>
 <circle cx="784" cy="130" r="11" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
 <circle cx="784" cy="166" r="11" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
@@ -604,7 +604,7 @@
 <circle cx="866" cy="418" r="11" fill="#0f766e" stroke="#ffffff" stroke-width="2"/>
 <circle cx="866" cy="454" r="11" fill="#0f766e" stroke="#ffffff" stroke-width="2"/>
 <text x="866" y="500" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">ReLU</text>
-<text x="866" y="520" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">per kanal</text>
+<text x="866" y="520" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">per channel</text>
 <text x="866" y="538" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">14 × 14</text>
 <circle cx="948" cy="130" r="11" fill="#b45309" stroke="#ffffff" stroke-width="2"/>
 <circle cx="948" cy="166" r="11" fill="#b45309" stroke="#ffffff" stroke-width="2"/>
@@ -617,7 +617,7 @@
 <circle cx="948" cy="418" r="11" fill="#b45309" stroke="#ffffff" stroke-width="2"/>
 <circle cx="948" cy="454" r="11" fill="#b45309" stroke="#ffffff" stroke-width="2"/>
 <text x="948" y="500" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">MaxPool2d</text>
-<text x="948" y="520" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">per kanal</text>
+<text x="948" y="520" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">per channel</text>
 <text x="948" y="538" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">7 × 7</text>
 <rect x="1026" y="118" width="28" height="24" rx="8" fill="#6d28d9" stroke="none" stroke-width="1.5"/>
 <text x="1040" y="134.2" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">49</text>
@@ -660,14 +660,14 @@
 <circle cx="1122" cy="454" r="11" fill="#b45309" stroke="#ffffff" stroke-width="2"/>
 <text x="1139" y="459" text-anchor="start" font-size="13" font-weight="400" fill="#0f172a">Ankle boot</text>
 <text x="68" y="500" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Gambar</text>
-<text x="68" y="520" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">1 kanal</text>
+<text x="68" y="520" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">1 channel</text>
 <text x="68" y="538" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">28 × 28</text>
 <text x="1040" y="500" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Flatten</text>
 <text x="1040" y="520" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">10 × 49</text>
 <text x="1040" y="538" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">= 490</text>
 <text x="1122" y="500" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Linear</text>
 <text x="1122" y="520" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">10 neuron</text>
-<text x="620" y="578" text-anchor="middle" font-size="14" font-weight="400" fill="#475569">Di kedua blok, satu lingkaran = satu kanal (feature map), bukan satu angka. Garis merah muda: satu neuron membaca semua keluaran layer sebelumnya.</text>
-<text x="620" y="602" text-anchor="middle" font-size="14" font-weight="400" fill="#475569">Conv2d dan Linear menghubungkan semua kanal. ReLU, MaxPool2d, dan Flatten mengolah tiap kanal sendiri-sendiri (garis lurus).</text>
+<text x="620" y="578" text-anchor="middle" font-size="14" font-weight="400" fill="#475569">Di kedua blok, satu lingkaran = satu channel (feature map), bukan satu angka. Garis merah muda: satu neuron membaca semua keluaran layer sebelumnya.</text>
+<text x="620" y="602" text-anchor="middle" font-size="14" font-weight="400" fill="#475569">Conv2d dan Linear menghubungkan semua channel. ReLU, MaxPool2d, dan Flatten mengolah tiap channel sendiri-sendiri (garis lurus).</text>
 <text x="620" y="626" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Setiap garis menuju Conv2d adalah satu kernel 3 × 3. Setiap garis menuju Linear adalah 49 bobot.</text>
 </svg>

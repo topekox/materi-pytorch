@@ -120,7 +120,7 @@ FashionMNISTModelV0(
 Cara baik memeriksa apakah bentuk model benar adalah *dummy forward pass*:
 
 ```python
-dummy_x = torch.rand([1, 1, 28, 28])  # satu batch, satu kanal, 28 x 28
+dummy_x = torch.rand([1, 1, 28, 28])  # satu batch, satu channel, 28 x 28
 model_0(dummy_x).shape
 ```
 
@@ -255,7 +255,7 @@ model_0 = FashionMNISTModelV0(
 
 model_0
 
-dummy_x = torch.rand([1, 1, 28, 28])  # satu batch, satu kanal, 28 x 28
+dummy_x = torch.rand([1, 1, 28, 28])  # satu batch, satu channel, 28 x 28
 model_0(dummy_x).shape
 
 model_0.state_dict()

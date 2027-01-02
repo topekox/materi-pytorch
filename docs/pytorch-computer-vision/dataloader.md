@@ -71,7 +71,7 @@ train_features_batch.shape, train_labels_batch.shape
 
 Satu batch berisi 32 sampel: `[batch size, color channels, tinggi, lebar]`, serta 32 label. Ini mirip dengan bentuk input dan
 output yang sudah kita bahas, hanya saja dalam bentuk color channels first. Jika gambarnya lebih besar, dimensi tinggi dan
-lebar yang berubah. Jika gambarnya berwarna, dimensi kanal yang berubah. Prinsipnya sama: data dipecah menjadi batch agar
+lebar yang berubah. Jika gambarnya berwarna, dimensi channel yang berubah. Prinsipnya sama: data dipecah menjadi batch agar
 bisa diteruskan ke model.
 
 ![DataLoader membagi FashionMNIST menjadi 1875 batch berisi 32 gambar beserta labelnya](../assets/images/fashion-mnist-batch.svg)

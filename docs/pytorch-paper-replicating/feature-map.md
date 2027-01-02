@@ -7,7 +7,7 @@
 
 ## Apa itu feature map?
 
-Tiap kanal keluaran konvolusi menghasilkan satu "gambar" kecil berisi angka, disebut **feature map**. Kita punya 768 buah berukuran 14 x 14. Bentuk tensornya
+Tiap channel keluaran konvolusi menghasilkan satu "gambar" kecil berisi angka, disebut **feature map**. Kita punya 768 buah berukuran 14 x 14. Bentuk tensornya
 `[batch, embedding_dim, tinggi_feature_map, lebar_feature_map]`.
 
 Menampilkan semuanya terlalu banyak, jadi kita pilih lima secara acak:

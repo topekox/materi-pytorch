@@ -61,7 +61,7 @@ Jika punya sepuluh kelas, `out_features` bernilai 10.
 from torchinfo import summary
 
 summary(model,
-        input_size=(32, 3, 224, 224),   # batch 32, 3 kanal warna, 224x224
+        input_size=(32, 3, 224, 224),   # batch 32, 3 color channel, 224x224
         verbose=0,
         col_names=["input_size", "output_size", "num_params", "trainable"],
         col_width=20,

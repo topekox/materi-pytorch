@@ -7,7 +7,7 @@
 - Mengenal operator fusion pada `forward`.
 
 Kita sudah pernah membuat model ini di bab Computer Vision, tetapi berlatih membangun model PyTorch dari nol itu bagus. Perbedaan utama dengan model sebelumnya: model di bab itu
-memakai gambar **hitam-putih** (satu kanal), sedangkan sekarang gambarnya **berwarna** (tiga kanal). Kita juga akan mengatur ulang bentuk `in_features` pada layer classifier.
+memakai gambar **hitam-putih** (satu channel), sedangkan sekarang gambarnya **berwarna** (tiga channel). Kita juga akan mengatur ulang bentuk `in_features` pada layer classifier.
 
 Praktik yang umum di machine learning: temukan model yang bekerja pada masalah serupa, lalu tiru dan coba pada masalahmu.
 
@@ -60,7 +60,7 @@ class TinyVGG(nn.Module):
 
 Penjelasan:
 
-- **Blok konvolusi 1**: `Conv2d`, `ReLU`, `Conv2d`, `ReLU`, `MaxPool2d`. `in_channels` pertama adalah `input_shape` (jumlah kanal warna gambar), `out_channels` adalah `hidden_units`.
+- **Blok konvolusi 1**: `Conv2d`, `ReLU`, `Conv2d`, `ReLU`, `MaxPool2d`. `in_channels` pertama adalah `input_shape` (jumlah color channel gambar), `out_channels` adalah `hidden_units`.
   `kernel_size=3`, `stride=1`, dan `padding=1` sama seperti di CNN Explainer. Nilai-nilai ini hyperparameter; kamu tidak harus menyalin nilai orang lain persis.
   `MaxPool2d(kernel_size=2, stride=2)`: untuk max pool, nilai bawaan `stride` sama dengan `kernel_size`.
 - **Blok konvolusi 2**: kombinasi layer yang sama. Masukannya menerima keluaran blok 1, jadi `in_channels` pertamanya `hidden_units`.
@@ -87,7 +87,7 @@ pada compiler deep learning.
 
 ```python
 torch.manual_seed(42)
-model_0 = TinyVGG(input_shape=3,                     # jumlah kanal warna gambar (RGB)
+model_0 = TinyVGG(input_shape=3,                     # jumlah color channel gambar (RGB)
                   hidden_units=10,                   # sama seperti TinyVGG
                   output_shape=len(class_names)).to(device)
 model_0

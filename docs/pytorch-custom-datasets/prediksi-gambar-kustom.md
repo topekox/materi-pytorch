@@ -25,7 +25,7 @@ custom_image = torchvision.io.read_image(str(custom_image_path)).type(torch.floa
 
 ## Skala nilai
 
-Nilai piksel sekarang antara 0 dan 255, padahal model dilatih dengan nilai antara 0 dan 1 (hasil `ToTensor`). Format gambar standar menyimpan nilai tiap kanal merah, hijau, dan biru dalam
+Nilai piksel sekarang antara 0 dan 255, padahal model dilatih dengan nilai antara 0 dan 1 (hasil `ToTensor`). Format gambar standar menyimpan nilai tiap channel merah, hijau, dan biru dalam
 rentang 0 sampai 255. Untuk menskalakan ke 0 sampai 1, bagi dengan 255 (nilai maksimumnya):
 
 ```python
@@ -89,7 +89,7 @@ Untuk memprediksi data kustom, data harus **diformat sama** dengan data yang dip
 
 1. Muat gambar dan ubah menjadi tensor.
 2. Tipe data sama dengan model: `torch.float32`.
-3. Bentuk sama dengan data latih: `[batch, 3, 64, 64]` (kanal di depan karena ini PyTorch; urutan yang tepat adalah batch, kanal, tinggi, lebar).
+3. Bentuk sama dengan data latih: `[batch, 3, 64, 64]` (channel di depan karena ini PyTorch; urutan yang tepat adalah batch, channel, tinggi, lebar).
 4. Device sama dengan model.
 
 Inilah tiga error terbesar di PyTorch dan deep learning: **tipe data yang salah, bentuk yang salah, dan device yang salah**. Ketiganya akan terus menyertaimu, baik untuk gambar, audio, maupun teks.

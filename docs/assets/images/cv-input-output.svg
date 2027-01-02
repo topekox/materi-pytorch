@@ -13,7 +13,7 @@
   <path d="M63,195 C62,170 95,165 115,176 C135,187 132,218 110,226 C88,234 80,215 70,212 C64,210 63,203 63,195 z" fill="#92400e"/>
   <path d="M78,188 L104,214 M94,180 L118,204" stroke="#451a03" stroke-width="4" stroke-linecap="round"/>
   <text x="95" y="290" text-anchor="middle" font-size="13" fill="#334155">tinggi × lebar</text>
-  <text x="95" y="308" text-anchor="middle" font-size="13" fill="#334155">× 3 kanal warna</text>
+  <text x="95" y="308" text-anchor="middle" font-size="13" fill="#334155">× 3 color channel</text>
   <line x1="168" y1="200" x2="205" y2="200" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
   <text x="265" y="75" text-anchor="middle" font-size="15" font-weight="700" fill="#713f12">Tensor (angka)</text>
   <rect x="245" y="150" width="72" height="72" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>

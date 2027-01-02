@@ -41,8 +41,8 @@ data_transform = transforms.Compose([
    yang sama bisa dipakai nanti. Ukuran lain, misalnya 224 × 224 (juga umum pada model visi komputer), tinggal diganti pada argumen `size`.
 2. **`RandomHorizontalFlip(p=0.5)`**. Membalik gambar secara horizontal dengan peluang 50%. Ini bentuk **data augmentation**, yaitu menambah keragaman
    dataset secara buatan. Efeknya lebih mudah dipahami lewat visualisasi di sub-bab berikutnya.
-3. **`ToTensor()`**. Mengubah gambar PIL (atau array NumPy) dengan bentuk `[tinggi, lebar, kanal]` dan nilai 0 sampai 255 menjadi `torch.FloatTensor` berbentuk
-   `[kanal, tinggi, lebar]` dengan nilai 0.0 sampai 1.0. (Transformasi ini tidak mendukung TorchScript, yaitu cara mengubah kode PyTorch menjadi skrip yang
+3. **`ToTensor()`**. Mengubah gambar PIL (atau array NumPy) dengan bentuk `[tinggi, lebar, channel]` dan nilai 0 sampai 255 menjadi `torch.FloatTensor` berbentuk
+   `[channel, tinggi, lebar]` dengan nilai 0.0 sampai 1.0. (Transformasi ini tidak mendukung TorchScript, yaitu cara mengubah kode PyTorch menjadi skrip yang
    bisa dijalankan terpisah.)
 
 ## Mencobanya pada satu gambar

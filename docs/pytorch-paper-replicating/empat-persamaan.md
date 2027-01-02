@@ -29,7 +29,7 @@ $$
 
 | Simbol | Arti |
 |---|---|
-| \(\mathbf{x} \in \mathbb{R}^{H \times W \times C}\) | Gambar input berukuran tinggi x lebar x kanal warna, berisi bilangan real |
+| \(\mathbf{x} \in \mathbb{R}^{H \times W \times C}\) | Gambar input berukuran tinggi x lebar x color channel, berisi bilangan real |
 | \(P\) | Ukuran sisi patch (16) |
 | \(N = HW/P^2\) | Jumlah patch, sekaligus panjang urutan input |
 | \(\mathbf{x}_p\) | Patch yang sudah diratakan menjadi deretan angka |

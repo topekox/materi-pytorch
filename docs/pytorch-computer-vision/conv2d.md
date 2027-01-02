@@ -22,7 +22,7 @@ Kita tiru layer pertama dari CNN Explainer dengan data dummy. Salah satu cara fa
 ```python
 torch.manual_seed(42)
 
-# Satu batch gambar acak: [batch, kanal warna, tinggi, lebar] (color channels first)
+# Satu batch gambar acak: [batch, color channel, tinggi, lebar] (color channels first)
 images = torch.randn(size=(32, 3, 64, 64))
 test_image = images[0]
 
@@ -44,14 +44,14 @@ sesuaikan angka-angka acak itu agar mewakili data.
 ```python
 torch.manual_seed(42)
 
-conv_layer = nn.Conv2d(in_channels=3,      # sama dengan jumlah kanal warna gambar
+conv_layer = nn.Conv2d(in_channels=3,      # sama dengan jumlah color channel gambar
                        out_channels=10,    # jumlah hidden unit
                        kernel_size=3,      # kernel 3 x 3
                        stride=1,
                        padding=0)
 ```
 
-- `in_channels=3` harus sama dengan kanal warna gambar. (Di CNN Explainer urutannya kanal terakhir; di PyTorch kanal pertama.)
+- `in_channels=3` harus sama dengan color channel gambar. (Di CNN Explainer urutannya channel terakhir; di PyTorch channel pertama.)
 - `out_channels=10`: sepuluh hidden unit, sepuluh filter.
 - `kernel_size=3`: **kernel**, juga disebut **filter**, yaitu jendela kecil yang bergeser **piksel demi piksel** di atas gambar dan
   menjalankan operasi matematika pada tiap posisi, lalu menghasilkan satu angka. Angka satu (`3`) sama dengan tuple `(3, 3)`: sembilan petak.
@@ -88,7 +88,7 @@ torch.Size([1, 10, 62, 62])
 
 Perhatikan bentuk input dan outputnya:
 
-- Input: 3 kanal. Karena `out_channels=10`, output punya 10 kanal.
+- Input: 3 channel. Karena `out_channels=10`, output punya 10 channel.
 - Ukuran 64 × 64 menjadi **62 × 62**, karena kernel 3 × 3 dengan stride 1 tanpa padding.
 - Angka `1` di depan adalah ukuran batch (satu gambar).
 
@@ -116,7 +116,7 @@ from torch import nn
 
 torch.manual_seed(42)
 
-# Satu batch gambar acak: [batch, kanal warna, tinggi, lebar] (color channels first)
+# Satu batch gambar acak: [batch, color channel, tinggi, lebar] (color channels first)
 images = torch.randn(size=(32, 3, 64, 64))
 test_image = images[0]
 
@@ -125,7 +125,7 @@ print(f"Single image shape: {test_image.shape}")
 
 torch.manual_seed(42)
 
-conv_layer = nn.Conv2d(in_channels=3,      # sama dengan jumlah kanal warna gambar
+conv_layer = nn.Conv2d(in_channels=3,      # sama dengan jumlah color channel gambar
                        out_channels=10,    # jumlah hidden unit
                        kernel_size=3,      # kernel 3 x 3
                        stride=1,
@@ -138,6 +138,6 @@ conv_output.shape
 ## Ringkasan
 
 - `nn.Conv2d` menggeser kernel (filter) di atas gambar dengan `stride` tertentu, dan `padding` menambahkan piksel di tepi.
-- `in_channels` harus sama dengan kanal warna input; `out_channels` adalah jumlah hidden unit.
-- Input konvolusi berbentuk empat dimensi `[batch, kanal, tinggi, lebar]`; gunakan `unsqueeze(0)` untuk gambar tunggal.
+- `in_channels` harus sama dengan color channel input; `out_channels` adalah jumlah hidden unit.
+- Input konvolusi berbentuk empat dimensi `[batch, channel, tinggi, lebar]`; gunakan `unsqueeze(0)` untuk gambar tunggal.
 - Stride yang lebih besar dan kernel yang lebih besar memperkecil keluaran; padding mempertahankannya.
