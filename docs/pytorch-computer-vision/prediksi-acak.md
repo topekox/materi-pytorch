@@ -107,6 +107,74 @@ Angka seperti `9.9988e-01` adalah notasi ilmiah: 9,9988 × 10⁻¹ = 0,99988. Ca
 | Pertama | `9.9988e-01` = 99,99% | 5 | Sandal | model sangat yakin |
 | Kedua | `4.5825e-01` = 45,83% | 1 | Trouser | model ragu, karena Dress (indeks 3) juga mendapat 24,50% |
 
+??? question "Masih bingung membaca hasilnya? Bayangkan soal pilihan ganda"
+    Bayangkan model sedang menjawab soal pilihan ganda dengan 10 pilihan. Model tidak langsung menjawab "ini Sandal", tetapi membagi
+    **100% keyakinannya** ke 10 pilihan itu.
+
+    `pred_probs[:2]` artinya "tampilkan hasil untuk 2 gambar pertama". Satu kelompok `[...]` di dalamnya adalah satu gambar, berisi 10
+    angka. Barisnya terpotong dua hanya karena terlalu panjang.
+
+    **1. Posisi angka menentukan kelasnya.** Urutannya selalu sama dengan `class_names`, dimulai dari 0. Ini kedua gambar tadi setelah
+    diubah ke persen (dibulatkan):
+
+    | Posisi | Kelas | Gambar 1 | Gambar 2 |
+    |---|---|---|---|
+    | 0 | T-shirt/top | 0,00% | 8,49% |
+    | 1 | Trouser | 0,00% | **45,83%** |
+    | 2 | Pullover | 0,00% | 0,41% |
+    | 3 | Dress | 0,00% | 24,50% |
+    | 4 | Coat | 0,00% | 9,03% |
+    | 5 | Sandal | **99,99%** | 0,02% |
+    | 6 | Shirt | 0,00% | 11,55% |
+    | 7 | Sneaker | 0,00% | 0,09% |
+    | 8 | Bag | 0,00% | 0,09% |
+    | 9 | Ankle boot | 0,01% | 0,01% |
+
+    Setiap kolom berjumlah sekitar 100%.
+
+    **2. Cari angka terbesar.**
+
+    - **Gambar 1**: terbesar di posisi 5, jadi tebakannya **Sandal**. Model sangat yakin.
+    - **Gambar 2**: terbesar di posisi 1, jadi tebakannya **Trouser**. Model ragu, karena keyakinannya terbagi ke Dress, Shirt, dan
+      lainnya.
+
+    Di bagian berikutnya, `argmax` melakukan langkah ini secara otomatis.
+
+    **3. Cara membaca `e-01`.** Angka setelah `e-` menunjukkan berapa kali koma digeser ke **kiri**:
+
+    | Tertulis | Geser koma | Nilai | Persen |
+    |---|---|---|---|
+    | `9.9988e-01` | 1 kali | 0,99988 | 99,99% |
+    | `8.4896e-02` | 2 kali | 0,084896 | 8,49% |
+    | `7.1264e-08` | 8 kali | 0,000000071264 | hampir 0% |
+
+    Jadi jangan hanya melihat angka depannya. `7.1264e-08` tampak besar, padahal hampir nol. **Lihat dulu bagian `e`-nya**: `e-01` berarti
+    10% ke atas, sedangkan `e-05` ke bawah praktis nol.
+
+    **4. Posisi = indeks label.** Posisi angka adalah indeks label, sedangkan isinya adalah seberapa yakin model pada label itu. Untuk
+    gambar 1:
+
+    ```text
+    pred_probs[0]            → 10 probabilitas untuk gambar 1
+    pred_probs[0].argmax()   → 5, indeks dengan probabilitas terbesar
+    class_names[5]           → 'Sandal', nama labelnya
+    ```
+
+    Awas tertukar: di `pred_probs[0]`, angka `0` adalah **nomor gambar**. Indeks label adalah posisi angka **di dalam** gambar itu.
+
+    Nanti `pred_classes` berisi indeks label hasil **tebakan**, satu untuk tiap gambar, sedangkan `test_labels` berisi indeks label yang
+    **asli**. Karena formatnya sama, keduanya bisa langsung dibandingkan.
+
+    **Coba sendiri.** Misalkan hasil untuk satu gambar seperti ini (angka contoh). Kelas apa tebakannya, dan seberapa yakin modelnya?
+
+    ```text
+    [1.0e-03, 2.0e-03, 5.0e-02, 1.0e-03, 4.0e-02, 1.0e-03, 2.0e-03, 1.0e-03, 9.0e-01, 2.0e-03]
+    ```
+
+    ??? success "Jawaban"
+        **Bag**, dengan keyakinan 90%. Hanya ada satu angka `e-01`, yaitu `9.0e-01` = 0,90. Posisinya 8 (ingat, mulai dari 0), dan
+        posisi 8 adalah Bag.
+
 Mengambil sampel acak dari data uji lalu memprediksinya berkali-kali adalah kebiasaan yang bagus untuk memahami apa yang dilakukan model. Bukan hanya
 di awal masalah kita harus "menyatu dengan data"; setelah training pun kita perlu menyatu dengan prediksi model pada data.
 
