@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="1200" height="640" fill="#ffffff"/>
+<text x="600" y="36" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">Forward pass: satu gambar dummy melewati seluruh Model V2</text>
+<rect x="52.0" y="132.0" width="76" height="76" rx="0" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+<rect x="252.0" y="132.0" width="76" height="76" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="472.0" y="142.0" width="46" height="46" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="467.0" y="147.0" width="46" height="46" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="462.0" y="152.0" width="46" height="46" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="682.0" y="152.0" width="26" height="26" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="677.0" y="157.0" width="26" height="26" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="672.0" y="162.0" width="26" height="26" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="881" y="110" width="18" height="120" rx="0" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<path d="M881 122h18" stroke="#c2410c" stroke-width="1"/>
+<path d="M881 134h18" stroke="#c2410c" stroke-width="1"/>
+<path d="M881 146h18" stroke="#c2410c" stroke-width="1"/>
+<path d="M881 158h18" stroke="#c2410c" stroke-width="1"/>
+<path d="M881 170h18" stroke="#c2410c" stroke-width="1"/>
+<path d="M881 182h18" stroke="#c2410c" stroke-width="1"/>
+<path d="M881 194h18" stroke="#c2410c" stroke-width="1"/>
+<path d="M881 206h18" stroke="#c2410c" stroke-width="1"/>
+<path d="M881 218h18" stroke="#c2410c" stroke-width="1"/>
+<circle cx="1100" cy="111.5" r="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="1100" cy="124.5" r="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="1100" cy="137.5" r="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="1100" cy="150.5" r="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="1100" cy="163.5" r="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="1100" cy="176.5" r="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="1100" cy="189.5" r="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="1100" cy="202.5" r="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="1100" cy="215.5" r="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="1100" cy="228.5" r="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="90" y="262" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a" font-family="Menlo, Consolas, monospace">[1, 28, 28]</text>
+<text x="90" y="284" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">gambar dummy</text>
+<text x="290" y="262" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a" font-family="Menlo, Consolas, monospace">[1, 1, 28, 28]</text>
+<text x="290" y="284" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">1 gambar, 1 channel</text>
+<text x="490" y="262" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a" font-family="Menlo, Consolas, monospace">[1, 10, 14, 14]</text>
+<text x="490" y="284" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">10 feature map</text>
+<text x="690" y="262" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a" font-family="Menlo, Consolas, monospace">[1, 10, 7, 7]</text>
+<text x="690" y="284" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">10 feature map</text>
+<text x="890" y="262" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a" font-family="Menlo, Consolas, monospace">[1, 490]</text>
+<text x="890" y="284" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">490 angka berderet</text>
+<text x="1100" y="262" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a" font-family="Menlo, Consolas, monospace">[1, 10]</text>
+<text x="1100" y="284" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">satu nilai per kelas</text>
+<path d="M140 170H240" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<text x="190.0" y="154" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">unsqueeze</text>
+<text x="190.0" y="194" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">tambah batch</text>
+<path d="M340 170H448" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<text x="394.0" y="154" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">conv_block_1</text>
+<text x="394.0" y="194" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">28 → 14</text>
+<path d="M532 170H658" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<text x="595.0" y="154" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">conv_block_2</text>
+<text x="595.0" y="194" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">14 → 7</text>
+<path d="M722 170H868" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<text x="795.0" y="154" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">nn.Flatten</text>
+<text x="795.0" y="194" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">10 × 7 × 7</text>
+<path d="M912 170H1080" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<text x="996.0" y="154" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">nn.Linear</text>
+<text x="996.0" y="194" text-anchor="middle" font-size="12" font-weight="400" fill="#475569">490 → 10</text>
+<rect x="428" y="298" width="124" height="26" rx="13" fill="#f0fdf4" stroke="#15803d" stroke-width="1.2"/>
+<text x="490" y="316" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">dicetak print</text>
+<rect x="628" y="298" width="124" height="26" rx="13" fill="#f0fdf4" stroke="#15803d" stroke-width="1.2"/>
+<text x="690" y="316" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">dicetak print</text>
+<rect x="1038" y="298" width="124" height="26" rx="13" fill="#f0fdf4" stroke="#15803d" stroke-width="1.2"/>
+<text x="1100" y="316" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">dicetak print</text>
+<path d="M40 356H1160" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="600" y="390" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Mengapa in_features harus 490? Dua angka yang bertemu di nn.Linear harus sama</text>
+<rect x="40" y="412" width="540" height="184" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="310" y="442" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c">in_features = hidden_units * 0</text>
+<rect x="80" y="464" width="180" height="48" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<rect x="360" y="464" width="180" height="48" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="170" y="495" text-anchor="middle" font-size="20" font-weight="400" fill="#0f172a">1 × <tspan fill="#b91c1c" font-weight="700">490</tspan></text>
+<text x="450" y="495" text-anchor="middle" font-size="20" font-weight="400" fill="#0f172a"><tspan fill="#b91c1c" font-weight="700">0</tspan> × 10</text>
+<text x="310" y="497" text-anchor="middle" font-size="26" font-weight="700" fill="#b91c1c">≠</text>
+<text x="170" y="532" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">hasil Flatten</text>
+<text x="450" y="532" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">bobot nn.Linear</text>
+<text x="310" y="572" text-anchor="middle" font-size="14" font-weight="700" fill="#b91c1c">Error: mat1 and mat2 shapes cannot be multiplied</text>
+<rect x="620" y="412" width="540" height="184" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+<text x="890" y="442" text-anchor="middle" font-size="15" font-weight="700" fill="#15803d">in_features = hidden_units * 7 * 7</text>
+<rect x="660" y="464" width="180" height="48" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<rect x="940" y="464" width="180" height="48" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="750" y="495" text-anchor="middle" font-size="20" font-weight="400" fill="#0f172a">1 × <tspan fill="#15803d" font-weight="700">490</tspan></text>
+<text x="1030" y="495" text-anchor="middle" font-size="20" font-weight="400" fill="#0f172a"><tspan fill="#15803d" font-weight="700">490</tspan> × 10</text>
+<text x="890" y="497" text-anchor="middle" font-size="26" font-weight="700" fill="#15803d">=</text>
+<text x="750" y="532" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">hasil Flatten</text>
+<text x="1030" y="532" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">bobot nn.Linear</text>
+<text x="890" y="572" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">Berhasil: keluarannya [1, 10]</text>
+<text x="600" y="624" text-anchor="middle" font-size="14" font-weight="400" fill="#475569">490 = 10 channel × 7 × 7, yaitu bentuk keluaran conv_block_2 yang diratakan.</text>
+</svg>

@@ -14407,6 +14407,9 @@
 <p>Untuk konsep yang belum dikenal, cara yang baik adalah menulis kode uji kecil dan melihat bentuk input dan outputnya.
 Dokumentasi <code>nn.MaxPool2d</code> menjelaskan bahwa nilai output adalah <strong>maksimum</strong> dari nilai di dalam jendela (ukuran jendela ditentukan
 <code>kernel_size</code>, dan lompatannya <code>stride</code>).</p>
+<p><img alt="Masukan 4 × 4 dibagi menjadi empat kotak 2 × 2, angka terbesar tiap kotak disimpan, dan hasilnya 2 × 2" src="../../assets/images/maxpool2d.svg" /></p>
+<p>Angka pada gambar hanya contoh. Kotak 2 × 2 berasal dari <code>kernel_size=2</code>. Jika <code>stride</code> tidak diisi, nilainya mengikuti <code>kernel_size</code>,
+sehingga kotaknya bergeser 2 langkah dan tidak tumpang tindih.</p>
 <h2 id="konvolusi-lalu-max-pool">Konvolusi lalu max pool<a class="headerlink" href="#konvolusi-lalu-max-pool" title="Permanent link">&para;</a></h2>
 <p>Kita lewatkan <code>test_image</code> (tensor acak berbentuk <code>[3, 64, 64]</code>) ke layer konvolusi, lalu ke layer max pool. Mencetak bentuk di setiap
 langkah adalah cara favorit untuk melacak apa yang terjadi.</p>
