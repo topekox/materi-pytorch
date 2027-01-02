@@ -14450,7 +14450,7 @@ numeriknya.</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>TypeError: Invalid shape (1, 28, 28) for image data
 </span></code></pre></div>
 <p>Ini salah satu error paling umum di machine learning: <strong>bentuk tensor tidak sesuai harapan</strong>. Matplotlib mengharapkan
-gambar tanpa dimensi kanal (khusus grayscale, hanya tinggi dan lebar), atau dengan kanal warna di <strong>akhir</strong>. Sedangkan
+gambar tanpa dimensi channel (khusus grayscale, hanya tinggi dan lebar), atau dengan color channel di <strong>akhir</strong>. Sedangkan
 data kita color channels first. Untuk grayscale, kita buang dimensi tunggal itu dengan <code>squeeze()</code>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">image</span><span class="o">.</span><span class="n">squeeze</span><span class="p">())</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="n">label</span><span class="p">);</span>
@@ -14548,7 +14548,7 @@ algoritma machine learning yang menemukan pola sendiri dari data. Itu yang akan 
 </span></code></pre></div>
 <h2 id="ringkasan">Ringkasan<a class="headerlink" href="#ringkasan" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Gambar <code>[1, 28, 28]</code> perlu <code>squeeze()</code> agar bisa ditampilkan Matplotlib, karena Matplotlib mengharapkan tanpa kanal atau kanal di akhir.</li>
+<li>Gambar <code>[1, 28, 28]</code> perlu <code>squeeze()</code> agar bisa ditampilkan Matplotlib, karena Matplotlib mengharapkan tanpa channel atau channel di akhir.</li>
 <li><code>cmap="gray"</code> menampilkan grayscale.</li>
 <li>Melihat sampel acak membantu memahami data, termasuk kelas yang mirip dan membingungkan.</li>
 </ul>

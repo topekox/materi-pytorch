@@ -14430,10 +14430,10 @@
 <p><img alt="Alur data pada masalah computer vision" src="../../assets/images/cv-input-output.svg" /></p>
 <h2 id="contoh-multiclass-foto-makanan">Contoh multiclass: foto makanan<a class="headerlink" href="#contoh-multiclass-foto-makanan" title="Permanent link">&para;</a></h2>
 <p>Bayangkan kita ingin mengenali foto makanan. Kita mulai dengan banyak gambar yang punya tinggi dan lebar tertentu,
-misalnya 24 × 24, dan <strong>tiga kanal warna</strong>. Tiga karena setiap piksel punya nilai untuk <strong>merah, hijau, dan biru</strong>
+misalnya 24 × 24, dan <strong>tiga color channel</strong>. Tiga karena setiap piksel punya nilai untuk <strong>merah, hijau, dan biru</strong>
 (RGB). Piksel yang agak oranye, misalnya, punya nilai merah lebih tinggi dan biru serta hijau lebih rendah.</p>
 <p>Seperti semua data di machine learning, gambar harus <strong>diwakili dengan angka</strong>. Format yang lazim adalah tensor dengan
-nilai untuk tinggi, lebar, dan kanal warna. Tensor ini menjadi input algoritma machine learning. Untuk banyak masalah
+nilai untuk tinggi, lebar, dan color channel. Tensor ini menjadi input algoritma machine learning. Untuk banyak masalah
 computer vision populer, algoritmanya sudah tersedia; kalau belum, kita bisa membangunnya.</p>
 <p>Outputnya dibentuk sesuai masalah. Pada contoh ini ada <strong>tiga output</strong>, satu per kelas: probabilitas prediksi untuk sushi,
 steak, dan pizza. Model bisa salah, yaitu ketika nilai tertinggi jatuh pada kelas yang keliru. Itu wajar karena machine
@@ -14452,7 +14452,7 @@ ini bisa dipakai untuk memperkaya aplikasi, misalnya menampilkan informasi tenta
 untuk gambar, tetapi di sini kita fokus pada CNN.</p>
 <h2 id="bentuk-input-dan-output">Bentuk input dan output<a class="headerlink" href="#bentuk-input-dan-output" title="Permanent link">&para;</a></h2>
 <p>Salah satu masalah utama di machine learning adalah memastikan bentuk tensor input dan output saling cocok. Untuk gambar
-steak tadi, dimensinya bisa berupa <strong>batch size, tinggi, lebar, kanal warna</strong>.</p>
+steak tadi, dimensinya bisa berupa <strong>batch size, tinggi, lebar, color channel</strong>.</p>
 <p><strong>Batch</strong> adalah sekelompok sampel (di sini gambar) yang diproses model sekaligus, dan <strong>batch size</strong> adalah jumlah
 gambar dalam satu kelompok itu. Data dipecah menjadi batch karena memuat seluruh dataset sekaligus bisa tidak muat di
 memori, dan model juga lebih sering diperbarui selama training. Contohnya, 60.000 gambar dengan batch size 32 menjadi
@@ -14462,10 +14462,10 @@ memori, dan model juga lebih sering diperbarui selama training. Contohnya, 60.00
   tergantung perangkat keras dan model. Sering juga ditulis <code>None</code> karena nilainya fleksibel.</li>
 <li><strong>Tinggi dan lebar</strong>: bisa diubah juga, misalnya 512 × 512. Makin besar, makin banyak angka yang mewakili gambar,
   sehingga komputasinya makin berat. <strong>224 × 224</strong> adalah titik awal yang umum.</li>
-<li><strong>Kanal warna</strong>: 3 untuk gambar berwarna.</li>
+<li><strong>Color channel</strong>: 3 untuk gambar berwarna.</li>
 <li><strong>Output</strong>: sesuai jumlah kelas (3 pada contoh ini).</li>
 </ul>
-<p>Contoh lain adalah gambar <strong>grayscale</strong> (hitam-putih, 1 kanal) berukuran kecil, 28 × 28, untuk barang busana. Polanya
+<p>Contoh lain adalah gambar <strong>grayscale</strong> (hitam-putih, 1 channel) berukuran kecil, 28 × 28, untuk barang busana. Polanya
 sama: representasikan dengan angka, lewatkan ke model, lalu model mengeluarkan jenis pakaian, misalnya kaus. Pada bab ini
 kita akan memakai dataset dengan <strong>sepuluh jenis pakaian</strong>, gambarnya berupa grayscale sehingga detailnya sedikit, dan
 modelnya diharapkan mengenali apakah itu sepatu bot, kemeja, celana, gaun, dan seterusnya.</p>
@@ -14482,12 +14482,12 @@ modelnya diharapkan mengenali apakah itu sepatu bot, kemeja, celana, gaun, dan s
 <tbody>
 <tr>
 <td>Color channels <strong>last</strong></td>
-<td><code>[batch, tinggi, lebar, kanal]</code></td>
+<td><code>[batch, tinggi, lebar, channel]</code></td>
 <td>NHWC</td>
 </tr>
 <tr>
 <td>Color channels <strong>first</strong></td>
-<td><code>[batch, kanal, tinggi, lebar]</code></td>
+<td><code>[batch, channel, tinggi, lebar]</code></td>
 <td>NCHW</td>
 </tr>
 </tbody>
@@ -14512,7 +14512,7 @@ modelnya diharapkan mengenali apakah itu sepatu bot, kemeja, celana, gaun, dan s
 <tr>
 <td>C</td>
 <td><em>channels</em></td>
-<td>jumlah kanal warna: 3 untuk RGB, 1 untuk grayscale</td>
+<td>jumlah color channel: 3 untuk RGB, 1 untuk grayscale</td>
 <td>3</td>
 </tr>
 <tr>
@@ -14530,7 +14530,7 @@ modelnya diharapkan mengenali apakah itu sepatu bot, kemeja, celana, gaun, dan s
 </tbody>
 </table>
 <p>Jadi, 32 gambar berwarna berukuran 224 × 224 berbentuk <code>[32, 3, 224, 224]</code> dalam format NCHW, dan
-<code>[32, 224, 224, 3]</code> dalam format NHWC. Yang berbeda hanya posisi dimensi kanal (C): sebelum tinggi dan lebar, atau
+<code>[32, 224, 224, 3]</code> dalam format NHWC. Yang berbeda hanya posisi dimensi channel (C): sebelum tinggi dan lebar, atau
 sesudahnya.</p>
 <p>Mengapa dua bentuk? Karena kamu akan bertemu banyak representasi data, terutama gambar. Banyak pustaka memakai
 color channels last, tetapi <strong>PyTorch saat ini bawaannya color channels first</strong>. (Ini bisa berubah di masa depan.)
@@ -14560,7 +14560,7 @@ berbeda tergantung masalah yang dikerjakan.</p>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">images_nchw</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">28</span><span class="p">))</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;NCHW: </span><span class="si">{</span><span class="n">images_nchw</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># Pindahkan kanal warna ke akhir (NHWC): datanya sama, hanya urutannya berbeda</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># Pindahkan color channel ke akhir (NHWC): datanya sama, hanya urutannya berbeda</span>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">images_nhwc</span> <span class="o">=</span> <span class="n">images_nchw</span><span class="o">.</span><span class="n">permute</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;NHWC: </span><span class="si">{</span><span class="n">images_nhwc</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
@@ -14574,7 +14574,7 @@ berbeda tergantung masalah yang dikerjakan.</p>
 </span></code></pre></div>
 <h2 id="ringkasan">Ringkasan<a class="headerlink" href="#ringkasan" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Gambar diwakili tensor: batch, kanal warna, tinggi, dan lebar. Bawaan PyTorch: color channels first (NCHW).</li>
+<li>Gambar diwakili tensor: batch, color channel, tinggi, dan lebar. Bawaan PyTorch: color channels first (NCHW).</li>
 <li>Bentuk output sama dengan jumlah kelas.</li>
 <li>Pola umum: representasikan data dengan angka, pilih model (biasanya CNN), bentuk output sesuai masalah.</li>
 <li>Urutan dimensi yang salah menyebabkan error; datanya sama, hanya urutannya berbeda.</li>

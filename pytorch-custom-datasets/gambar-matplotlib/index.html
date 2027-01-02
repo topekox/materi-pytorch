@@ -14358,7 +14358,7 @@
 <ul>
 <li>Mengubah gambar PIL menjadi array NumPy.</li>
 <li>Menampilkan gambar dengan matplotlib dan membaca bentuknya.</li>
-<li>Mengenali urutan dimensi gambar (kanal warna di akhir pada PIL dan matplotlib).</li>
+<li>Mengenali urutan dimensi gambar (color channel di akhir pada PIL dan matplotlib).</li>
 </ul>
 <p>Matplotlib adalah salah satu pustaka data science paling mendasar, dan kamu akan menemukannya di mana-mana. Jadi penting tahu cara memplot gambar dan data dengannya.
 Trik yang belum dijelaskan sebelumnya: matplotlib butuh <strong>array</strong>, jadi gambar PIL harus diubah dulu dengan NumPy.</p>
@@ -14386,7 +14386,7 @@ Trik yang belum dijelaskan sebelumnya: matplotlib butuh <strong>array</strong>, 
 <p>Bentuk array berupa <code>(tinggi, lebar, 3)</code>. Maknanya:</p>
 <ul>
 <li>Dimensi pertama dan kedua adalah <strong>tinggi</strong> dan <strong>lebar</strong> dalam piksel.</li>
-<li>Dimensi terakhir adalah <strong>tiga kanal warna</strong> (merah, hijau, biru). Gabungan ketiganya menghasilkan warna pada gambar.</li>
+<li>Dimensi terakhir adalah <strong>tiga color channel</strong> (merah, hijau, biru). Gabungan ketiganya menghasilkan warna pada gambar.</li>
 <li>Urutannya <strong>color channels last</strong> (<code>[H, W, C]</code>). Itu urutan bawaan PIL dan matplotlib. Sedangkan PyTorch, secara bawaan, memakai
   <strong>color channels first</strong> (<code>[C, H, W]</code>). Perdebatan urutan mana yang terbaik masih ada. Tidak apa-apa, karena dimensinya bisa kita atur ulang
   sesuai kode yang kita tulis.</li>
@@ -14395,12 +14395,12 @@ Trik yang belum dijelaskan sebelumnya: matplotlib butuh <strong>array</strong>, 
 <code>(tinggi, lebar, 3)</code>.</p>
 <p>Memvisualisasikan gambar acak adalah satu cara menyatu dengan data. Hal yang sama berlaku pada domain lain: membaca beberapa contoh teks, atau mendengarkan
 beberapa contoh audio, tergantung datamu.</p>
-<p>Dari visualisasi tadi kita lihat bahwa ukuran tinggi dan lebar gambar <strong>bervariasi</strong>, tetapi semuanya punya tiga kanal warna karena berwarna.
+<p>Dari visualisasi tadi kita lihat bahwa ukuran tinggi dan lebar gambar <strong>bervariasi</strong>, tetapi semuanya punya tiga color channel karena berwarna.
 Langkah berikutnya: menulis kode untuk mengubah <strong>semua</strong> gambar menjadi tensor PyTorch.</p>
 <h2 id="ringkasan">Ringkasan<a class="headerlink" href="#ringkasan" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>np.asarray(img)</code> mengubah gambar PIL menjadi array untuk matplotlib.</li>
-<li>Bentuk array: <code>[tinggi, lebar, kanal]</code> (color channels last). PyTorch memakai <code>[kanal, tinggi, lebar]</code>.</li>
+<li>Bentuk array: <code>[tinggi, lebar, channel]</code> (color channels last). PyTorch memakai <code>[channel, tinggi, lebar]</code>.</li>
 <li>Periksa bentuk data sejak awal agar tahu bentuk yang dibutuhkan model.</li>
 </ul>
 

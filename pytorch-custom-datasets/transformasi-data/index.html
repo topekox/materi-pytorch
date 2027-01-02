@@ -14412,8 +14412,8 @@ transformasi yang diterapkan pada sampel data saat dimuat dari folder target. Ca
    yang sama bisa dipakai nanti. Ukuran lain, misalnya 224 × 224 (juga umum pada model visi komputer), tinggal diganti pada argumen <code>size</code>.</li>
 <li><strong><code>RandomHorizontalFlip(p=0.5)</code></strong>. Membalik gambar secara horizontal dengan peluang 50%. Ini bentuk <strong>data augmentation</strong>, yaitu menambah keragaman
    dataset secara buatan. Efeknya lebih mudah dipahami lewat visualisasi di sub-bab berikutnya.</li>
-<li><strong><code>ToTensor()</code></strong>. Mengubah gambar PIL (atau array NumPy) dengan bentuk <code>[tinggi, lebar, kanal]</code> dan nilai 0 sampai 255 menjadi <code>torch.FloatTensor</code> berbentuk
-   <code>[kanal, tinggi, lebar]</code> dengan nilai 0.0 sampai 1.0. (Transformasi ini tidak mendukung TorchScript, yaitu cara mengubah kode PyTorch menjadi skrip yang
+<li><strong><code>ToTensor()</code></strong>. Mengubah gambar PIL (atau array NumPy) dengan bentuk <code>[tinggi, lebar, channel]</code> dan nilai 0 sampai 255 menjadi <code>torch.FloatTensor</code> berbentuk
+   <code>[channel, tinggi, lebar]</code> dengan nilai 0.0 sampai 1.0. (Transformasi ini tidak mendukung TorchScript, yaitu cara mengubah kode PyTorch menjadi skrip yang
    bisa dijalankan terpisah.)</li>
 </ol>
 <h2 id="mencobanya-pada-satu-gambar">Mencobanya pada satu gambar<a class="headerlink" href="#mencobanya-pada-satu-gambar" title="Permanent link">&para;</a></h2>

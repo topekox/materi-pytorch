@@ -78,5 +78,5 @@
 <text x="1012" y="463" text-anchor="middle" font-size="12" font-weight="400" fill="#64748b">+27 lagi</text>
 <text x="766" y="338" text-anchor="middle" font-size="28" font-weight="700" fill="#475569">...</text>
 <text x="550" y="512" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">60.000 ÷ 32 = 1875 batch per epoch (nomor 0 sampai 1874)</text>
-<text x="550" y="538" text-anchor="middle" font-size="14" font-weight="400" fill="#334155">Bentuk satu batch: gambar [32, 1, 28, 28] = [batch, kanal warna, tinggi, lebar], label [32]</text>
+<text x="550" y="538" text-anchor="middle" font-size="14" font-weight="400" fill="#334155">Bentuk satu batch: gambar [32, 1, 28, 28] = [batch, color channel, tinggi, lebar], label [32]</text>
 </svg>

@@ -14780,7 +14780,7 @@ nanti kita sesuaikan dengan masalah kita.</p>
 <tbody>
 <tr>
 <td><strong>Input layer</strong></td>
-<td>Menerima input. Perlu ditentukan jumlah kanal (<code>in_channels</code>) dan bentuk inputnya, karena bentuk input dan output harus selaras dengan masalah dan model</td>
+<td>Menerima input. Perlu ditentukan jumlah channel (<code>in_channels</code>) dan bentuk inputnya, karena bentuk input dan output harus selaras dengan masalah dan model</td>
 </tr>
 <tr>
 <td><strong>Convolutional layer</strong></td>
@@ -14812,7 +14812,7 @@ Di akhir, nilai-nilai itu diratakan (<em>flatten</em>) dan layer linear mengubah
 <p>Jumlah feature map, pola di dalamnya, dan panjang batang output pada gambar hanya ilustrasi, bukan hasil model.</p>
 <h2 id="apa-yang-terjadi-di-convolutional-layer">Apa yang terjadi di convolutional layer?<a class="headerlink" href="#apa-yang-terjadi-di-convolutional-layer" title="Permanent link">&para;</a></h2>
 <p>Seperti layer lain di jaringan saraf, layer ini melakukan operasi pada data masukan. Menurut dokumentasi <code>nn.Conv2d</code>,
-output layer sama dengan <strong>bias</strong> ditambah jumlah dari <strong>bobot</strong> (<em>weight</em>) yang dikalikan input di setiap kanal.
+output layer sama dengan <strong>bias</strong> ditambah jumlah dari <strong>bobot</strong> (<em>weight</em>) yang dikalikan input di setiap channel.
 Jadi, di sini kita juga bertemu dengan bias (vektor) dan bobot (matriks), seperti pada layer linear. Detail
 matematisnya bisa kamu dalami sendiri. Yang perlu diketahui sekarang: kita akan memakai kode dari <code>torch.nn</code> dan
 menyesuaikan hyperparameter-nya dengan masalah kita. Operasinya akan terlihat jelas saat kita menulis kodenya.</p>
@@ -15313,7 +15313,7 @@ ada, seperti yang dibahas di bab <em>transfer learning</em> nanti.</p>
 </span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
 </span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
 </span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>
-</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="c1"># Satu gambar acak: [batch, kanal warna, tinggi, lebar]</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="c1"># Satu gambar acak: [batch, color channel, tinggi, lebar]</span>
 </span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="n">image</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">32</span><span class="p">))</span>
 </span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>
 </span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="n">conv_layer</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="n">in_channels</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">out_channels</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>  <span class="c1"># 10 filter</span>

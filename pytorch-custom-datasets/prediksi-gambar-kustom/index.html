@@ -14459,7 +14459,7 @@ mengubah ke <code>float32</code>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">custom_image</span> <span class="o">=</span> <span class="n">torchvision</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">read_image</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">custom_image_path</span><span class="p">))</span><span class="o">.</span><span class="n">type</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
 </span></code></pre></div>
 <h2 id="skala-nilai">Skala nilai<a class="headerlink" href="#skala-nilai" title="Permanent link">&para;</a></h2>
-<p>Nilai piksel sekarang antara 0 dan 255, padahal model dilatih dengan nilai antara 0 dan 1 (hasil <code>ToTensor</code>). Format gambar standar menyimpan nilai tiap kanal merah, hijau, dan biru dalam
+<p>Nilai piksel sekarang antara 0 dan 255, padahal model dilatih dengan nilai antara 0 dan 1 (hasil <code>ToTensor</code>). Format gambar standar menyimpan nilai tiap channel merah, hijau, dan biru dalam
 rentang 0 sampai 255. Untuk menskalakan ke 0 sampai 1, bagi dengan 255 (nilai maksimumnya):</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">custom_image</span> <span class="o">=</span> <span class="n">torchvision</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">read_image</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">custom_image_path</span><span class="p">))</span><span class="o">.</span><span class="n">type</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span> <span class="o">/</span> <span class="mi">255</span>
 </span></code></pre></div>
@@ -14501,7 +14501,7 @@ tidak sesuai aturan, perkaliannya gagal. Tambahkan dimensi batch dengan <code>un
 <ol>
 <li>Muat gambar dan ubah menjadi tensor.</li>
 <li>Tipe data sama dengan model: <code>torch.float32</code>.</li>
-<li>Bentuk sama dengan data latih: <code>[batch, 3, 64, 64]</code> (kanal di depan karena ini PyTorch; urutan yang tepat adalah batch, kanal, tinggi, lebar).</li>
+<li>Bentuk sama dengan data latih: <code>[batch, 3, 64, 64]</code> (channel di depan karena ini PyTorch; urutan yang tepat adalah batch, channel, tinggi, lebar).</li>
 <li>Device sama dengan model.</li>
 </ol>
 <p>Inilah tiga error terbesar di PyTorch dan deep learning: <strong>tipe data yang salah, bentuk yang salah, dan device yang salah</strong>. Ketiganya akan terus menyertaimu, baik untuk gambar, audio, maupun teks.</p>

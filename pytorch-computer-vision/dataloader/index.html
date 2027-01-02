@@ -14473,7 +14473,7 @@ batch, dan batch size 1 menghasilkan 60.000 batch.</p>
 </span></code></pre></div>
 <p>Satu batch berisi 32 sampel: <code>[batch size, color channels, tinggi, lebar]</code>, serta 32 label. Ini mirip dengan bentuk input dan
 output yang sudah kita bahas, hanya saja dalam bentuk color channels first. Jika gambarnya lebih besar, dimensi tinggi dan
-lebar yang berubah. Jika gambarnya berwarna, dimensi kanal yang berubah. Prinsipnya sama: data dipecah menjadi batch agar
+lebar yang berubah. Jika gambarnya berwarna, dimensi channel yang berubah. Prinsipnya sama: data dipecah menjadi batch agar
 bisa diteruskan ke model.</p>
 <p><img alt="DataLoader membagi FashionMNIST menjadi 1875 batch berisi 32 gambar beserta labelnya" src="../../assets/images/fashion-mnist-batch.svg" /></p>
 <p>Hubungan gambar ini dengan kode di atas:</p>

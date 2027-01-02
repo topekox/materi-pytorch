@@ -4030,10 +4030,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#satu-hidden-unit-tiga-kanal" class="md-nav__link">
+  <a href="#satu-hidden-unit-tiga-channel" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Satu hidden unit, tiga kanal
+        Satu hidden unit, tiga channel
       
     </span>
   </a>
@@ -14340,10 +14340,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#satu-hidden-unit-tiga-kanal" class="md-nav__link">
+  <a href="#satu-hidden-unit-tiga-channel" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Satu hidden unit, tiga kanal
+        Satu hidden unit, tiga channel
       
     </span>
   </a>
@@ -14475,10 +14475,10 @@ sebelumnya, bedanya pada <strong>jenis layer</strong> yang dipakai.</p>
 pooling, lalu keluar lewat output layer linear yang menghasilkan satu nilai per kelas. Jangan terlalu terpaku pada urutan layer,
 karena kombinasinya sangat beragam, dan riset tentang cara terbaik menyusunnya terus bermunculan. Yang lebih penting adalah
 prinsipnya: bagaimana mengubah input menjadi output ideal.</p>
-<p><img alt="Foto pizza dipecah menjadi kanal merah, hijau, biru, lewat konvolusi, ReLU, dan pooling, lalu output pizza, steak, atau sushi" src="../../assets/images/cnn-alur-pizza.svg" /></p>
+<p><img alt="Foto pizza dipecah menjadi channel merah, hijau, biru, lewat konvolusi, ReLU, dan pooling, lalu output pizza, steak, atau sushi" src="../../assets/images/cnn-alur-pizza.svg" /></p>
 <p>Baca dari kiri ke kanan:</p>
 <ol>
-<li><strong>Gambar masukan</strong> diubah menjadi <strong>tensor</strong> dengan tiga kanal: merah, hijau, dan biru.</li>
+<li><strong>Gambar masukan</strong> diubah menjadi <strong>tensor</strong> dengan tiga channel: merah, hijau, dan biru.</li>
 <li>Tensor melewati <strong>konvolusi</strong> (mencari pola), <strong>ReLU</strong> (aktivasi non-linear), dan <strong>pooling</strong> (memampatkan). Kotak putus-putus
    menandai bagian yang bisa diulang dan disusun dengan banyak cara.</li>
 <li><strong>Output layer linear</strong> menghasilkan satu nilai per kelas. Nilai tertinggi menjadi prediksinya, di sini pizza.</li>
@@ -14498,8 +14498,8 @@ ReLU, konvolusi, ReLU, max pool, dan seterusnya. Arsitektur ini berjalan langsun
 <p><img alt="Arsitektur TinyVGG: gambar, dua blok konvolusi, lalu classifier, beserta bentuk tensor tiap layer" src="../../assets/images/cnn-tinyvgg.svg" /></p>
 <p>Cara membaca gambarnya:</p>
 <ul>
-<li><strong>Gambar</strong> masuk sebagai 3 kanal berukuran 64 × 64.</li>
-<li><strong>Conv</strong> menghasilkan 10 kanal, satu untuk tiap hidden unit. Pada gambar hanya digambar lima lembar agar tidak penuh.</li>
+<li><strong>Gambar</strong> masuk sebagai 3 channel berukuran 64 × 64.</li>
+<li><strong>Conv</strong> menghasilkan 10 channel, satu untuk tiap hidden unit. Pada gambar hanya digambar lima lembar agar tidak penuh.</li>
 <li><strong>ReLU</strong> tidak mengubah ukuran, hanya mengubah nilai negatif menjadi 0.</li>
 <li><strong>Max pool</strong> membagi dua tinggi dan lebarnya.</li>
 <li><strong>Flatten</strong> menyambung semua angka menjadi satu vektor: 10 × 13 × 13 = 1.690 nilai, lalu <strong>Linear</strong> mengubahnya menjadi 10 nilai,
@@ -14513,7 +14513,7 @@ konvolusi tidak mengubah ukuran dan hanya max pool yang mengecilkannya: 28 → 1
 </div>
 <p>Beberapa hal yang bisa kamu lihat:</p>
 <ul>
-<li>Gambar dipecah menjadi tiga kanal warna (merah, hijau, biru), lalu melewati tiap layer.</li>
+<li>Gambar dipecah menjadi tiga color channel (merah, hijau, biru), lalu melewati tiap layer.</li>
 <li>Output punya <strong>sepuluh kelas</strong>. Jika kelasnya 100, angka itu diubah menjadi 100, sedangkan bagian lainnya relatif sama. Kelas
   dengan nilai output tertinggi adalah prediksi (untuk gambar pizza, kelas pizza; untuk espresso, kelas espresso).</li>
 <li>Klik pada layer konvolusi: ada input gambar berukuran 64 × 64 × 3 (di situs itu <strong>color channels last</strong>), serta sebuah
@@ -14583,7 +14583,7 @@ pola</strong>, misalnya garis, tepi, atau sudut.</p>
 <thead>
 <tr>
 <th></th>
-<th>Kanal warna (merah, hijau, biru)</th>
+<th>Color channel (merah, hijau, biru)</th>
 <th>Hasil konvolusi (<em>feature map</em>)</th>
 </tr>
 </thead>
@@ -14607,28 +14607,28 @@ pola</strong>, misalnya garis, tepi, atau sudut.</p>
 </table>
 <p>Contohnya pada foto pizza:</p>
 <ol>
-<li>Foto masuk sebagai 3 kanal: merah, hijau, biru. Ini belum konvolusi, memang begitu cara komputer menyimpan gambar.</li>
-<li>Filter pertama mungkin peka terhadap <strong>garis tegak</strong>. Filter itu membaca ketiga kanal sekaligus, lalu menghasilkan satu
+<li>Foto masuk sebagai 3 channel: merah, hijau, biru. Ini belum konvolusi, memang begitu cara komputer menyimpan gambar.</li>
+<li>Filter pertama mungkin peka terhadap <strong>garis tegak</strong>. Filter itu membaca ketiga channel sekaligus, lalu menghasilkan satu
    peta: angka besar di tempat yang ada garis tegaknya, angka kecil di tempat lain.</li>
 <li>Filter kedua mungkin peka terhadap <strong>garis miring</strong>, dan menghasilkan peta lain.</li>
 <li>Dengan 10 filter, hasilnya 10 peta pola, <strong>bukan</strong> 10 versi warna.</li>
 </ol>
-<p>Jadi, <code>3 × 64 × 64</code> menjadi <code>10 × 62 × 62</code> berarti dari <strong>3 kanal warna</strong> menjadi <strong>10 peta pola</strong>.</p>
+<p>Jadi, <code>3 × 64 × 64</code> menjadi <code>10 × 62 × 62</code> berarti dari <strong>3 color channel</strong> menjadi <strong>10 peta pola</strong>.</p>
 <p>Kebingungan ini wajar, karena PyTorch menyebut keduanya <em>channel</em>, dan feature map sering ditampilkan berwarna-warni. Warna
 itu hanya pewarnaan dari Matplotlib atau situsnya supaya angkanya mudah dilihat.</p>
 <p>Ibaratnya, konvolusi seperti memeriksa foto dengan 10 kaca pembesar: yang satu khusus mencari garis tegak, yang lain mencari
 lengkungan, dan seterusnya. Bedanya, model menentukan sendiri apa yang dicari tiap kaca pembesar saat training.</p>
 </details>
-<h3 id="satu-hidden-unit-tiga-kanal">Satu hidden unit, tiga kanal<a class="headerlink" href="#satu-hidden-unit-tiga-kanal" title="Permanent link">&para;</a></h3>
-<p>Kernel yang bergeser di atas gambar berwarna sebenarnya terdiri dari tiga lembar, satu untuk tiap kanal:</p>
-<p><img alt="Tiga kanal warna dikalikan tiga kernel, dijumlahkan bersama bias, menjadi satu angka di feature map" src="../../assets/images/cnn-tiga-kanal.svg" /></p>
+<h3 id="satu-hidden-unit-tiga-channel">Satu hidden unit, tiga channel<a class="headerlink" href="#satu-hidden-unit-tiga-channel" title="Permanent link">&para;</a></h3>
+<p>Kernel yang bergeser di atas gambar berwarna sebenarnya terdiri dari tiga lembar, satu untuk tiap channel:</p>
+<p><img alt="Tiga color channel dikalikan tiga kernel, dijumlahkan bersama bias, menjadi satu angka di feature map" src="../../assets/images/cnn-tiga-kanal.svg" /></p>
 <ol>
-<li>Tiap kanal dikalikan dengan kernelnya sendiri, lalu dijumlahkan: merah 6, hijau 6, biru −2.</li>
+<li>Tiap channel dikalikan dengan kernelnya sendiri, lalu dijumlahkan: merah 6, hijau 6, biru −2.</li>
 <li>Ketiganya dijumlahkan dan ditambah bias: 6 + 6 − 2 + 1 = <strong>11</strong>.</li>
 <li>Angka 11 mengisi <strong>satu</strong> posisi pada <em>feature map</em>. Kernel lalu bergeser untuk mengisi posisi berikutnya.</li>
 </ol>
 <p>Hasil satu hidden unit adalah satu feature map. Dengan sepuluh hidden unit, keluarannya sepuluh feature map, sehingga bentuknya
-berubah dari 3 kanal menjadi 10 kanal.</p>
+berubah dari 3 channel menjadi 10 channel.</p>
 <p>Kita akan mereplikasi arsitektur ini dengan kode PyTorch. Jika ingin intuisi dan matematika di baliknya, situs itu dan
 sumber-sumber lain adalah bacaan tambahan yang baik.</p>
 <h2 id="mereplikasi-arsitektur-yang-sudah-ada">Mereplikasi arsitektur yang sudah ada<a class="headerlink" href="#mereplikasi-arsitektur-yang-sudah-ada" title="Permanent link">&para;</a></h2>
@@ -14711,7 +14711,7 @@ dengan kode dan mencobanya pada masalah kita sendiri. Itu yang akan dilakukan pa
 </span><span id="__span-3-72"><a id="__codelineno-3-72" name="__codelineno-3-72" href="#__codelineno-3-72"></a>        <span class="k">return</span> <span class="n">x</span>
 </span><span id="__span-3-73"><a id="__codelineno-3-73" name="__codelineno-3-73" href="#__codelineno-3-73"></a>
 </span><span id="__span-3-74"><a id="__codelineno-3-74" name="__codelineno-3-74" href="#__codelineno-3-74"></a><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
-</span><span id="__span-3-75"><a id="__codelineno-3-75" name="__codelineno-3-75" href="#__codelineno-3-75"></a><span class="n">model_2</span> <span class="o">=</span> <span class="n">FashionMNISTModelV2</span><span class="p">(</span><span class="n">input_shape</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>     <span class="c1"># jumlah kanal warna gambar kita (grayscale = 1)</span>
+</span><span id="__span-3-75"><a id="__codelineno-3-75" name="__codelineno-3-75" href="#__codelineno-3-75"></a><span class="n">model_2</span> <span class="o">=</span> <span class="n">FashionMNISTModelV2</span><span class="p">(</span><span class="n">input_shape</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>     <span class="c1"># jumlah color channel gambar kita (grayscale = 1)</span>
 </span><span id="__span-3-76"><a id="__codelineno-3-76" name="__codelineno-3-76" href="#__codelineno-3-76"></a>                              <span class="n">hidden_units</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>   <span class="c1"># sama seperti TinyVGG</span>
 </span><span id="__span-3-77"><a id="__codelineno-3-77" name="__codelineno-3-77" href="#__codelineno-3-77"></a>                              <span class="n">output_shape</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">class_names</span><span class="p">))</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
 </span><span id="__span-3-78"><a id="__codelineno-3-78" name="__codelineno-3-78" href="#__codelineno-3-78"></a>

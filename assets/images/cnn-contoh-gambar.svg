@@ -12,7 +12,7 @@
   <path d="M58,195 C57,170 90,165 110,176 C130,187 127,218 105,226 C83,234 75,215 65,212 C59,210 58,203 58,195 z" fill="#92400e"/>
   <path d="M73,188 L99,214 M89,180 L113,204" stroke="#451a03" stroke-width="4" stroke-linecap="round"/>
   <rect x="68" y="172" width="34" height="34" rx="2" fill="none" stroke="#dc2626" stroke-width="2.5"/>
-  <text x="90" y="300" text-anchor="middle" font-size="13" fill="#334155">3 kanal (RGB)</text>
+  <text x="90" y="300" text-anchor="middle" font-size="13" fill="#334155">3 channel (RGB)</text>
   <text x="90" y="318" text-anchor="middle" font-size="12" fill="#dc2626">kotak merah: jendela</text>
   <path d="M163,200 H205" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
   <text x="275" y="75" text-anchor="middle" font-size="15" font-weight="700" fill="#713f12">Convolution</text>

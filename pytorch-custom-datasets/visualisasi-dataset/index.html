@@ -14383,7 +14383,7 @@ kita <code>[3, 64, 64]</code> bertipe <code>float32</code> (tipe data bawaan PyT
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">class_names</span><span class="p">[</span><span class="n">label</span><span class="p">]</span>   <span class="c1"># &#39;pizza&#39;</span>
 </span></code></pre></div>
 <h2 id="memplot">Memplot<a class="headerlink" href="#memplot" title="Permanent link">&para;</a></h2>
-<p>Matplotlib menginginkan kanal warna di akhir, jadi kita susun ulang dimensinya dengan <code>permute</code>:</p>
+<p>Matplotlib menginginkan color channel di akhir, jadi kita susun ulang dimensinya dengan <code>permute</code>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Ubah urutan dimensi: [C, H, W] -&gt; [H, W, C]</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">img_permute</span> <span class="o">=</span> <span class="n">img</span><span class="o">.</span><span class="n">permute</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
@@ -14400,7 +14400,7 @@ kita <code>[3, 64, 64]</code> bertipe <code>float32</code> (tipe data bawaan PyT
 <div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Original shape: torch.Size([3, 64, 64]) -&gt; [color_channels, height, width]
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>Image permute shape: torch.Size([64, 64, 3]) -&gt; [height, width, color_channels]
 </span></code></pre></div>
-<p><code>permute(1, 2, 0)</code> memindahkan dimensi kanal (dimensi 0) ke akhir dan menggeser dua dimensi lainnya ke depan. Mencetak perubahan bentuk membantu kita memahami
+<p><code>permute(1, 2, 0)</code> memindahkan dimensi channel (dimensi 0) ke akhir dan menggeser dua dimensi lainnya ke depan. Mencetak perubahan bentuk membantu kita memahami
 apa yang terjadi, dan mengetahui bentuk data tetap penting walau datamu bukan gambar (misalnya teks).</p>
 <p>Gambar pizza itu tampak sangat berpiksel karena ukurannya diturunkan dari sekitar 512 × 512 menjadi 64 × 64.</p>
 <p>Coba juga:</p>

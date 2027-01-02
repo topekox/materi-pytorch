@@ -14374,7 +14374,7 @@
 <ul>
 <li><code>transform</code> bawaannya <code>None</code>; jika tidak diberikan, fungsi membuat transformasi manual (sama dengan yang kita tulis sebelumnya). Jadi fungsi bisa memakai transformasi otomatis maupun manual.</li>
 <li><code>model.eval()</code> mematikan layer seperti dropout, dan <code>torch.inference_mode()</code> mematikan pelacakan gradien dan hal lain agar inferensi secepat mungkin.</li>
-<li>Dimensi batch ditambahkan dengan <code>unsqueeze(dim=0)</code> karena fungsi hanya memproses satu gambar dan model mengharapkan dimensi batch (batch, kanal, tinggi, lebar).</li>
+<li>Dimensi batch ditambahkan dengan <code>unsqueeze(dim=0)</code> karena fungsi hanya memproses satu gambar dan model mengharapkan dimensi batch (batch, channel, tinggi, lebar).</li>
 <li>Gambar dan model harus berada di device yang sama.</li>
 <li>Kita menampilkan gambar asli dari PIL, bukan tensor hasil transformasi, karena Matplotlib akan error pada tensor dengan bentuk yang tidak sesuai.</li>
 </ul>

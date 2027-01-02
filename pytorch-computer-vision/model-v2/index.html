@@ -14439,22 +14439,22 @@ dan satu blok terdiri dari beberapa layer. Arsitektur secara keseluruhan terdiri
 <p>Cara membacanya, dari kiri ke kanan:</p>
 <ul>
 <li><strong>Nama di atas kotak</strong> sama dengan nama di kode: <code>conv_block_1</code>, <code>conv_block_2</code>, dan <code>classifier</code>.</li>
-<li><strong>Angka di bawah layer</strong> adalah kanal × tinggi × lebar (dimensi batch tidak digambar). Kanal naik dari 1 menjadi 10 di <code>Conv2d</code> pertama,
+<li><strong>Angka di bawah layer</strong> adalah channel × tinggi × lebar (dimensi batch tidak digambar). Channel naik dari 1 menjadi 10 di <code>Conv2d</code> pertama,
   lalu tetap 10 karena <code>hidden_units=10</code>.</li>
-<li><strong>Parameter <code>Conv2d</code></strong> = (kanal masuk × 3 × 3 + 1 bias) × kanal keluar. Layer pertama: (1 × 9 + 1) × 10 = 100. Layer berikutnya:
+<li><strong>Parameter <code>Conv2d</code></strong> = (channel masuk × 3 × 3 + 1 bias) × channel keluar. Layer pertama: (1 × 9 + 1) × 10 = 100. Layer berikutnya:
   (10 × 9 + 1) × 10 = 910.</li>
 <li><strong>Parameter <code>Linear</code></strong> = (490 + 1 bias) × 10 = 4.910.</li>
 <li><strong>Titik oranye</strong> menandai contoh kelas dengan nilai tertinggi, yaitu kelas yang diprediksi model.</li>
 </ul>
 <p>Model yang sama bisa juga digambar sebagai jaringan neuron, seperti pada <a href="../model-v1/">Model V1</a>:</p>
-<p><img alt="Jaringan neuron Model V2: sepuluh neuron di tiap Conv2d, ReLU dan MaxPool2d per kanal, Flatten 490 angka, lalu 10 kelas" src="../../assets/images/model-v2-neuron.svg" /></p>
+<p><img alt="Jaringan neuron Model V2: sepuluh neuron di tiap Conv2d, ReLU dan MaxPool2d per channel, Flatten 490 angka, lalu 10 kelas" src="../../assets/images/model-v2-neuron.svg" /></p>
 <ul>
 <li><strong>Satu lingkaran di blok konvolusi</strong> menghasilkan satu <em>feature map</em>, yaitu satu gambar kecil, bukan satu angka. Inilah bedanya dengan
   neuron di Model V1. Sepuluh lingkaran = <code>hidden_units=10</code>.</li>
-<li><strong>Garis menuju <code>Conv2d</code></strong> masing-masing adalah satu kernel 3 × 3 yang dilatih. Ikuti garis merah muda: satu neuron membaca kesepuluh kanal
+<li><strong>Garis menuju <code>Conv2d</code></strong> masing-masing adalah satu kernel 3 × 3 yang dilatih. Ikuti garis merah muda: satu neuron membaca kesepuluh channel
   sebelumnya, jadi punya 10 kernel dan 1 bias.</li>
-<li><strong>Garis lurus</strong> menuju <code>ReLU</code>, <code>MaxPool2d</code>, dan <code>Flatten</code> tidak punya bobot. Tiap kanal diolah sendiri-sendiri.</li>
-<li><strong>Kotak 49</strong> adalah satu kanal 7 × 7 yang diratakan. Sepuluh kotak memberi 490 angka, dan setiap neuron <code>Linear</code> membaca semuanya untuk
+<li><strong>Garis lurus</strong> menuju <code>ReLU</code>, <code>MaxPool2d</code>, dan <code>Flatten</code> tidak punya bobot. Tiap channel diolah sendiri-sendiri.</li>
+<li><strong>Kotak 49</strong> adalah satu channel 7 × 7 yang diratakan. Sepuluh kotak memberi 490 angka, dan setiap neuron <code>Linear</code> membaca semuanya untuk
   menghasilkan satu nilai bagi kelasnya.</li>
 </ul>
 <div class="admonition note">
@@ -14511,12 +14511,22 @@ halaman ini nilainya masih sementara, dan kita mencarinya di sub-bab <a href="..
 </span><span id="__span-0-45"><a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
 </span><span id="__span-0-46"><a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>        <span class="k">return</span> <span class="n">x</span>
 </span></code></pre></div>
+<p>Berikut kode yang sama, dengan setiap baris layer dipasangkan dengan neuronnya. Baca dari atas ke bawah, sesuai urutan data di <code>forward</code>:</p>
+<p><img alt="Setiap baris kode Model V2 dipasangkan dengan baris neuron dan bentuk keluarannya, dari gambar sampai 10 kelas" src="../../assets/images/model-v2-kode-neuron.svg" /></p>
+<ul>
+<li><strong><code>hidden_units</code></strong> menentukan jumlah lingkaran per baris. Jika diganti menjadi 20, tiap baris di kedua blok punya 20 lingkaran.</li>
+<li><strong><code>input_shape</code></strong> menentukan jumlah masukan untuk <code>Conv2d</code> pertama. Gambar kita grayscale, jadi hanya satu.</li>
+<li><strong><code>output_shape</code></strong> menentukan jumlah neuron di baris terakhir: satu untuk setiap kelas.</li>
+<li><strong>Keluaran satu baris menjadi masukan baris berikutnya.</strong> Karena itu <code>in_channels</code> harus sama dengan <code>out_channels</code> dari <code>Conv2d</code> sebelumnya.</li>
+</ul>
+<p>Penulisan <code>Conv2d</code> di gambar disingkat (<code>3</code> berarti <code>kernel_size=3</code>). Pada <code>nn.Linear</code>, gambar memakai nilai yang benar,
+<code>hidden_units * 7 * 7</code>, sedangkan kode di atas masih memakai nilai sementara.</p>
 <h2 id="penjelasan">Penjelasan<a class="headerlink" href="#penjelasan" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Parameter konstruktor</strong> sama seperti biasanya: <code>input_shape</code>, <code>hidden_units</code>, <code>output_shape</code>.</li>
 <li><strong><code>nn.Conv2d</code></strong>: layer konvolusi. <code>2d</code> karena data kita punya tinggi dan lebar (ada juga 1D untuk data satu dimensi dan 3D
   untuk tiga dimensi).<ul>
-<li><code>in_channels</code>: jumlah kanal warna data visual. Untuk layer pertama itu <code>input_shape</code>; untuk layer berikutnya itu <code>hidden_units</code>,
+<li><code>in_channels</code>: jumlah color channel data visual. Untuk layer pertama itu <code>input_shape</code>; untuk layer berikutnya itu <code>hidden_units</code>,
   karena keluaran layer sebelumnya menjadi masukan layer ini.</li>
 <li><code>out_channels</code>: jumlah hidden unit (<code>hidden_units</code>).</li>
 <li><code>kernel_size</code>, <code>stride</code>, dan <code>padding</code>: nilai-nilai yang bisa kita atur sendiri, jadi disebut <strong>hyperparameter</strong>. Bisa berupa
@@ -14540,12 +14550,12 @@ halaman ini nilainya masih sementara, dan kita mencarinya di sub-bab <a href="..
 <p>Mereplikasi arsitektur yang sudah dikenal lalu mencobanya pada masalah sendiri adalah praktik yang sangat umum.</p>
 <h2 id="instance-model">Instance model<a class="headerlink" href="#instance-model" title="Permanent link">&para;</a></h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">model_2</span> <span class="o">=</span> <span class="n">FashionMNISTModelV2</span><span class="p">(</span><span class="n">input_shape</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>     <span class="c1"># jumlah kanal warna gambar kita (grayscale = 1)</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">model_2</span> <span class="o">=</span> <span class="n">FashionMNISTModelV2</span><span class="p">(</span><span class="n">input_shape</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>     <span class="c1"># jumlah color channel gambar kita (grayscale = 1)</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>                              <span class="n">hidden_units</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>   <span class="c1"># sama seperti TinyVGG</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>                              <span class="n">output_shape</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">class_names</span><span class="p">))</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
 </span></code></pre></div>
 <ul>
-<li><code>input_shape=1</code> karena gambar kita <strong>grayscale</strong> (satu kanal). TinyVGG pada CNN Explainer memakai gambar berwarna, jadi inputnya 3.</li>
+<li><code>input_shape=1</code> karena gambar kita <strong>grayscale</strong> (satu channel). TinyVGG pada CNN Explainer memakai gambar berwarna, jadi inputnya 3.</li>
 <li><code>hidden_units=10</code>, sama seperti TinyVGG.</li>
 <li><code>output_shape=len(class_names)</code>: satu nilai per kelas.</li>
 </ul>
@@ -14633,7 +14643,7 @@ melakukan operasi (<em>zero-element tensors</em>). Kita perbaiki nanti dengan ni
 </span><span id="__span-2-75"><a id="__codelineno-2-75" name="__codelineno-2-75" href="#__codelineno-2-75"></a>        <span class="k">return</span> <span class="n">x</span>
 </span><span id="__span-2-76"><a id="__codelineno-2-76" name="__codelineno-2-76" href="#__codelineno-2-76"></a>
 </span><span id="__span-2-77"><a id="__codelineno-2-77" name="__codelineno-2-77" href="#__codelineno-2-77"></a><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
-</span><span id="__span-2-78"><a id="__codelineno-2-78" name="__codelineno-2-78" href="#__codelineno-2-78"></a><span class="n">model_2</span> <span class="o">=</span> <span class="n">FashionMNISTModelV2</span><span class="p">(</span><span class="n">input_shape</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>     <span class="c1"># jumlah kanal warna gambar kita (grayscale = 1)</span>
+</span><span id="__span-2-78"><a id="__codelineno-2-78" name="__codelineno-2-78" href="#__codelineno-2-78"></a><span class="n">model_2</span> <span class="o">=</span> <span class="n">FashionMNISTModelV2</span><span class="p">(</span><span class="n">input_shape</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>     <span class="c1"># jumlah color channel gambar kita (grayscale = 1)</span>
 </span><span id="__span-2-79"><a id="__codelineno-2-79" name="__codelineno-2-79" href="#__codelineno-2-79"></a>                              <span class="n">hidden_units</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>   <span class="c1"># sama seperti TinyVGG</span>
 </span><span id="__span-2-80"><a id="__codelineno-2-80" name="__codelineno-2-80" href="#__codelineno-2-80"></a>                              <span class="n">output_shape</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">class_names</span><span class="p">))</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
 </span></code></pre></div>

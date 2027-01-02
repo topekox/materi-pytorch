@@ -14680,7 +14680,7 @@ itu untuk memprediksi data uji.</p>
 <p class="admonition-title">Apa yang dilakukan <code>ToTensor</code></p>
 <p><code>ToTensor</code> mengubah gambar PIL atau array NumPy dengan nilai piksel 0 sampai 255 menjadi <code>torch.FloatTensor</code> dengan nilai
 <strong>0 sampai 1</strong>. Jaringan saraf lebih menyukai nilai antara 0 dan 1. Bentuknya menjadi <strong><code>[color channels, height, width]</code></strong>
-(color channels first). Beberapa pustaka machine learning lain lebih suka tinggi, lebar, lalu kanal warna.</p>
+(color channels first). Beberapa pustaka machine learning lain lebih suka tinggi, lebar, lalu color channel.</p>
 </div>
 <h2 id="kelas">Kelas<a class="headerlink" href="#kelas" title="Permanent link">&para;</a></h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">class_names</span> <span class="o">=</span> <span class="n">train_data</span><span class="o">.</span><span class="n">classes</span>
@@ -14723,9 +14723,9 @@ dalam satu tensor panjang).</p>
 </span></code></pre></div>
 <p>Label hanyalah bilangan bulat sehingga tidak punya <code>shape</code>. Bentuk gambar adalah <strong><code>[1, 28, 28]</code></strong>:
 color channels, tinggi, lalu lebar. Mengetahui bentuk input dan output data bagian dari "menjadi satu dengan data".</p>
-<p>Mengapa hanya <strong>satu</strong> kanal warna? Karena gambarnya hitam-putih (<em>grayscale</em>). Nilai piksel 0 berarti hitam, dan makin
+<p>Mengapa hanya <strong>satu</strong> color channel? Karena gambarnya hitam-putih (<em>grayscale</em>). Nilai piksel 0 berarti hitam, dan makin
 besar nilainya makin putih (nilai 1 putih murni, nilai kecil seperti 0,001 putih yang sangat samar). Gambar berwarna punya
-<strong>tiga</strong> kanal (merah, hijau, biru), sedangkan grayscale hanya satu.</p>
+<strong>tiga</strong> channel (merah, hijau, biru), sedangkan grayscale hanya satu.</p>
 <p>Kita sudah cukup melihat gambar sebagai angka. Sub-bab berikutnya memvisualisasikannya sebagai gambar.</p>
 <h2 id="kode-lengkap">Kode lengkap<a class="headerlink" href="#kode-lengkap" title="Permanent link">&para;</a></h2>
 <p>Semua kode yang dibutuhkan halaman ini, berurutan dan bisa langsung dijalankan.</p>

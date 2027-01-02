@@ -14395,7 +14395,7 @@
 <li>Mengenal operator fusion pada <code>forward</code>.</li>
 </ul>
 <p>Kita sudah pernah membuat model ini di bab Computer Vision, tetapi berlatih membangun model PyTorch dari nol itu bagus. Perbedaan utama dengan model sebelumnya: model di bab itu
-memakai gambar <strong>hitam-putih</strong> (satu kanal), sedangkan sekarang gambarnya <strong>berwarna</strong> (tiga kanal). Kita juga akan mengatur ulang bentuk <code>in_features</code> pada layer classifier.</p>
+memakai gambar <strong>hitam-putih</strong> (satu channel), sedangkan sekarang gambarnya <strong>berwarna</strong> (tiga channel). Kita juga akan mengatur ulang bentuk <code>in_features</code> pada layer classifier.</p>
 <p>Praktik yang umum di machine learning: temukan model yang bekerja pada masalah serupa, lalu tiru dan coba pada masalahmu.</p>
 <h2 id="kodenya">Kodenya<a class="headerlink" href="#kodenya" title="Permanent link">&para;</a></h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">TinyVGG</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
@@ -14443,7 +14443,7 @@ memakai gambar <strong>hitam-putih</strong> (satu kanal), sedangkan sekarang gam
 </span></code></pre></div>
 <p>Penjelasan:</p>
 <ul>
-<li><strong>Blok konvolusi 1</strong>: <code>Conv2d</code>, <code>ReLU</code>, <code>Conv2d</code>, <code>ReLU</code>, <code>MaxPool2d</code>. <code>in_channels</code> pertama adalah <code>input_shape</code> (jumlah kanal warna gambar), <code>out_channels</code> adalah <code>hidden_units</code>.
+<li><strong>Blok konvolusi 1</strong>: <code>Conv2d</code>, <code>ReLU</code>, <code>Conv2d</code>, <code>ReLU</code>, <code>MaxPool2d</code>. <code>in_channels</code> pertama adalah <code>input_shape</code> (jumlah color channel gambar), <code>out_channels</code> adalah <code>hidden_units</code>.
   <code>kernel_size=3</code>, <code>stride=1</code>, dan <code>padding=1</code> sama seperti di CNN Explainer. Nilai-nilai ini hyperparameter; kamu tidak harus menyalin nilai orang lain persis.
   <code>MaxPool2d(kernel_size=2, stride=2)</code>: untuk max pool, nilai bawaan <code>stride</code> sama dengan <code>kernel_size</code>.</li>
 <li><strong>Blok konvolusi 2</strong>: kombinasi layer yang sama. Masukannya menerima keluaran blok 1, jadi <code>in_channels</code> pertamanya <code>hidden_units</code>.</li>
@@ -14463,7 +14463,7 @@ perhitungan terjadi dalam satu langkah. Pada versi sebelumnya, <code>x</code> di
 pada compiler deep learning.</p>
 <h2 id="membuat-instance">Membuat instance<a class="headerlink" href="#membuat-instance" title="Permanent link">&para;</a></h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">model_0</span> <span class="o">=</span> <span class="n">TinyVGG</span><span class="p">(</span><span class="n">input_shape</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>                     <span class="c1"># jumlah kanal warna gambar (RGB)</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">model_0</span> <span class="o">=</span> <span class="n">TinyVGG</span><span class="p">(</span><span class="n">input_shape</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>                     <span class="c1"># jumlah color channel gambar (RGB)</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>                  <span class="n">hidden_units</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>                   <span class="c1"># sama seperti TinyVGG</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>                  <span class="n">output_shape</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">class_names</span><span class="p">))</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
 </span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">model_0</span>

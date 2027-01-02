@@ -14413,7 +14413,7 @@
 </span></code></pre></div>
 <div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>(torch.Size([32, 3, 64, 64]), torch.Size([32]))
 </span></code></pre></div>
-<p>Batch berisi 32 gambar dengan tiga kanal warna berukuran 64 × 64 (sesuai transformasi yang kita atur), dan 32 label. Ukuran gambar bisa kamu ubah sesuai model dan
+<p>Batch berisi 32 gambar dengan tiga color channel berukuran 64 × 64 (sesuai transformasi yang kita atur), dan 32 label. Ukuran gambar bisa kamu ubah sesuai model dan
 seberapa banyak informasi yang ingin dimuat dalam gambar (umumnya gambar yang lebih besar menyimpan lebih banyak informasi).</p>
 <p>Jika <code>BATCH_SIZE</code> diganti 64, bentuk batch berubah menjadi <code>[64, 3, 64, 64]</code>. Ukuran batch yang baik adalah kelipatan 8 karena membantu komputasi. Jika diganti 1, bentuknya
 <code>[1, 3, 64, 64]</code>.</p>

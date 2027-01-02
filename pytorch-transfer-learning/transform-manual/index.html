@@ -14396,11 +14396,11 @@ Untuk model pre-trained ada satu hal yang harus diperhatikan: <strong>transforma
 <h2 id="apa-yang-diharapkan-model">Apa yang diharapkan model<a class="headerlink" href="#apa-yang-diharapkan-model" title="Permanent link">&para;</a></h2>
 <p>Dokumentasi <code>torchvision.models</code> menyatakan bahwa semua model pre-trained mengharapkan gambar input yang dinormalisasi dengan cara yang sama:</p>
 <ul>
-<li>mini-batch gambar RGB tiga kanal dengan bentuk <code>(3, H, W)</code>, dengan <code>H</code> dan <code>W</code> minimal 224;</li>
+<li>mini-batch gambar RGB tiga channel dengan bentuk <code>(3, H, W)</code>, dengan <code>H</code> dan <code>W</code> minimal 224;</li>
 <li>nilai piksel berada pada rentang 0 sampai 1 (dengan <code>ToTensor</code>);</li>
 <li>dinormalisasi dengan <code>mean = [0.485, 0.456, 0.406]</code> dan <code>std = [0.229, 0.224, 0.225]</code>.</li>
 </ul>
-<p>Nilai <code>mean</code> dan <code>std</code> itu dihitung dari dataset ImageNet (satu nilai per kanal merah, hijau, biru). Dengan menormalisasi gambar kita seperti itu, distribusi datanya sama dengan data
+<p>Nilai <code>mean</code> dan <code>std</code> itu dihitung dari dataset ImageNet (satu nilai per channel merah, hijau, biru). Dengan menormalisasi gambar kita seperti itu, distribusi datanya sama dengan data
 tempat model dilatih. Prinsip ini berlaku untuk masalah apa pun (gambar, teks, atau audio): data masukan harus diformat sama dengan data latih model pre-trained.</p>
 <p>(Dokumentasi versi lama menuliskan ketentuan ini secara eksplisit; dokumentasi versi baru mengarahkan ke cara otomatis. Kamu akan menemui kedua versi pada kode di internet.)</p>
 <h2 id="transformasi-manual_1">Transformasi manual<a class="headerlink" href="#transformasi-manual_1" title="Permanent link">&para;</a></h2>

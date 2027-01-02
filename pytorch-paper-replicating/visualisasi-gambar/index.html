@@ -14397,15 +14397,15 @@
 <li><code>next(...)</code> mengambil isi berikutnya, yaitu <strong>satu batch</strong> berisi gambar dan label.</li>
 <li><code>[0]</code> mengambil item pertama dari batch.</li>
 </ul>
-<p>Bentuk gambar <code>[3, 224, 224]</code> berarti <strong>3 kanal warna</strong> (merah, hijau, biru), tinggi 224, lebar 224. Bentuk label <code>torch.Size([])</code> artinya <strong>skalar</strong>: hanya satu angka penanda kelas.</p>
+<p>Bentuk gambar <code>[3, 224, 224]</code> berarti <strong>3 color channel</strong> (merah, hijau, biru), tinggi 224, lebar 224. Bentuk label <code>torch.Size([])</code> artinya <strong>skalar</strong>: hanya satu angka penanda kelas.</p>
 <h2 id="menampilkan-gambar">Menampilkan gambar<a class="headerlink" href="#menampilkan-gambar" title="Permanent link">&para;</a></h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">image</span><span class="o">.</span><span class="n">permute</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>   <span class="c1"># [C, H, W] -&gt; [H, W, C]</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="n">class_names</span><span class="p">[</span><span class="n">label</span><span class="p">])</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="kc">False</span><span class="p">);</span>
 </span></code></pre></div>
 <ul>
-<li>PyTorch menaruh kanal warna di <strong>depan</strong>: <code>[C, H, W]</code>.</li>
-<li>Matplotlib meminta kanal warna di <strong>belakang</strong>: <code>[H, W, C]</code>.</li>
+<li>PyTorch menaruh color channel di <strong>depan</strong>: <code>[C, H, W]</code>.</li>
+<li>Matplotlib meminta color channel di <strong>belakang</strong>: <code>[H, W, C]</code>.</li>
 <li><code>permute(1, 2, 0)</code> menyusun ulang: dimensi ke-1 (tinggi) jadi yang pertama, lalu ke-2 (lebar), lalu ke-0 (warna). Isi datanya tidak berubah, hanya urutan dimensinya.</li>
 <li><code>class_names[label]</code> menerjemahkan angka label menjadi nama kelas.</li>
 <li><code>plt.axis(False)</code> menyembunyikan sumbu agar tampilan bersih.</li>

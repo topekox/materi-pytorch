@@ -14387,7 +14387,7 @@
 <ul>
 <li>berbentuk tensor,</li>
 <li>bertipe data <code>torch.float32</code>,</li>
-<li>berukuran 64 × 64 (dengan 3 kanal warna),</li>
+<li>berukuran 64 × 64 (dengan 3 color channel),</li>
 <li>berada di device yang sama dengan model.</li>
 </ul>
 <h2 id="pustaka-pemuat-bergantung-domain">Pustaka pemuat bergantung domain<a class="headerlink" href="#pustaka-pemuat-bergantung-domain" title="Permanent link">&para;</a></h2>
@@ -14402,7 +14402,7 @@
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">custom_image_uint8</span>
 </span></code></pre></div>
 <p>Jika <code>custom_image_path</code> dikirim sebagai <code>PosixPath</code>, muncul error karena fungsi mengharapkan string. Ubah dengan <code>str(...)</code>.</p>
-<p>Kita bisa menampilkannya dengan Matplotlib. Karena format PyTorch adalah kanal pertama, gunakan <code>permute</code>:</p>
+<p>Kita bisa menampilkannya dengan Matplotlib. Karena format PyTorch adalah channel pertama, gunakan <code>permute</code>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">custom_image_uint8</span><span class="o">.</span><span class="n">permute</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">));</span>
 </span></code></pre></div>
 <p><code>torchvision.io</code> singkatan dari <em>input/output</em>: kita membaca gambar kustom langsung menjadi tensor.</p>
@@ -14421,7 +14421,7 @@
 <p>Cobalah mengubah ukuran tensor ke 64 × 64 dengan transform <code>torchvision</code>, dan mengubah <code>uint8</code> menjadi <code>float32</code>. Kita kerjakan di sub-bab berikutnya.</p>
 <h2 id="ringkasan">Ringkasan<a class="headerlink" href="#ringkasan" title="Permanent link">&para;</a></h2>
 <ul>
-<li><code>torchvision.io.read_image(str(path))</code> membaca gambar menjadi tensor <code>uint8</code> berformat <code>[kanal, tinggi, lebar]</code>.</li>
+<li><code>torchvision.io.read_image(str(path))</code> membaca gambar menjadi tensor <code>uint8</code> berformat <code>[channel, tinggi, lebar]</code>.</li>
 <li>Gambar kustom harus sama dengan data latih: <code>float32</code>, ukuran 64 × 64, dan device yang sama.</li>
 <li>Periksa selalu <code>shape</code>, <code>dtype</code>, dan device sebelum memprediksi.</li>
 </ul>

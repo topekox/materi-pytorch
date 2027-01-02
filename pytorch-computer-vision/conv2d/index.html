@@ -14436,7 +14436,7 @@ Bobot (tensor) dan bias memanipulasi input sehingga menghasilkan output. Dokumen
 <p>Kita tiru layer pertama dari CNN Explainer dengan data dummy. Salah satu cara favorit untuk mengujinya.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># Satu batch gambar acak: [batch, kanal warna, tinggi, lebar] (color channels first)</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># Satu batch gambar acak: [batch, color channel, tinggi, lebar] (color channels first)</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">images</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">64</span><span class="p">))</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">test_image</span> <span class="o">=</span> <span class="n">images</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
@@ -14452,14 +14452,14 @@ sesuaikan angka-angka acak itu agar mewakili data.</p>
 <h2 id="satu-layer-konvolusi">Satu layer konvolusi<a class="headerlink" href="#satu-layer-konvolusi" title="Permanent link">&para;</a></h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">conv_layer</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="n">in_channels</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>      <span class="c1"># sama dengan jumlah kanal warna gambar</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">conv_layer</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="n">in_channels</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>      <span class="c1"># sama dengan jumlah color channel gambar</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>                       <span class="n">out_channels</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>    <span class="c1"># jumlah hidden unit</span>
 </span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>                       <span class="n">kernel_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>      <span class="c1"># kernel 3 x 3</span>
 </span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>                       <span class="n">stride</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
 </span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>                       <span class="n">padding</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 </span></code></pre></div>
 <ul>
-<li><code>in_channels=3</code> harus sama dengan kanal warna gambar. (Di CNN Explainer urutannya kanal terakhir; di PyTorch kanal pertama.)</li>
+<li><code>in_channels=3</code> harus sama dengan color channel gambar. (Di CNN Explainer urutannya channel terakhir; di PyTorch channel pertama.)</li>
 <li><code>out_channels=10</code>: sepuluh hidden unit, sepuluh filter.</li>
 <li><code>kernel_size=3</code>: <strong>kernel</strong>, juga disebut <strong>filter</strong>, yaitu jendela kecil yang bergeser <strong>piksel demi piksel</strong> di atas gambar dan
   menjalankan operasi matematika pada tiap posisi, lalu menghasilkan satu angka. Angka satu (<code>3</code>) sama dengan tuple <code>(3, 3)</code>: sembilan petak.
@@ -14486,7 +14486,7 @@ nilai apa yang dipakai: salin nilai yang sudah ada dan lihat apakah cocok untuk 
 <p>(Versi PyTorch yang lebih baru mungkin tidak memunculkan error pada input tiga dimensi, tetapi cara di atas selalu bisa dipakai.)</p>
 <p>Perhatikan bentuk input dan outputnya:</p>
 <ul>
-<li>Input: 3 kanal. Karena <code>out_channels=10</code>, output punya 10 kanal.</li>
+<li>Input: 3 channel. Karena <code>out_channels=10</code>, output punya 10 channel.</li>
 <li>Ukuran 64 × 64 menjadi <strong>62 × 62</strong>, karena kernel 3 × 3 dengan stride 1 tanpa padding.</li>
 <li>Angka <code>1</code> di depan adalah ukuran batch (satu gambar).</li>
 </ul>
@@ -14508,7 +14508,7 @@ layer PyTorch jauh lebih mudah.</p>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
 </span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
 </span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="c1"># Satu batch gambar acak: [batch, kanal warna, tinggi, lebar] (color channels first)</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="c1"># Satu batch gambar acak: [batch, color channel, tinggi, lebar] (color channels first)</span>
 </span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="n">images</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">64</span><span class="p">))</span>
 </span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="n">test_image</span> <span class="o">=</span> <span class="n">images</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 </span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>
@@ -14517,7 +14517,7 @@ layer PyTorch jauh lebih mudah.</p>
 </span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>
 </span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
 </span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>
-</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="n">conv_layer</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="n">in_channels</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>      <span class="c1"># sama dengan jumlah kanal warna gambar</span>
+</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="n">conv_layer</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="n">in_channels</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>      <span class="c1"># sama dengan jumlah color channel gambar</span>
 </span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>                       <span class="n">out_channels</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>    <span class="c1"># jumlah hidden unit</span>
 </span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>                       <span class="n">kernel_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>      <span class="c1"># kernel 3 x 3</span>
 </span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>                       <span class="n">stride</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
@@ -14529,8 +14529,8 @@ layer PyTorch jauh lebih mudah.</p>
 <h2 id="ringkasan">Ringkasan<a class="headerlink" href="#ringkasan" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>nn.Conv2d</code> menggeser kernel (filter) di atas gambar dengan <code>stride</code> tertentu, dan <code>padding</code> menambahkan piksel di tepi.</li>
-<li><code>in_channels</code> harus sama dengan kanal warna input; <code>out_channels</code> adalah jumlah hidden unit.</li>
-<li>Input konvolusi berbentuk empat dimensi <code>[batch, kanal, tinggi, lebar]</code>; gunakan <code>unsqueeze(0)</code> untuk gambar tunggal.</li>
+<li><code>in_channels</code> harus sama dengan color channel input; <code>out_channels</code> adalah jumlah hidden unit.</li>
+<li>Input konvolusi berbentuk empat dimensi <code>[batch, channel, tinggi, lebar]</code>; gunakan <code>unsqueeze(0)</code> untuk gambar tunggal.</li>
 <li>Stride yang lebih besar dan kernel yang lebih besar memperkecil keluaran; padding mempertahankannya.</li>
 </ul>
 

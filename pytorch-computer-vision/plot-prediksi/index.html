@@ -14415,7 +14415,7 @@
 <ul>
 <li>Grafik 3 × 3 cocok untuk sembilan sampel. Jumlahnya bebas diubah.</li>
 <li><code>i + 1</code> dipakai sebagai indeks subplot karena indeks tidak boleh dimulai dari nol.</li>
-<li><code>squeeze()</code> menghapus dimensi kanal agar bisa diplot.</li>
+<li><code>squeeze()</code> menghapus dimensi channel agar bisa diplot.</li>
 <li>Label teks didapat dengan mengindeks <code>class_names</code> memakai label angka, supaya mudah dibaca manusia.</li>
 <li>Judul berwarna <strong>hijau</strong> untuk prediksi benar dan <strong>merah</strong> untuk yang salah. Sebagai tambahan, kamu juga bisa menampilkan probabilitas prediksi
   di judul.</li>
@@ -14545,7 +14545,7 @@ memberi tahu kita sesuatu tentang data kita.</p>
 </span><span id="__span-1-104"><a id="__codelineno-1-104" name="__codelineno-1-104" href="#__codelineno-1-104"></a>        <span class="k">return</span> <span class="n">x</span>
 </span><span id="__span-1-105"><a id="__codelineno-1-105" name="__codelineno-1-105" href="#__codelineno-1-105"></a>
 </span><span id="__span-1-106"><a id="__codelineno-1-106" name="__codelineno-1-106" href="#__codelineno-1-106"></a><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
-</span><span id="__span-1-107"><a id="__codelineno-1-107" name="__codelineno-1-107" href="#__codelineno-1-107"></a><span class="n">model_2</span> <span class="o">=</span> <span class="n">FashionMNISTModelV2</span><span class="p">(</span><span class="n">input_shape</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>     <span class="c1"># jumlah kanal warna gambar kita (grayscale = 1)</span>
+</span><span id="__span-1-107"><a id="__codelineno-1-107" name="__codelineno-1-107" href="#__codelineno-1-107"></a><span class="n">model_2</span> <span class="o">=</span> <span class="n">FashionMNISTModelV2</span><span class="p">(</span><span class="n">input_shape</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>     <span class="c1"># jumlah color channel gambar kita (grayscale = 1)</span>
 </span><span id="__span-1-108"><a id="__codelineno-1-108" name="__codelineno-1-108" href="#__codelineno-1-108"></a>                              <span class="n">hidden_units</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>   <span class="c1"># sama seperti TinyVGG</span>
 </span><span id="__span-1-109"><a id="__codelineno-1-109" name="__codelineno-1-109" href="#__codelineno-1-109"></a>                              <span class="n">output_shape</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">class_names</span><span class="p">))</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
 </span><span id="__span-1-110"><a id="__codelineno-1-110" name="__codelineno-1-110" href="#__codelineno-1-110"></a>

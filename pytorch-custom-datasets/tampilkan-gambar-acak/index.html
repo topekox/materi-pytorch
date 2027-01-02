@@ -14413,7 +14413,7 @@
 <li>Ambil sampel indeks acak dari dataset.</li>
 <li>Siapkan plot matplotlib.</li>
 <li>Lakukan loop pada indeks acak dan plot tiap gambar.</li>
-<li>Pastikan dimensi gambar sesuai dengan matplotlib: tinggi, lebar, kanal warna.</li>
+<li>Pastikan dimensi gambar sesuai dengan matplotlib: tinggi, lebar, color channel.</li>
 </ol>
 <h2 id="kodenya">Kodenya<a class="headerlink" href="#kodenya" title="Permanent link">&para;</a></h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">display_random_images</span><span class="p">(</span><span class="n">dataset</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span>
@@ -14463,7 +14463,7 @@
 <li><code>random.sample(range(len(dataset)), k=n)</code> mengambil <code>n</code> indeks acak dari rentang jumlah sampel dataset.</li>
 <li>Semua sampel dataset berupa tuple, jadi <code>dataset[i][0]</code> adalah gambar dan <code>dataset[i][1]</code> adalah label.</li>
 <li>Plot dibuat <strong>di luar loop</strong>, agar tiap iterasi menambahkan subplot ke figur yang sama.</li>
-<li><code>permute(1, 2, 0)</code> mengubah urutan dari kanal pertama (bawaan PyTorch) menjadi kanal terakhir (disukai matplotlib).</li>
+<li><code>permute(1, 2, 0)</code> mengubah urutan dari channel pertama (bawaan PyTorch) menjadi channel terakhir (disukai matplotlib).</li>
 <li>Jika <code>classes</code> diberikan, judul memuat nama kelas, ditambah bentuk gambar bila <code>display_shape</code> aktif.</li>
 </ul>
 <h2 id="dataset-bawaan">Dataset bawaan<a class="headerlink" href="#dataset-bawaan" title="Permanent link">&para;</a></h2>
@@ -14473,7 +14473,7 @@
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>                      <span class="n">classes</span><span class="o">=</span><span class="n">class_names</span><span class="p">,</span>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>                      <span class="n">seed</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </span></code></pre></div>
-<p>Hasilnya lima gambar acak dari dataset <code>ImageFolder</code>, masing-masing berukuran 64 × 64 dengan tiga kanal warna. Beri <code>seed</code> untuk gambar yang sama setiap kali, atau
+<p>Hasilnya lima gambar acak dari dataset <code>ImageFolder</code>, masing-masing berukuran 64 × 64 dengan tiga color channel. Beri <code>seed</code> untuk gambar yang sama setiap kali, atau
 <code>None</code> agar acak.</p>
 <h2 id="dataset-buatan-sendiri">Dataset buatan sendiri<a class="headerlink" href="#dataset-buatan-sendiri" title="Permanent link">&para;</a></h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Dataset buatan ImageFolderCustom</span>
