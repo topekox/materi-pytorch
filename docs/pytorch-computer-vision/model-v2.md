@@ -20,6 +20,35 @@ dan satu blok terdiri dari beberapa layer. Arsitektur secara keseluruhan terdiri
 
 Pada TinyVGG, satu blok berisi: Conv2d, ReLU, Conv2d, ReLU, MaxPool2d. Ada dua blok yang identik, lalu satu output layer.
 
+![Arsitektur FashionMNISTModelV2: gambar 1 × 28 × 28, dua blok konvolusi, lalu classifier dengan 10 keluaran](../assets/images/model-v2-tinyvgg.svg)
+
+Cara membacanya, dari kiri ke kanan:
+
+- **Nama di atas kotak** sama dengan nama di kode: `conv_block_1`, `conv_block_2`, dan `classifier`.
+- **Angka di bawah layer** adalah kanal × tinggi × lebar (dimensi batch tidak digambar). Kanal naik dari 1 menjadi 10 di `Conv2d` pertama,
+  lalu tetap 10 karena `hidden_units=10`.
+- **Parameter `Conv2d`** = (kanal masuk × 3 × 3 + 1 bias) × kanal keluar. Layer pertama: (1 × 9 + 1) × 10 = 100. Layer berikutnya:
+  (10 × 9 + 1) × 10 = 910.
+- **Parameter `Linear`** = (490 + 1 bias) × 10 = 4.910.
+- **Titik oranye** menandai contoh kelas dengan nilai tertinggi, yaitu kelas yang diprediksi model.
+
+Model yang sama bisa juga digambar sebagai jaringan neuron, seperti pada [Model V1](model-v1.md):
+
+![Jaringan neuron Model V2: sepuluh neuron di tiap Conv2d, ReLU dan MaxPool2d per kanal, Flatten 490 angka, lalu 10 kelas](../assets/images/model-v2-neuron.svg)
+
+- **Satu lingkaran di blok konvolusi** menghasilkan satu *feature map*, yaitu satu gambar kecil, bukan satu angka. Inilah bedanya dengan
+  neuron di Model V1. Sepuluh lingkaran = `hidden_units=10`.
+- **Garis menuju `Conv2d`** masing-masing adalah satu kernel 3 × 3 yang dilatih. Ikuti garis merah muda: satu neuron membaca kesepuluh kanal
+  sebelumnya, jadi punya 10 kernel dan 1 bias.
+- **Garis lurus** menuju `ReLU`, `MaxPool2d`, dan `Flatten` tidak punya bobot. Tiap kanal diolah sendiri-sendiri.
+- **Kotak 49** adalah satu kanal 7 × 7 yang diratakan. Sepuluh kotak memberi 490 angka, dan setiap neuron `Linear` membaca semuanya untuk
+  menghasilkan satu nilai bagi kelasnya.
+
+!!! note "Mengapa 7 × 7, bukan 13 × 13?"
+    CNN Explainer memakai gambar 64 × 64 tanpa padding, sehingga blok keduanya berakhir di 13 × 13. Gambar FashionMNIST berukuran 28 × 28
+    dan model kita memakai `padding=1`, sehingga hasilnya 7 × 7. Angka 490 di gambar adalah nilai `in_features` yang benar. Di kode
+    halaman ini nilainya masih sementara, dan kita mencarinya di sub-bab [Forward Pass dengan Data Dummy](forward-dummy.md).
+
 ## Kodenya
 
 ```python
@@ -85,7 +114,7 @@ class FashionMNISTModelV2(nn.Module):
   nanti. Layer ini tidak punya parameter yang bisa dipelajari.
 - Dua blok identik: blok kedua dibuat dengan kombinasi layer yang sama, dengan `in_channels` dan `out_channels` sama dengan `hidden_units`,
   supaya aliran data lurus melewati semua layer (keluaran suatu layer cocok dengan masukan layer berikutnya).
-- **Classifier**: setelah dua blok kita punya tensor multidimensi (kira-kira `[batch, 10, 13, 13]`), jadi kita ratakan dengan `nn.Flatten()`
+- **Classifier**: setelah dua blok kita punya tensor multidimensi (`[batch, 10, 7, 7]`), jadi kita ratakan dengan `nn.Flatten()`
   menjadi satu vektor fitur, lalu diteruskan ke `nn.Linear` dengan `out_features=output_shape` (satu nilai per kelas). Layer terakhir pada
   model klasifikasi biasa disebut *classifier layer*.
 - Dua blok sebelumnya bertindak sebagai **feature extractor**: mempelajari pola yang paling baik mewakili data. Classifier lalu
