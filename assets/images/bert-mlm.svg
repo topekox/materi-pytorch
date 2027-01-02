@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" width="1000" height="430" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="1000" height="430" fill="#ffffff"/>
+<text x="500" y="34" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">Masked language modeling</text>
+<rect x="170" y="64" width="120" height="40" rx="8" fill="#e2e8f0" stroke="none" stroke-width="1.5"/>
+<text x="230" y="88.9" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">ayah</text>
+<path d="M230 106V134" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="170" y="138" width="120" height="40" rx="8" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<text x="230" y="162.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">ayah</text>
+<path d="M230 180V204" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="305" y="64" width="120" height="40" rx="8" fill="#e2e8f0" stroke="none" stroke-width="1.5"/>
+<text x="365" y="88.9" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">minum</text>
+<path d="M365 106V134" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="305" y="138" width="120" height="40" rx="8" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<text x="365" y="162.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">minum</text>
+<path d="M365 180V204" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="440" y="64" width="120" height="40" rx="8" fill="#e2e8f0" stroke="none" stroke-width="1.5"/>
+<text x="500" y="88.9" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">kopi</text>
+<path d="M500 106V134" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="440" y="138" width="120" height="40" rx="8" fill="#be185d" stroke="none" stroke-width="1.5"/>
+<text x="500" y="162.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">[MASK]</text>
+<path d="M500 180V204" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="575" y="64" width="120" height="40" rx="8" fill="#e2e8f0" stroke="none" stroke-width="1.5"/>
+<text x="635" y="88.9" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">panas</text>
+<path d="M635 106V134" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="575" y="138" width="120" height="40" rx="8" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<text x="635" y="162.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">panas</text>
+<path d="M635 180V204" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="710" y="64" width="120" height="40" rx="8" fill="#e2e8f0" stroke="none" stroke-width="1.5"/>
+<text x="770" y="88.9" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">setiap</text>
+<path d="M770 106V134" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="710" y="138" width="120" height="40" rx="8" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<text x="770" y="162.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">setiap</text>
+<path d="M770 180V204" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="845" y="64" width="120" height="40" rx="8" fill="#e2e8f0" stroke="none" stroke-width="1.5"/>
+<text x="905" y="88.9" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">pagi</text>
+<path d="M905 106V134" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="845" y="138" width="120" height="40" rx="8" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<text x="905" y="162.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">pagi</text>
+<path d="M905 180V204" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="170" y="208" width="795" height="46" rx="8" fill="#0f766e" stroke="none" stroke-width="1.5"/>
+<text x="567.5" y="236.6" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">BERT: 12 encoder</text>
+<text x="20" y="89" text-anchor="start" font-size="14" font-weight="700" fill="#0f172a">Teks asli</text>
+<text x="20" y="163" text-anchor="start" font-size="14" font-weight="700" fill="#0f172a">Yang dibaca</text>
+<path d="M500 256V282" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="400" y="286" width="200" height="46" rx="8" fill="#6d28d9" stroke="none" stroke-width="1.5"/>
+<text x="500" y="305.05" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Kepala MLM</text>
+<text x="500" y="322.05" text-anchor="middle" font-size="13" font-weight="400" fill="#ffffff">30.522 skor</text>
+<path d="M500 334V358" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="400" y="362" width="200" height="42" rx="8" fill="#b45309" stroke="none" stroke-width="1.5"/>
+<text x="500" y="387.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">kopi? teh? susu?</text>
+<path d="M398 383H330" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="170" y="362" width="156" height="42" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/>
+<text x="248" y="387.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Jawaban: kopi</text>
+<text x="364" y="374" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">loss</text>
+<text x="790" y="300" text-anchor="middle" font-size="14" font-weight="400" fill="#475569">Posisi lain tidak ikut</text>
+<text x="790" y="320" text-anchor="middle" font-size="14" font-weight="400" fill="#475569">dihitung dalam loss</text>
+</svg>

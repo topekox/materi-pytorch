@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="1000" height="420" fill="#ffffff"/>
+<text x="500" y="34" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">Letak LayerNorm: BERT dan ViT</text>
+<rect x="20" y="60" width="460" height="340" rx="12" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="250" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">BERT: LayerNorm setelah (post-norm)</text>
+<rect x="50" y="150" width="44" height="50" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/>
+<text x="72" y="179.55" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">x</text>
+<path d="M96 175H111" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="114" y="150" width="112" height="50" rx="8" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<text x="170" y="179.55" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Attention</text>
+<path d="M228 175H243" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="246" y="150" width="40" height="50" rx="8" fill="#b45309" stroke="none" stroke-width="1.5"/>
+<text x="266" y="179.55" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">+</text>
+<path d="M288 175H303" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="306" y="150" width="112" height="50" rx="8" fill="#6d28d9" stroke="none" stroke-width="1.5"/>
+<text x="362" y="179.55" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">LayerNorm</text>
+<path d="M72 148V124H266V146" fill="none" stroke="#be185d" stroke-width="2" marker-end="url(#a)"/>
+<text x="169" y="117" text-anchor="middle" font-size="13" font-weight="400" fill="#be185d">residual</text>
+<path d="M420 175H440V225H72V286" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="50" y="290" width="44" height="50" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/>
+<text x="72" y="319.55" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">x</text>
+<path d="M96 315H111" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="114" y="290" width="112" height="50" rx="8" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<text x="170" y="319.55" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Feed-forward</text>
+<path d="M228 315H243" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="246" y="290" width="40" height="50" rx="8" fill="#b45309" stroke="none" stroke-width="1.5"/>
+<text x="266" y="319.55" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">+</text>
+<path d="M288 315H303" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="306" y="290" width="112" height="50" rx="8" fill="#6d28d9" stroke="none" stroke-width="1.5"/>
+<text x="362" y="319.55" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">LayerNorm</text>
+<path d="M72 288V264H266V286" fill="none" stroke="#be185d" stroke-width="2" marker-end="url(#a)"/>
+<text x="169" y="257" text-anchor="middle" font-size="13" font-weight="400" fill="#be185d">residual</text>
+<path d="M420 315H444" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<text x="442" y="338" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">keluar</text>
+<rect x="520" y="60" width="460" height="340" rx="12" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="750" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">ViT: LayerNorm sebelum (pre-norm)</text>
+<rect x="550" y="150" width="44" height="50" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/>
+<text x="572" y="179.55" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">x</text>
+<path d="M596 175H611" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="614" y="150" width="112" height="50" rx="8" fill="#6d28d9" stroke="none" stroke-width="1.5"/>
+<text x="670" y="179.55" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">LayerNorm</text>
+<path d="M728 175H743" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="746" y="150" width="112" height="50" rx="8" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<text x="802" y="179.55" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Attention</text>
+<path d="M860 175H875" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="878" y="150" width="40" height="50" rx="8" fill="#b45309" stroke="none" stroke-width="1.5"/>
+<text x="898" y="179.55" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">+</text>
+<path d="M572 148V124H898V146" fill="none" stroke="#be185d" stroke-width="2" marker-end="url(#a)"/>
+<text x="735" y="117" text-anchor="middle" font-size="13" font-weight="400" fill="#be185d">residual</text>
+<path d="M920 175H940V225H572V286" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="550" y="290" width="44" height="50" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/>
+<text x="572" y="319.55" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">x</text>
+<path d="M596 315H611" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="614" y="290" width="112" height="50" rx="8" fill="#6d28d9" stroke="none" stroke-width="1.5"/>
+<text x="670" y="319.55" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">LayerNorm</text>
+<path d="M728 315H743" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="746" y="290" width="112" height="50" rx="8" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<text x="802" y="319.55" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Feed-forward</text>
+<path d="M860 315H875" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="878" y="290" width="40" height="50" rx="8" fill="#b45309" stroke="none" stroke-width="1.5"/>
+<text x="898" y="319.55" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">+</text>
+<path d="M572 288V264H898V286" fill="none" stroke="#be185d" stroke-width="2" marker-end="url(#a)"/>
+<text x="735" y="257" text-anchor="middle" font-size="13" font-weight="400" fill="#be185d">residual</text>
+<path d="M920 315H944" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<text x="942" y="338" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">keluar</text>
+</svg>
