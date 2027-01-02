@@ -8,6 +8,12 @@
 
 Berkat fungsi yang sudah dibuat, kita tidak perlu menulis ulang seluruh training loop dan testing loop.
 
+![Setiap epoch menjalankan train_step dengan lima langkah untuk 1.875 batch, lalu test_step untuk 313 batch tanpa mengubah bobot](../assets/images/melatih-cnn.svg)
+
+- **`train_step`** mengubah bobot CNN setelah setiap batch. Angka 1 sampai 5 menunjukkan urutan langkahnya.
+- **`test_step`** hanya mengukur loss dan akurasi pada gambar yang tidak dipakai untuk belajar, jadi bobotnya tetap.
+- Batch uji terakhir hanya berisi 16 gambar, karena 10.000 tidak habis dibagi 32. Itu sebabnya jumlahnya 313 batch.
+
 ## Kodenya
 
 ```python
@@ -39,6 +45,27 @@ total_train_time_model_2 = print_train_time(start=train_time_start_model_2,
                                             device=device)
 ```
 
+```text title="Output"
+Epoch: 0
+---------
+Train loss: 0.59616 | Train acc: 78.29%
+Test loss: 0.39675 | Test acc: 85.65%
+
+Epoch: 1
+---------
+Train loss: 0.36415 | Train acc: 86.87%
+Test loss: 0.35667 | Test acc: 86.63%
+
+Epoch: 2
+---------
+Train loss: 0.32657 | Train acc: 88.14%
+Test loss: 0.32354 | Test acc: 88.00%
+
+Train time on cuda: 35.302125 seconds
+```
+
+Output ini berasal dari Google Colab dengan GPU T4. Angka dan waktunya bisa sedikit berbeda di perangkatmu.
+
 Kita mengukur waktu karena model dibandingkan bukan hanya dari metrik evaluasi, tetapi juga dari lama training. Tidak ada gunanya
 model yang sangat bagus tetapi butuh waktu sepuluh kali lebih lama (walau bergantung pada masalahnya). Umumnya model yang lebih baik butuh
 waktu training lebih lama, meski tidak selalu.
@@ -50,9 +77,20 @@ waktu training lebih lama, meski tidak selalu.
 
 ## Hasil
 
-Pada percobaan di sini, akurasi uji meningkat tiap epoch, dengan waktu per epoch sekitar belasan detik di GPU. Hasil akhirnya
-berkisar sekitar **88%** setelah tiga epoch, sedikit di atas baseline. Angka dan waktunya bisa berbeda di perangkatmu, tergantung GPU
-(percobaan ini memakai Tesla P100). Jika waktunya sepuluh kali lebih lama, atau metriknya berbeda jauh, periksa kembali kodemu.
+Loss turun dan akurasi naik di setiap epoch:
+
+| Epoch | Train loss | Train acc | Test loss | Test acc |
+| --- | --- | --- | --- | --- |
+| 0 | 0,59616 | 78,29% | 0,39675 | 85,65% |
+| 1 | 0,36415 | 86,87% | 0,35667 | 86,63% |
+| 2 | 0,32657 | 88,14% | 0,32354 | 88,00% |
+
+Waktunya sekitar 12 detik per epoch. Akurasi uji akhirnya **88%**, di atas baseline (sekitar 83%). Akurasi latih dan uji juga berdekatan,
+jadi belum terlihat tanda overfitting. Jika waktunya sepuluh kali lebih lama, atau metriknya berbeda jauh, periksa kembali kodemu.
+
+!!! tip "Jalankan ulang dari model baru"
+    Jika sel training dijalankan dua kali, training **melanjutkan** bobot yang sudah terlatih, sehingga Epoch 0 langsung mulai dengan
+    akurasi tinggi. Untuk mengulang dari awal, jalankan lagi sel pembuatan `model_2`, lalu sel loss dan optimizer, baru sel training.
 
 ## Dictionary hasil
 
@@ -65,8 +103,15 @@ model_2_results = eval_model(model=model_2,
 model_2_results
 ```
 
-Hasilnya dictionary berisi `model_name` (`'FashionMNISTModelV2'`), `model_loss`, dan `model_acc`. Akurasinya sekitar 88%, mengalahkan
-baseline `model_0_results` (sekitar 83%). CNN terbukti berguna di sini. Berikutnya kita bandingkan hasil semua model.
+```text title="Output"
+{'model_name': 'FashionMNISTModelV2',
+ 'model_loss': 0.32354098558425903,
+ 'model_acc': 87.99920127795527}
+```
+
+Hasilnya dictionary berisi `model_name`, `model_loss`, dan `model_acc`. Nilainya sama dengan test loss dan test accuracy di Epoch 2
+(0,32354 dan 88,00%), karena model dan data ujinya sama. Akurasinya mengalahkan baseline `model_0_results` (sekitar 83%). CNN terbukti
+berguna di sini. Berikutnya kita bandingkan hasil semua model.
 
 ## Kode lengkap
 

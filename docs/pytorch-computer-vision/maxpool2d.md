@@ -10,6 +10,11 @@ Untuk konsep yang belum dikenal, cara yang baik adalah menulis kode uji kecil da
 Dokumentasi `nn.MaxPool2d` menjelaskan bahwa nilai output adalah **maksimum** dari nilai di dalam jendela (ukuran jendela ditentukan
 `kernel_size`, dan lompatannya `stride`).
 
+![Masukan 4 × 4 dibagi menjadi empat kotak 2 × 2, angka terbesar tiap kotak disimpan, dan hasilnya 2 × 2](../assets/images/maxpool2d.svg)
+
+Angka pada gambar hanya contoh. Kotak 2 × 2 berasal dari `kernel_size=2`. Jika `stride` tidak diisi, nilainya mengikuti `kernel_size`,
+sehingga kotaknya bergeser 2 langkah dan tidak tumpang tindih.
+
 ## Konvolusi lalu max pool
 
 Kita lewatkan `test_image` (tensor acak berbentuk `[3, 64, 64]`) ke layer konvolusi, lalu ke layer max pool. Mencetak bentuk di setiap

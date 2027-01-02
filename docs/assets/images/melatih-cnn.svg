@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="1200" height="680" fill="#ffffff"/>
+<text x="600" y="34" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">Melatih CNN: train_step lalu test_step, diulang 3 epoch</text>
+<rect x="30" y="56" width="1140" height="440" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="50" y="84" text-anchor="start" font-size="15" font-weight="700" fill="#475569">for epoch in range(3): ulangi semua yang ada di dalam bingkai ini</text>
+<rect x="50" y="102" width="670" height="374" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="385" y="130" text-anchor="middle" font-size="17" font-weight="700" fill="#1d4ed8">train_step: model belajar</text>
+<text x="385" y="152" text-anchor="middle" font-size="14" font-weight="400" fill="#475569">60.000 gambar latih ÷ 32 per batch = 1.875 batch</text>
+<rect x="74" y="186" width="134" height="64" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+<text x="141.0" y="213" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Batch gambar</text>
+<text x="141.0" y="234" text-anchor="middle" font-size="12.5" font-weight="400" fill="#475569">[32, 1, 28, 28]</text>
+<rect x="240" y="186" width="134" height="64" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="307.0" y="213" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">model_2 (CNN)</text>
+<text x="307.0" y="234" text-anchor="middle" font-size="12.5" font-weight="400" fill="#475569">menebak kelas</text>
+<circle cx="240" cy="186" r="12" fill="#1d4ed8"/>
+<text x="240" y="191" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">1</text>
+<rect x="406" y="186" width="134" height="64" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+<text x="473.0" y="213" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Tebakan</text>
+<text x="473.0" y="234" text-anchor="middle" font-size="12.5" font-weight="400" fill="#475569">[32, 10]</text>
+<rect x="565" y="186" width="134" height="64" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="632.0" y="213" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">loss_fn</text>
+<text x="632.0" y="234" text-anchor="middle" font-size="12.5" font-weight="400" fill="#475569">seberapa salah?</text>
+<circle cx="565" cy="186" r="12" fill="#1d4ed8"/>
+<text x="565" y="191" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">2</text>
+<path d="M210 218H236" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<path d="M376 218H402" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<path d="M542 218H561" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="555" y="342" width="144" height="64" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+<text x="627.0" y="369" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">zero_grad()</text>
+<text x="627.0" y="390" text-anchor="middle" font-size="12.5" font-weight="400" fill="#475569">hapus gradien lama</text>
+<circle cx="555" cy="342" r="12" fill="#1d4ed8"/>
+<text x="555" y="347" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">3</text>
+<rect x="400" y="342" width="140" height="64" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="470.0" y="369" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">backward()</text>
+<text x="470.0" y="390" text-anchor="middle" font-size="12.5" font-weight="400" fill="#475569">hitung gradien</text>
+<circle cx="400" cy="342" r="12" fill="#1d4ed8"/>
+<text x="400" y="347" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">4</text>
+<rect x="240" y="342" width="134" height="64" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="307.0" y="369" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">step()</text>
+<text x="307.0" y="390" text-anchor="middle" font-size="12.5" font-weight="400" fill="#475569">ubah bobot</text>
+<circle cx="240" cy="342" r="12" fill="#1d4ed8"/>
+<text x="240" y="347" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">5</text>
+<path d="M632.0 252V338" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<path d="M553 374H544" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<path d="M398 374H378" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<path d="M307.0 340V254" stroke="#15803d" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<text x="319.0" y="300" text-anchor="start" font-size="13" font-weight="700" fill="#15803d">bobot baru dipakai batch berikutnya</text>
+<text x="385" y="452" text-anchor="middle" font-size="15" font-weight="700" fill="#1d4ed8">Bobot berubah 1.875 kali dalam satu epoch</text>
+<rect x="760" y="102" width="390" height="374" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+<text x="955" y="130" text-anchor="middle" font-size="17" font-weight="700" fill="#15803d">test_step: model diuji</text>
+<text x="955" y="152" text-anchor="middle" font-size="14" font-weight="400" fill="#475569">10.000 gambar uji ÷ 32 per batch = 313 batch</text>
+<rect x="855" y="172" width="200" height="60" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+<text x="955.0" y="199" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Batch gambar uji</text>
+<text x="955.0" y="220" text-anchor="middle" font-size="12.5" font-weight="400" fill="#475569">tidak dipakai untuk belajar</text>
+<rect x="855" y="260" width="200" height="60" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="955.0" y="287" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">model_2 (CNN)</text>
+<text x="955.0" y="308" text-anchor="middle" font-size="12.5" font-weight="400" fill="#475569">menebak kelas</text>
+<rect x="855" y="348" width="200" height="60" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+<text x="955.0" y="375" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Test loss dan akurasi</text>
+<text x="955.0" y="396" text-anchor="middle" font-size="12.5" font-weight="400" fill="#475569">rata-rata semua batch</text>
+<path d="M955 234V256" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<path d="M955 322V344" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<text x="955" y="438" text-anchor="middle" font-size="15" font-weight="700" fill="#15803d">Bobot tidak berubah</text>
+<text x="955" y="459" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">tanpa backward() dan step()</text>
+<path d="M722 289H756" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<text x="600" y="532" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Urutan saat kode dijalankan</text>
+<rect x="60" y="552" width="150" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="135.0" y="579" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Epoch 0</text>
+<text x="135.0" y="600" text-anchor="middle" font-size="12.5" font-weight="400" fill="#475569">latih, lalu uji</text>
+<path d="M213 584H245" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="250" y="552" width="150" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="325.0" y="579" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Epoch 1</text>
+<text x="325.0" y="600" text-anchor="middle" font-size="12.5" font-weight="400" fill="#475569">latih, lalu uji</text>
+<path d="M403 584H435" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="440" y="552" width="150" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="515.0" y="579" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Epoch 2</text>
+<text x="515.0" y="600" text-anchor="middle" font-size="12.5" font-weight="400" fill="#475569">latih, lalu uji</text>
+<path d="M593 584H655" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="660" y="552" width="190" height="64" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+<text x="755.0" y="579" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">eval_model()</text>
+<text x="755.0" y="600" text-anchor="middle" font-size="12.5" font-weight="400" fill="#475569">nilai akhir di data uji</text>
+<path d="M853 584H915" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="920" y="552" width="220" height="64" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+<text x="1030.0" y="579" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">model_2_results</text>
+<text x="1030.0" y="600" text-anchor="middle" font-size="12.5" font-weight="400" fill="#475569">nama model, loss, akurasi</text>
+<text x="600" y="652" text-anchor="middle" font-size="14" font-weight="400" fill="#475569">Total: 3 epoch × 1.875 batch = 5.625 kali bobot diperbarui.</text>
+</svg>
